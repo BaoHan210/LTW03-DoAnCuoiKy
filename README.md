@@ -2,7 +2,7 @@
 
 ## 1. Giới thiệu dự án
 
-**UniMeal** là website đặt món ăn trực tuyến dành cho môi trường trường học, hỗ trợ người dùng xem thực đơn, lựa chọn món ăn, đặt hàng và theo dõi trạng thái đơn hàng.
+**CampusBite** là website đặt món ăn trực tuyến dành cho môi trường trường học, hỗ trợ người dùng xem thực đơn, lựa chọn món ăn, đặt hàng và theo dõi trạng thái đơn hàng.
 
 Hệ thống có khu vực quản trị dành cho người quản lý và giao diện dành cho nhân viên bếp theo dõi, cập nhật đơn hàng.
 
