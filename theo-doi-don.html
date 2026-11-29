@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Theo dõi trạng thái xử lý đơn hàng và lịch sử đặt món tại UniMeal.">
+    <title>Theo dõi đơn hàng | UniMeal</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="UniMeal - Trang chủ">
+                <span class="logo-text">UniMeal</span>
+            </a>
+            <p class="site-slogan">Đặt món dễ dàng - Nhận món đúng giờ</p>
+        </div>
+    </header>
+
+    <nav class="main-navigation" aria-label="Điều hướng chính">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="danh-sach.html">Thực đơn</a></li>
+                <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="order-tracking-section">
+            <div class="container">
+                <p class="section-label">Đơn hàng của bạn</p>
+                <h1>Theo dõi đơn hàng</h1>
+                <p>
+                    Kiểm tra tiến độ chuẩn bị món ăn và thông tin nhận hàng
+                    của đơn hàng tại UniMeal.
+                </p>
+
+                <section class="order-search">
+                    <h2>Tra cứu đơn hàng</h2>
+
+                    <form action="#" method="get" class="tracking-form">
+                        <div class="form-group">
+                            <label for="order-code">Mã đơn hàng</label>
+                            <input
+                                type="text"
+                                id="order-code"
+                                name="order_code"
+                                placeholder="Ví dụ: UM-2026-0001"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tracking-phone">Số điện thoại đặt hàng</label>
+                            <input
+                                type="tel"
+                                id="tracking-phone"
+                                name="phone"
+                                placeholder="Nhập số điện thoại"
+                                pattern="0[0-9]{9}"
+                                maxlength="10"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="button button-primary">
+                            Tra cứu
+                        </button>
+                    </form>
+                </section>
+
+                <article class="order-card">
+                    <header class="order-card-header">
+                        <div>
+                            <h2>Đơn hàng UM-2026-0001</h2>
+                            <p>Ngày đặt: 29/11/2026</p>
+                        </div>
+                        <p class="order-status status-preparing">
+                            Đang chuẩn bị
+                        </p>
+                    </header>
+
+                    <section class="order-progress">
+                        <h3>Tiến trình xử lý đơn hàng</h3>
+
+                        <ol class="progress-list">
+                            <li class="progress-item completed">
+                                <strong>Đã tiếp nhận</strong>
+                                <p>Đơn hàng đã được hệ thống ghi nhận.</p>
+                            </li>
+                            <li class="progress-item current">
+                                <strong>Đang chuẩn bị</strong>
+                                <p>Nhà bếp đang thực hiện món ăn.</p>
+                            </li>
+                            <li class="progress-item">
+                                <strong>Sẵn sàng nhận món</strong>
+                                <p>Đơn hàng đã hoàn tất và chờ khách nhận.</p>
+                            </li>
+                            <li class="progress-item">
+                                <strong>Đã nhận món</strong>
+                                <p>Khách hàng đã nhận được đơn hàng.</p>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="order-detail">
+                        <h3>Thông tin nhận món</h3>
+
+                        <dl>
+                            <div>
+                                <dt>Người nhận</dt>
+                                <dd>Nguyễn Văn A</dd>
+                            </div>
+                            <div>
+                                <dt>Hình thức nhận</dt>
+                                <dd>Nhận tại quầy</dd>
+                            </div>
+                            <div>
+                                <dt>Địa điểm</dt>
+                                <dd>Quầy nhận món UniMeal</dd>
+                            </div>
+                            <div>
+                                <dt>Khung giờ dự kiến</dt>
+                                <dd>10:00 - 10:15</dd>
+                            </div>
+                        </dl>
+                    </section>
+
+                    <section class="order-items">
+                        <h3>Chi tiết món ăn</h3>
+
+                        <table>
+                            <caption>Các món thuộc đơn hàng minh họa</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tên món</th>
+                                    <th scope="col">Số lượng</th>
+                                    <th scope="col">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Cơm gà</td>
+                                    <td>1</td>
+                                    <td>35.000 đồng</td>
+                                </tr>
+                                <tr>
+                                    <td>Trà đào</td>
+                                    <td>1</td>
+                                    <td>18.000 đồng</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th scope="row" colspan="2">Tổng cộng</th>
+                                    <td><strong>53.000 đồng</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </section>
+
+                    <section class="payment-information">
+                        <h3>Thông tin thanh toán</h3>
+
+                        <dl>
+                            <div>
+                                <dt>Phương thức</dt>
+                                <dd>MoMo Sandbox</dd>
+                            </div>
+                            <div>
+                                <dt>Trạng thái thanh toán</dt>
+                                <dd>Đã thanh toán</dd>
+                            </div>
+                            <div>
+                                <dt>Số tiền</dt>
+                                <dd>53.000 đồng</dd>
+                            </div>
+                        </dl>
+
+                        <p class="form-note">
+                            Trạng thái thanh toán và trạng thái xử lý đơn hàng
+                            được theo dõi riêng biệt.
+                        </p>
+                    </section>
+
+                    <footer class="order-card-footer">
+                        <p>
+                            Nếu cần hỗ trợ về đơn hàng, vui lòng liên hệ
+                            với UniMeal.
+                        </p>
+                        <a href="lien-he.html" class="button button-secondary">
+                            Liên hệ hỗ trợ
+                        </a>
+                    </footer>
+                </article>
+
+                <section class="order-cancellation">
+                    <h2>Quy định hủy đơn hàng</h2>
+                    <p>
+                        Khách hàng chỉ có thể hủy đơn khi đơn hàng còn ở
+                        trạng thái mới và chưa được nhà bếp tiếp nhận
+                        để chuẩn bị.
+                    </p>
+                    <p>
+                        Khi hủy đơn thành công, hệ thống hoàn trả đúng một
+                        chỗ trong khung giờ đã đặt. Những đơn đã bắt đầu
+                        được chuẩn bị không áp dụng thao tác hủy thông thường.
+                    </p>
+                    <p>
+                        Chức năng hủy đơn và cập nhật trạng thái sẽ được
+                        triển khai ở các chương lập trình phía sau.
+                    </p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>UniMeal</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
+            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
+            <p>&copy; 2026 UniMeal. Sản phẩm phục vụ mục đích học tập.</p>
+            <p>
+                <a href="gioi-thieu.html">Giới thiệu</a> |
+                <a href="lien-he.html">Liên hệ</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

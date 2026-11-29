@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Màn hình nhà bếp UniMeal giúp nhân viên theo dõi và xử lý các đơn hàng.">
+    <title>Màn hình nhà bếp | UniMeal</title>
+</head>
+<body>
+    <header class="site-header kitchen-header">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="UniMeal - Trang chủ">
+                <span class="logo-text">UniMeal</span>
+            </a>
+            <p class="site-slogan">Màn hình quản lý đơn hàng nhà bếp</p>
+        </div>
+    </header>
+
+    <nav class="main-navigation kitchen-navigation" aria-label="Điều hướng nhà bếp">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="danh-sach.html">Thực đơn</a></li>
+                <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a href="bep.html" aria-current="page">Màn hình nhà bếp</a></li>
+                <li><a href="theo-doi-don.html">Theo dõi đơn hàng</a></li>
+                <li><a href="dang-nhap.html">Đăng xuất</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="kitchen-dashboard">
+            <div class="container">
+                <div class="page-heading">
+                    <p class="section-label">Khu vực nhân viên</p>
+                    <h1>Quản lý đơn hàng nhà bếp</h1>
+                    <p>
+                        Theo dõi các đơn hàng cần chuẩn bị và cập nhật
+                        tiến độ thực hiện món ăn.
+                    </p>
+                </div>
+
+                <section class="kitchen-overview">
+                    <h2>Tổng quan đơn hàng</h2>
+
+                    <div class="overview-list">
+                        <article class="overview-card">
+                            <h3>Đơn mới</h3>
+                            <p class="overview-number">03</p>
+                            <p>Đơn đang chờ tiếp nhận</p>
+                        </article>
+
+                        <article class="overview-card">
+                            <h3>Đang chuẩn bị</h3>
+                            <p class="overview-number">05</p>
+                            <p>Đơn đang được thực hiện</p>
+                        </article>
+
+                        <article class="overview-card">
+                            <h3>Sẵn sàng</h3>
+                            <p class="overview-number">02</p>
+                            <p>Đơn chờ khách nhận</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="kitchen-order-board">
+                    <h2>Bảng điều phối đơn hàng</h2>
+
+                    <div class="order-columns">
+                        <section class="order-column new-orders">
+                            <h3>Đơn mới</h3>
+
+                            <article class="kitchen-order-card">
+                                <header>
+                                    <h4>Đơn UM-2026-0002</h4>
+                                    <p class="order-status status-new">Mới</p>
+                                </header>
+
+                                <p><strong>Giờ nhận:</strong> 10:15 - 10:30</p>
+                                <p><strong>Hình thức:</strong> Nhận tại quầy</p>
+
+                                <ul class="kitchen-item-list">
+                                    <li>Cơm sườn x 1</li>
+                                    <li>Trà đào x 1</li>
+                                </ul>
+
+                                <p><strong>Ghi chú:</strong> Không lấy hành.</p>
+
+                                <a href="chi-tiet-don-bep.html" class="button button-secondary">
+                                    Xem chi tiết
+                                </a>
+                            </article>
+
+                            <article class="kitchen-order-card">
+                                <header>
+                                    <h4>Đơn UM-2026-0003</h4>
+                                    <p class="order-status status-new">Mới</p>
+                                </header>
+
+                                <p><strong>Giờ nhận:</strong> 10:30 - 10:45</p>
+                                <p><strong>Hình thức:</strong> Giao hàng</p>
+
+                                <ul class="kitchen-item-list">
+                                    <li>Bún bò x 1</li>
+                                    <li>Nước suối x 1</li>
+                                </ul>
+
+                                <p><strong>Ghi chú:</strong> Ít cay.</p>
+
+                                <a href="chi-tiet-don-bep.html" class="button button-secondary">
+                                    Xem chi tiết
+                                </a>
+                            </article>
+                        </section>
+
+                        <section class="order-column preparing-orders">
+                            <h3>Đang chuẩn bị</h3>
+
+                            <article class="kitchen-order-card">
+                                <header>
+                                    <h4>Đơn UM-2026-0001</h4>
+                                    <p class="order-status status-preparing">
+                                        Đang làm
+                                    </p>
+                                </header>
+
+                                <p><strong>Giờ nhận:</strong> 10:00 - 10:15</p>
+                                <p><strong>Hình thức:</strong> Nhận tại quầy</p>
+
+                                <ul class="kitchen-item-list">
+                                    <li>Cơm gà x 1</li>
+                                    <li>Trà đào x 1</li>
+                                </ul>
+
+                                <p><strong>Ghi chú:</strong> Không có.</p>
+
+                                <a href="chi-tiet-don-bep.html" class="button button-secondary">
+                                    Xem chi tiết
+                                </a>
+                            </article>
+                        </section>
+
+                        <section class="order-column ready-orders">
+                            <h3>Sẵn sàng nhận món</h3>
+
+                            <article class="kitchen-order-card">
+                                <header>
+                                    <h4>Đơn UM-2026-0004</h4>
+                                    <p class="order-status status-ready">
+                                        Sẵn sàng
+                                    </p>
+                                </header>
+
+                                <p><strong>Giờ nhận:</strong> 10:45 - 11:00</p>
+                                <p><strong>Hình thức:</strong> Giao hàng</p>
+
+                                <ul class="kitchen-item-list">
+                                    <li>Mì xào x 2</li>
+                                </ul>
+
+                                <p><strong>Ghi chú:</strong> Đóng gói riêng.</p>
+
+                                <a href="chi-tiet-don-bep.html" class="button button-secondary">
+                                    Xem chi tiết
+                                </a>
+                            </article>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="kitchen-workflow">
+                    <h2>Quy trình xử lý đơn hàng</h2>
+
+                    <ol>
+                        <li>
+                            <strong>Tiếp nhận:</strong>
+                            Kiểm tra đơn hàng mới và thông tin thanh toán.
+                        </li>
+                        <li>
+                            <strong>Chuẩn bị:</strong>
+                            Thực hiện món ăn theo số lượng và tùy chọn của khách.
+                        </li>
+                        <li>
+                            <strong>Sẵn sàng:</strong>
+                            Cập nhật khi món ăn đã hoàn tất và chờ giao.
+                        </li>
+                        <li>
+                            <strong>Hoàn tất:</strong>
+                            Xác nhận khách đã nhận món.
+                        </li>
+                    </ol>
+
+                    <p class="form-note">
+                        Đơn đã hủy không được chuyển vào quy trình chuẩn bị.
+                        Mỗi lần thay đổi trạng thái cần được ghi nhận trong
+                        lịch sử xử lý đơn hàng.
+                    </p>
+                </section>
+
+                <section class="kitchen-update">
+                    <h2>Cập nhật dữ liệu</h2>
+                    <p>
+                        Màn hình nhà bếp dự kiến tự động kiểm tra đơn hàng mới
+                        sau mỗi 3 đến 5 giây thông qua Fetch API.
+                    </p>
+                    <p>
+                        Trong giai đoạn HTML5, dữ liệu trên trang chỉ là
+                        dữ liệu minh họa và chưa có chức năng tự động cập nhật.
+                    </p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>UniMeal</strong> - Hệ thống quản lý đặt món.</p>
+            <p>Giao diện dành cho nhân viên nhà bếp.</p>
+            <p>&copy; 2026 UniMeal. Sản phẩm phục vụ mục đích học tập.</p>
+        </div>
+    </footer>
+</body>
+</html>

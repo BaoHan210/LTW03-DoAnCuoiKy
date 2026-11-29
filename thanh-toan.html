@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lựa chọn phương thức thanh toán cho đơn hàng UniMeal bằng tiền mặt hoặc MoMo Sandbox.">
+    <title>Thanh toán | UniMeal</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="UniMeal - Trang chủ">
+                <span class="logo-text">UniMeal</span>
+            </a>
+            <p class="site-slogan">Đặt món dễ dàng - Nhận món đúng giờ</p>
+        </div>
+    </header>
+
+    <nav class="main-navigation" aria-label="Điều hướng chính">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="danh-sach.html">Thực đơn</a></li>
+                <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="payment-section">
+            <div class="container">
+                <p class="section-label">Bước cuối cùng</p>
+                <h1>Thanh toán đơn hàng</h1>
+                <p>
+                    Vui lòng kiểm tra thông tin đơn hàng và lựa chọn
+                    phương thức thanh toán phù hợp.
+                </p>
+
+                <section class="order-information">
+                    <h2>Thông tin đơn hàng</h2>
+
+                    <dl class="order-details">
+                        <div>
+                            <dt>Mã đơn hàng</dt>
+                            <dd>UM-2026-0001</dd>
+                        </div>
+                        <div>
+                            <dt>Người đặt</dt>
+                            <dd>Nguyễn Văn A</dd>
+                        </div>
+                        <div>
+                            <dt>Hình thức nhận món</dt>
+                            <dd>Nhận tại quầy</dd>
+                        </div>
+                        <div>
+                            <dt>Khung giờ nhận</dt>
+                            <dd>10:00 - 10:15</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="payment-summary">
+                    <h2>Chi tiết thanh toán</h2>
+
+                    <table>
+                        <caption>Thông tin chi phí đơn hàng minh họa</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Tên món</th>
+                                <th scope="col">Số lượng</th>
+                                <th scope="col">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cơm gà</td>
+                                <td>1</td>
+                                <td>35.000 đồng</td>
+                            </tr>
+                            <tr>
+                                <td>Trà đào</td>
+                                <td>1</td>
+                                <td>18.000 đồng</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row" colspan="2">Tổng thanh toán</th>
+                                <td><strong>53.000 đồng</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <p class="form-note">
+                        Mã đơn hàng, thông tin người đặt và số tiền trên
+                        chỉ là dữ liệu minh họa cho giao diện HTML.
+                    </p>
+                </section>
+
+                <section class="payment-method-section">
+                    <h2>Chọn phương thức thanh toán</h2>
+
+                    <form action="#" method="post" class="payment-form">
+                        <fieldset>
+                            <legend>Phương thức thanh toán</legend>
+
+                            <div class="payment-method">
+                                <input
+                                    type="radio"
+                                    id="cash-payment"
+                                    name="payment_method"
+                                    value="cash"
+                                    required
+                                >
+                                <label for="cash-payment">
+                                    <strong>Thanh toán tiền mặt</strong>
+                                    <span>
+                                        Thanh toán trực tiếp tại quầy
+                                        hoặc khi nhận món.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div class="payment-method">
+                                <input
+                                    type="radio"
+                                    id="momo-payment"
+                                    name="payment_method"
+                                    value="momo"
+                                >
+                                <label for="momo-payment">
+                                    <strong>Ví điện tử MoMo</strong>
+                                    <span>
+                                        Thanh toán trực tuyến thông qua
+                                        cổng MoMo Sandbox.
+                                    </span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="payment-notice">
+                            <h3>Lưu ý khi thanh toán trực tuyến</h3>
+                            <ul>
+                                <li>
+                                    Đơn hàng thanh toán bằng MoMo có thời hạn
+                                    thanh toán dự kiến là 10 phút.
+                                </li>
+                                <li>
+                                    Nếu giao dịch thất bại, khách hàng có thể
+                                    thực hiện thanh toán lại trong thời hạn
+                                    cho phép.
+                                </li>
+                                <li>
+                                    Nếu giao dịch chưa xác định được kết quả,
+                                    hệ thống cần kiểm tra trạng thái giao dịch
+                                    trước khi xử lý hủy đơn.
+                                </li>
+                                <li>
+                                    Giao dịch thành công sau khi đơn hàng đã
+                                    bị hủy phải được ghi nhận để đối soát
+                                    và xử lý hoàn tiền.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="payment-actions">
+                            <button type="submit" class="button button-primary">
+                                Xác nhận phương thức thanh toán
+                            </button>
+
+                            <a href="theo-doi-don.html" class="button button-secondary">
+                                Theo dõi đơn hàng
+                            </a>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="payment-status">
+                    <h2>Trạng thái thanh toán minh họa</h2>
+
+                    <ul>
+                        <li>Chưa thanh toán</li>
+                        <li>Đang xử lý</li>
+                        <li>Thanh toán thành công</li>
+                        <li>Thanh toán thất bại</li>
+                        <li>Đã hoàn tiền</li>
+                    </ul>
+
+                    <p>
+                        Trạng thái thanh toán được quản lý độc lập với
+                        trạng thái xử lý đơn hàng.
+                    </p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>UniMeal</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
+            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
+            <p>&copy; 2026 UniMeal. Sản phẩm phục vụ mục đích học tập.</p>
+            <p>
+                <a href="gioi-thieu.html">Giới thiệu</a> |
+                <a href="lien-he.html">Liên hệ</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

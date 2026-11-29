@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quản lý và theo dõi đơn hàng trong hệ thống đặt món UniMeal.">
+    <title>Quản lý đơn hàng | UniMeal</title>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <span class="logo-text">UniMeal Admin</span>
+            </a>
+            <p class="admin-user">Xin chào, Quản trị viên</p>
+        </div>
+    </header>
+
+    <nav class="admin-navigation" aria-label="Điều hướng quản trị">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Tổng quan</a></li>
+                <li><a href="danh-muc.html">Danh mục</a></li>
+                <li><a href="mon-an.html">Món ăn</a></li>
+                <li><a href="tuy-chon.html">Tùy chọn món</a></li>
+                <li><a href="tai-khoan.html">Tài khoản</a></li>
+                <li><a href="khung-gio.html">Khung giờ</a></li>
+                <li><a href="don-hang.html" aria-current="page">Đơn hàng</a></li>
+                <li><a href="thanh-toan.html">Thanh toán</a></li>
+                <li><a href="thong-ke.html">Thống kê</a></li>
+                <li><a href="../index.html">Về trang khách hàng</a></li>
+                <li><a href="../../danh-sach.html">Thực đơn</a></li>
+                <li><a href="../../chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="../../gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="../../lien-he.html">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="order-management">
+            <div class="container">
+                <p class="section-label">Quản lý hoạt động</p>
+                <h1>Quản lý đơn hàng</h1>
+                <p>
+                    Theo dõi, tra cứu và kiểm soát quá trình xử lý
+                    đơn đặt món của khách hàng.
+                </p>
+
+                <section class="order-overview">
+                    <h2>Tổng quan đơn hàng</h2>
+
+                    <div class="statistics-grid">
+                        <article class="statistic-card">
+                            <h3>Tổng đơn hàng</h3>
+                            <p class="statistic-number">120</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Đơn mới</h3>
+                            <p class="statistic-number">15</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Đang thực hiện</h3>
+                            <p class="statistic-number">20</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Đã hoàn thành</h3>
+                            <p class="statistic-number">75</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Đã hủy</h3>
+                            <p class="statistic-number">10</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="order-search-section">
+                    <h2>Tìm kiếm và lọc đơn hàng</h2>
+
+                    <form action="#" method="get" class="search-form">
+                        <div class="form-group">
+                            <label for="order-keyword">Mã đơn hoặc tên khách hàng</label>
+                            <input
+                                type="search"
+                                id="order-keyword"
+                                name="keyword"
+                                placeholder="Nhập mã đơn hoặc tên khách hàng"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="order-status">Trạng thái đơn hàng</label>
+                            <select id="order-status" name="order_status">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="moi">Mới</option>
+                                <option value="dang_lam">Đang làm</option>
+                                <option value="san_sang">Sẵn sàng</option>
+                                <option value="da_nhan">Đã nhận</option>
+                                <option value="da_huy">Đã hủy</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="payment-status">Trạng thái thanh toán</label>
+                            <select id="payment-status" name="payment_status">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="pending">Chờ thanh toán</option>
+                                <option value="paid">Đã thanh toán</option>
+                                <option value="failed">Thanh toán thất bại</option>
+                                <option value="refunded">Đã hoàn tiền</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fulfillment-type">Hình thức nhận món</label>
+                            <select id="fulfillment-type" name="fulfillment_type">
+                                <option value="">Tất cả hình thức</option>
+                                <option value="pickup">Nhận tại quầy</option>
+                                <option value="delivery">Giao trong khuôn viên</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="order-date">Ngày đặt hàng</label>
+                            <input
+                                type="date"
+                                id="order-date"
+                                name="order_date"
+                            >
+                        </div>
+
+                        <button type="submit" class="button button-primary">
+                            Tìm kiếm
+                        </button>
+                    </form>
+                </section>
+
+                <section class="order-list-section">
+                    <h2>Danh sách đơn hàng</h2>
+
+                    <table>
+                        <caption>Danh sách đơn hàng minh họa</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Mã đơn</th>
+                                <th scope="col">Khách hàng</th>
+                                <th scope="col">Thời gian nhận</th>
+                                <th scope="col">Hình thức</th>
+                                <th scope="col">Tổng tiền</th>
+                                <th scope="col">Trạng thái đơn</th>
+                                <th scope="col">Thanh toán</th>
+                                <th scope="col">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>UM001</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>07:30 - 07:45</td>
+                                <td>Nhận tại quầy</td>
+                                <td>53.000đ</td>
+                                <td>Mới</td>
+                                <td>Chờ thanh toán</td>
+                                <td><a href="#order-detail-1">Xem chi tiết</a></td>
+                            </tr>
+                            <tr>
+                                <td>UM002</td>
+                                <td>Trần Thị B</td>
+                                <td>08:00 - 08:15</td>
+                                <td>Giao trong khuôn viên</td>
+                                <td>75.000đ</td>
+                                <td>Đang làm</td>
+                                <td>Đã thanh toán</td>
+                                <td><a href="#order-detail-2">Xem chi tiết</a></td>
+                            </tr>
+                            <tr>
+                                <td>UM003</td>
+                                <td>Lê Văn C</td>
+                                <td>08:15 - 08:30</td>
+                                <td>Nhận tại quầy</td>
+                                <td>45.000đ</td>
+                                <td>Sẵn sàng</td>
+                                <td>Đã thanh toán</td>
+                                <td><a href="#order-detail-3">Xem chi tiết</a></td>
+                            </tr>
+                            <tr>
+                                <td>UM004</td>
+                                <td>Phạm Thị D</td>
+                                <td>09:00 - 09:15</td>
+                                <td>Giao trong khuôn viên</td>
+                                <td>62.000đ</td>
+                                <td>Đã hủy</td>
+                                <td>Đã hoàn tiền</td>
+                                <td><a href="#order-detail-4">Xem chi tiết</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="order-detail-section">
+                    <h2>Thông tin chi tiết đơn hàng minh họa</h2>
+
+                    <article class="order-detail-card" id="order-detail-1">
+                        <h3>Đơn hàng UM001</h3>
+
+                        <dl>
+                            <dt>Khách hàng</dt>
+                            <dd>Nguyễn Văn A</dd>
+
+                            <dt>Số điện thoại</dt>
+                            <dd>0900000001</dd>
+
+                            <dt>Hình thức nhận</dt>
+                            <dd>Nhận tại quầy</dd>
+
+                            <dt>Khung giờ nhận</dt>
+                            <dd>07:30 - 07:45</dd>
+
+                            <dt>Trạng thái đơn hàng</dt>
+                            <dd>Mới</dd>
+
+                            <dt>Trạng thái thanh toán</dt>
+                            <dd>Chờ thanh toán</dd>
+                        </dl>
+
+                        <h4>Món ăn trong đơn</h4>
+                        <table>
+                            <caption>Chi tiết món ăn của đơn UM001</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tên món</th>
+                                    <th scope="col">Số lượng</th>
+                                    <th scope="col">Đơn giá</th>
+                                    <th scope="col">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Cơm gà</td>
+                                    <td>1</td>
+                                    <td>45.000đ</td>
+                                    <td>45.000đ</td>
+                                </tr>
+                                <tr>
+                                    <td>Trà đào</td>
+                                    <td>1</td>
+                                    <td>8.000đ</td>
+                                    <td>8.000đ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p><strong>Tổng thanh toán: 53.000đ</strong></p>
+                    </article>
+
+                    <article class="order-detail-card" id="order-detail-2">
+                        <h3>Đơn hàng UM002</h3>
+                        <p>
+                            Khách hàng: Trần Thị B. Đơn hàng đang được
+                            nhân viên nhà bếp chuẩn bị.
+                        </p>
+                        <p>Hình thức nhận: Giao trong khuôn viên.</p>
+                        <p>Trạng thái thanh toán: Đã thanh toán.</p>
+                    </article>
+
+                    <article class="order-detail-card" id="order-detail-3">
+                        <h3>Đơn hàng UM003</h3>
+                        <p>
+                            Khách hàng: Lê Văn C. Đơn hàng đã sẵn sàng
+                            để khách hàng đến nhận.
+                        </p>
+                        <p>Hình thức nhận: Nhận tại quầy.</p>
+                        <p>Trạng thái thanh toán: Đã thanh toán.</p>
+                    </article>
+
+                    <article class="order-detail-card" id="order-detail-4">
+                        <h3>Đơn hàng UM004</h3>
+                        <p>
+                            Khách hàng: Phạm Thị D. Đơn hàng đã bị hủy
+                            và giao dịch đã được hoàn tiền.
+                        </p>
+                        <p>Trạng thái thanh toán: Đã hoàn tiền.</p>
+                    </article>
+                </section>
+
+                <section class="order-status-rules">
+                    <h2>Quy trình và quy tắc xử lý đơn hàng</h2>
+
+                    <ol>
+                        <li>Đơn hàng mới được ghi nhận với trạng thái <strong>Mới</strong>.</li>
+                        <li>Nhân viên nhà bếp tiếp nhận và chuyển sang trạng thái <strong>Đang làm</strong>.</li>
+                        <li>Sau khi chuẩn bị xong, nhân viên chuyển sang trạng thái <strong>Sẵn sàng</strong>.</li>
+                        <li>Khi khách hàng nhận món, đơn hàng chuyển sang trạng thái <strong>Đã nhận</strong>.</li>
+                        <li>Đơn hàng chỉ được hủy hợp lệ khi đang ở trạng thái <strong>Mới</strong>.</li>
+                    </ol>
+
+                    <ul>
+                        <li>Trạng thái thanh toán được quản lý độc lập với trạng thái đơn hàng.</li>
+                        <li>Mọi lần thay đổi trạng thái đơn hàng phải được lưu vào lịch sử.</li>
+                        <li>Khi hủy đơn hợp lệ, hệ thống hoàn lại đúng một lượt sức chứa của khung giờ.</li>
+                        <li>Đơn đã hủy không được tiếp tục chuyển sang quy trình chuẩn bị món.</li>
+                        <li>Việc thay đổi trạng thái phải được kiểm tra quyền của người thực hiện.</li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="admin-footer">
+        <div class="container">
+            <p><strong>UniMeal Admin</strong> - Hệ thống quản trị.</p>
+            <p>&copy; 2026 UniMeal. Sản phẩm phục vụ mục đích học tập.</p>
+        </div>
+    </footer>
+</body>
+</html>

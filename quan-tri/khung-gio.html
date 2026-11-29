@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quản lý khung giờ nhận món và sức chứa đơn hàng của hệ thống UniMeal.">
+    <title>Quản lý khung giờ | UniMeal</title>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <a class="logo" href="index.html">
+                <span class="logo-text">UniMeal Admin</span>
+            </a>
+            <p class="admin-user">Xin chào, Quản trị viên</p>
+        </div>
+    </header>
+
+    <nav class="admin-navigation" aria-label="Điều hướng quản trị">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Tổng quan</a></li>
+                <li><a href="danh-muc.html">Danh mục</a></li>
+                <li><a href="mon-an.html">Món ăn</a></li>
+                <li><a href="tuy-chon.html">Tùy chọn món</a></li>
+                <li><a href="tai-khoan.html">Tài khoản</a></li>
+                <li><a href="khung-gio.html" aria-current="page">Khung giờ</a></li>
+                <li><a href="don-hang.html">Đơn hàng</a></li>
+                <li><a href="thanh-toan.html">Thanh toán</a></li>
+                <li><a href="thong-ke.html">Thống kê</a></li>
+                <li><a href="../index.html">Về trang khách hàng</a></li>
+                <li><a href="../../danh-sach.html">Thực đơn</a></li>
+                <li><a href="../../chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="../../gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="../../lien-he.html">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="time-slot-management">
+            <div class="container">
+                <p class="section-label">Quản lý nhận món</p>
+                <h1>Quản lý khung giờ nhận món</h1>
+                <p>
+                    Thiết lập thời gian phục vụ, sức chứa và tình trạng
+                    tiếp nhận đơn hàng theo từng khung giờ.
+                </p>
+
+                <section class="slot-overview">
+                    <h2>Tổng quan sức chứa</h2>
+
+                    <div class="statistics-grid">
+                        <article class="statistic-card">
+                            <h3>Tổng khung giờ</h3>
+                            <p class="statistic-number">40</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Khung giờ đang mở</h3>
+                            <p class="statistic-number">32</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Khung giờ đã đầy</h3>
+                            <p class="statistic-number">5</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Khung giờ tạm đóng</h3>
+                            <p class="statistic-number">3</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="slot-form-section">
+                    <h2>Tạo khung giờ mới</h2>
+
+                    <form action="#" method="post" class="admin-form">
+                        <fieldset>
+                            <legend>Thông tin khung giờ</legend>
+
+                            <div class="form-group">
+                                <label for="slot-date">Ngày phục vụ *</label>
+                                <input
+                                    type="date"
+                                    id="slot-date"
+                                    name="service_date"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="slot-start">Giờ bắt đầu *</label>
+                                <input
+                                    type="time"
+                                    id="slot-start"
+                                    name="start_time"
+                                    step="900"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="slot-end">Giờ kết thúc *</label>
+                                <input
+                                    type="time"
+                                    id="slot-end"
+                                    name="end_time"
+                                    step="900"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="slot-capacity">Sức chứa tối đa *</label>
+                                <input
+                                    type="number"
+                                    id="slot-capacity"
+                                    name="capacity"
+                                    min="1"
+                                    max="500"
+                                    value="20"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="slot-status">Trạng thái *</label>
+                                <select id="slot-status" name="status" required>
+                                    <option value="open">Đang mở</option>
+                                    <option value="closed">Tạm đóng</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="slot-note">Ghi chú</label>
+                                <textarea
+                                    id="slot-note"
+                                    name="note"
+                                    rows="3"
+                                    maxlength="500"
+                                    placeholder="Nhập ghi chú nếu có"
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="button button-primary">
+                                Tạo khung giờ
+                            </button>
+                        </fieldset>
+                    </form>
+                </section>
+
+                <section class="slot-list-section">
+                    <h2>Danh sách khung giờ</h2>
+
+                    <form action="#" method="get" class="search-form">
+                        <div class="form-group">
+                            <label for="filter-date">Lọc theo ngày</label>
+                            <input
+                                type="date"
+                                id="filter-date"
+                                name="service_date"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filter-status">Trạng thái</label>
+                            <select id="filter-status" name="status">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="open">Đang mở</option>
+                                <option value="full">Đã đầy</option>
+                                <option value="closed">Tạm đóng</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="button button-secondary">
+                            Lọc khung giờ
+                        </button>
+                    </form>
+
+                    <table>
+                        <caption>Khung giờ phục vụ minh họa ngày 30/11/2026</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Mã khung giờ</th>
+                                <th scope="col">Thời gian</th>
+                                <th scope="col">Sức chứa</th>
+                                <th scope="col">Đã đặt</th>
+                                <th scope="col">Còn lại</th>
+                                <th scope="col">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>KG001</td>
+                                <td>07:00 - 07:15</td>
+                                <td>20</td>
+                                <td>12</td>
+                                <td>8</td>
+                                <td>Đang mở</td>
+                            </tr>
+                            <tr>
+                                <td>KG002</td>
+                                <td>07:15 - 07:30</td>
+                                <td>20</td>
+                                <td>20</td>
+                                <td>0</td>
+                                <td>Đã đầy</td>
+                            </tr>
+                            <tr>
+                                <td>KG003</td>
+                                <td>07:30 - 07:45</td>
+                                <td>25</td>
+                                <td>15</td>
+                                <td>10</td>
+                                <td>Đang mở</td>
+                            </tr>
+                            <tr>
+                                <td>KG004</td>
+                                <td>07:45 - 08:00</td>
+                                <td>20</td>
+                                <td>0</td>
+                                <td>20</td>
+                                <td>Đang mở</td>
+                            </tr>
+                            <tr>
+                                <td>KG005</td>
+                                <td>08:00 - 08:15</td>
+                                <td>20</td>
+                                <td>0</td>
+                                <td>0</td>
+                                <td>Tạm đóng</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="slot-business-rules">
+                    <h2>Quy tắc quản lý khung giờ</h2>
+                    <ul>
+                        <li>Mỗi khung giờ có thời lượng 15 phút.</li>
+                        <li>Thời điểm bắt đầu phải sớm hơn thời điểm kết thúc.</li>
+                        <li>Sức chứa phải là số nguyên dương.</li>
+                        <li>Lượt nhận tại quầy và giao trong khuôn viên sử dụng chung một sức chứa.</li>
+                        <li>Không cho phép đặt thêm đơn khi khung giờ đã đạt sức chứa tối đa.</li>
+                        <li>Đơn hàng bị hủy hợp lệ khi còn ở trạng thái mới sẽ hoàn lại đúng một lượt đặt.</li>
+                        <li>Không cho phép giảm sức chứa xuống thấp hơn số lượt đã được đặt.</li>
+                        <li>Khung giờ đã có đơn hàng cần được kiểm tra trước khi thay đổi hoặc tạm đóng.</li>
+                        <li>Máy chủ phải kiểm tra sức chứa và cập nhật lượt đặt trong giao dịch cơ sở dữ liệu để tránh đặt vượt giới hạn.</li>
+                    </ul>
+                </section>
+
+                <section class="slot-capacity-example">
+                    <h2>Ví dụ tính sức chứa</h2>
+                    <p>
+                        Một khung giờ có sức chứa tối đa 20 đơn. Nếu đã có
+                        12 đơn nhận tại quầy và 8 đơn giao trong khuôn viên,
+                        khung giờ đó đã đầy và không thể nhận thêm đơn.
+                    </p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="admin-footer">
+        <div class="container">
+            <p><strong>UniMeal Admin</strong> - Hệ thống quản trị.</p>
+            <p>&copy; 2026 UniMeal. Sản phẩm phục vụ mục đích học tập.</p>
+        </div>
+    </footer>
+</body>
+</html>

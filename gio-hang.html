@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kiểm tra các món ăn đã chọn, tùy chỉnh số lượng và xem tổng tiền trước khi đặt hàng tại UniMeal.">
+    <title>Giỏ hàng | UniMeal</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="UniMeal - Trang chủ">
+                <span class="logo-text">UniMeal</span>
+            </a>
+            <p class="site-slogan">Đặt món dễ dàng - Nhận món đúng giờ</p>
+        </div>
+    </header>
+
+    <nav class="main-navigation" aria-label="Điều hướng chính">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="danh-sach.html">Thực đơn</a></li>
+                <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="cart-section">
+            <div class="container">
+                <p class="section-label">Kiểm tra lựa chọn của bạn</p>
+                <h1>Giỏ hàng của tôi</h1>
+                <p>
+                    Xem lại món ăn và số lượng đã chọn trước khi chuyển
+                    sang bước đặt hàng.
+                </p>
+
+                <div class="cart-content">
+                    <section class="cart-items-section">
+                        <h2>Món ăn đã chọn</h2>
+
+                        <article class="cart-item">
+                            <figure>
+                                <img
+                                    src="images/MonAn/com-ga.jpg"
+                                    alt="Phần cơm gà"
+                                    width="180"
+                                    height="140"
+                                >
+                                <figcaption>Cơm gà</figcaption>
+                            </figure>
+
+                            <div class="cart-item-information">
+                                <h3>Cơm gà</h3>
+                                <p>Mã món: MA001</p>
+                                <p>Giá tham khảo: 35.000 đồng</p>
+
+                                <div class="cart-item-options">
+                                    <p>Tùy chọn: Phần thường</p>
+                                    <p>Ghi chú: Không lấy hành</p>
+                                </div>
+
+                                <div class="quantity-control">
+                                    <label for="quantity-com-ga">Số lượng</label>
+                                    <input
+                                        type="number"
+                                        id="quantity-com-ga"
+                                        name="quantity_com_ga"
+                                        value="1"
+                                        min="1"
+                                        max="10"
+                                    >
+                                </div>
+
+                                <p class="cart-item-total">
+                                    Thành tiền: <strong>35.000 đồng</strong>
+                                </p>
+
+                                <button type="button" class="button button-secondary">
+                                    Xóa món
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="cart-item">
+                            <figure>
+                                <img
+                                    src="images/MonAn/tra-dao.jpg"
+                                    alt="Ly trà đào"
+                                    width="180"
+                                    height="140"
+                                >
+                                <figcaption>Trà đào</figcaption>
+                            </figure>
+
+                            <div class="cart-item-information">
+                                <h3>Trà đào</h3>
+                                <p>Mã món: MA006</p>
+                                <p>Giá tham khảo: 18.000 đồng</p>
+
+                                <div class="cart-item-options">
+                                    <p>Tùy chọn: Ít đá</p>
+                                    <p>Ghi chú: Không có</p>
+                                </div>
+
+                                <div class="quantity-control">
+                                    <label for="quantity-tra-dao">Số lượng</label>
+                                    <input
+                                        type="number"
+                                        id="quantity-tra-dao"
+                                        name="quantity_tra_dao"
+                                        value="1"
+                                        min="1"
+                                        max="10"
+                                    >
+                                </div>
+
+                                <p class="cart-item-total">
+                                    Thành tiền: <strong>18.000 đồng</strong>
+                                </p>
+
+                                <button type="button" class="button button-secondary">
+                                    Xóa món
+                                </button>
+                            </div>
+                        </article>
+                    </section>
+
+                    <aside class="cart-summary">
+                        <h2>Tổng quan đơn hàng</h2>
+
+                        <dl>
+                            <div class="summary-row">
+                                <dt>Tạm tính</dt>
+                                <dd>53.000 đồng</dd>
+                            </div>
+
+                            <div class="summary-row">
+                                <dt>Phí giao hàng</dt>
+                                <dd>0 đồng</dd>
+                            </div>
+
+                            <div class="summary-row">
+                                <dt>Giảm giá</dt>
+                                <dd>0 đồng</dd>
+                            </div>
+
+                            <div class="summary-total">
+                                <dt>Tổng cộng</dt>
+                                <dd><strong>53.000 đồng</strong></dd>
+                            </div>
+                        </dl>
+
+                        <p class="cart-summary-note">
+                            Tổng tiền trên là dữ liệu minh họa,
+                            chưa bao gồm các điều chỉnh phát sinh khi đặt hàng.
+                        </p>
+
+                        <a href="dat-hang.html" class="button button-primary">
+                            Tiến hành đặt hàng
+                        </a>
+
+                        <p>
+                            <a href="danh-sach.html">Tiếp tục chọn món</a>
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="cart-policy-section">
+            <div class="container">
+                <h2>Lưu ý về giỏ hàng</h2>
+                <ul>
+                    <li>Khách hàng cần đăng nhập để tiến hành đặt hàng.</li>
+                    <li>Số lượng mỗi món không vượt quá 10 phần trong một lựa chọn.</li>
+                    <li>Giá và tình trạng món ăn sẽ được kiểm tra lại khi gửi đơn hàng.</li>
+                    <li>Giỏ hàng được dự kiến lưu trong Session khi triển khai chức năng phía máy chủ.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>UniMeal</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
+            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
+            <p>&copy; 2026 UniMeal. Sản phẩm phục vụ mục đích học tập.</p>
+            <p>
+                <a href="gioi-thieu.html">Giới thiệu</a> |
+                <a href="lien-he.html">Liên hệ</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

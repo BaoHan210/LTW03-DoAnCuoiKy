@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Xem thông tin chi tiết món cơm gà tại UniMeal, thành phần, giá tham khảo và các tùy chọn khi đặt món.">
+    <title>Chi tiết món ăn | UniMeal</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="UniMeal - Trang chủ">
+                <span class="logo-text">UniMeal</span>
+            </a>
+            <p class="site-slogan">Đặt món dễ dàng - Nhận món đúng giờ</p>
+        </div>
+    </header>
+
+    <nav class="main-navigation" aria-label="Điều hướng chính">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="danh-sach.html">Thực đơn</a></li>
+                <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <nav class="breadcrumb" aria-label="Điều hướng phân cấp">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="danh-sach.html">Thực đơn</a></li>
+                    <li aria-current="page">Chi tiết món ăn</li>
+                </ol>
+            </div>
+        </nav>
+
+        <section class="product-detail-section">
+            <div class="container">
+                <p class="section-label">Khám phá món ngon</p>
+                <h1>Chi tiết món ăn</h1>
+
+                <article class="product-detail">
+                    <div class="product-gallery">
+                        <figure>
+                            <img
+                                src="images/MonAn/com-ga.jpg"
+                                alt="Phần cơm gà gồm cơm trắng, thịt gà và rau ăn kèm"
+                                width="600"
+                                height="450"
+                            >
+                            <figcaption>Cơm gà - Món ăn minh họa tại UniMeal</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="product-information">
+                        <p class="product-category">Cơm và món chính</p>
+                        <h2>Cơm gà</h2>
+                        <p class="product-code">Mã món: MA001</p>
+
+                        <p class="product-price">
+                            Giá tham khảo: <strong>35.000 đồng</strong>
+                        </p>
+
+                        <p class="product-description">
+                            Cơm gà là món ăn gồm cơm trắng dùng kèm thịt gà
+                            được chế biến vừa ăn và rau ăn kèm. Đây là lựa chọn
+                            phù hợp cho bữa trưa hoặc bữa tối của sinh viên.
+                        </p>
+
+                        <h3>Thông tin món ăn</h3>
+                        <table>
+                            <caption>Thông số món cơm gà</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Thông tin</th>
+                                    <th scope="col">Chi tiết</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Mã món</th>
+                                    <td>MA001</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Danh mục</th>
+                                    <td>Cơm và món chính</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Thành phần</th>
+                                    <td>Cơm, thịt gà, rau ăn kèm</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Giá tham khảo</th>
+                                    <td>35.000 đồng</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Tình trạng</th>
+                                    <td>Đang kinh doanh (dữ liệu minh họa)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="product-options-section">
+            <div class="container">
+                <h2>Tùy chọn món ăn</h2>
+                <p>
+                    Khi đặt món, khách hàng có thể lựa chọn các tùy chọn
+                    phù hợp. Đây là cấu trúc giao diện tĩnh, chưa xử lý
+                    tính toán giá hoặc lưu lựa chọn.
+                </p>
+
+                <form action="#" method="get" class="product-options-form">
+                    <fieldset>
+                        <legend>Chọn khẩu phần</legend>
+
+                        <label for="portion">Kích thước phần ăn</label>
+                        <select id="portion" name="portion">
+                            <option value="normal">Phần thường</option>
+                            <option value="large">Phần lớn</option>
+                        </select>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Chọn món ăn kèm</legend>
+
+                        <label for="side-dish">Món ăn kèm</label>
+                        <select id="side-dish" name="side-dish">
+                            <option value="none">Không chọn</option>
+                            <option value="salad">Salad</option>
+                            <option value="vegetables">Rau luộc</option>
+                        </select>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Ghi chú cho nhà bếp</legend>
+
+                        <label for="order-note">Yêu cầu thêm</label>
+                        <textarea
+                            id="order-note"
+                            name="order-note"
+                            rows="4"
+                            maxlength="300"
+                            placeholder="Ví dụ: Không lấy hành, ít cay..."
+                        ></textarea>
+                    </fieldset>
+
+                    <p>
+                        <a href="dang-nhap.html" class="button button-primary">
+                            Đăng nhập để đặt món
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <section class="product-video-section">
+            <div class="container">
+                <h2>Video giới thiệu món ăn</h2>
+                <p>
+                    Video dưới đây là vị trí minh họa cho nội dung giới thiệu
+                    món ăn. Nhóm sẽ bổ sung video phù hợp trong giai đoạn hoàn thiện.
+                </p>
+
+                <iframe
+                    src="https://www.youtube.com/embed/zDxW95100Hg"
+                    title="Video giới thiệu món cơm gà"
+                    width="560"
+                    height="315"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                ></iframe>
+            </div>
+        </section>
+
+        <section class="related-products-section">
+            <div class="container">
+                <h2>Có thể bạn cũng thích</h2>
+
+                <article class="related-product">
+                    <h3>Cơm sườn</h3>
+                    <figure>
+                        <img
+                            src="images/MonAn/com-suon.jpg"
+                            alt="Phần cơm sườn nướng ăn kèm rau"
+                            width="300"
+                            height="220"
+                        >
+                        <figcaption>Cơm sườn</figcaption>
+                    </figure>
+                    <p>Giá tham khảo: 35.000 đồng</p>
+                    <a href="danh-sach.html">Xem trong thực đơn</a>
+                </article>
+
+                <article class="related-product">
+                    <h3>Bún bò</h3>
+                    <figure>
+                        <img
+                            src="images/MonAn/bun-bo.jpg"
+                            alt="Tô bún bò với thịt bò và rau"
+                            width="300"
+                            height="220"
+                        >
+                        <figcaption>Bún bò</figcaption>
+                    </figure>
+                    <p>Giá tham khảo: 30.000 đồng</p>
+                    <a href="danh-sach.html">Xem trong thực đơn</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>UniMeal</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
+            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
+            <p>&copy; 2026 UniMeal. Sản phẩm phục vụ mục đích học tập.</p>
+            <p>
+                <a href="gioi-thieu.html">Giới thiệu</a> |
+                <a href="lien-he.html">Liên hệ</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
