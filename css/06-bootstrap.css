@@ -321,3 +321,38 @@
         transition: none;
     }
 }
+/* Logo CampusBite - Bootstrap 5 */
+
+.campus-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 1.5rem;
+}
+
+.campus-navbar .navbar-brand::before {
+    content: "";
+    display: block;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background-image: url("../images/logo.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+@media (min-width: 768px) {
+    .campus-navbar .navbar-brand {
+        font-size: 1.8rem;
+    }
+
+    .campus-navbar .navbar-brand::before {
+        width: 52px;
+        height: 52px;
+    }
+}

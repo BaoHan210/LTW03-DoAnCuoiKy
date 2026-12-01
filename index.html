@@ -3,48 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="CampusBite - Website đặt món trực tuyến dành cho sinh viên và nhân viên trong khuôn viên trường. Xem thực đơn, chọn món và nhận món đúng giờ.">
+
     <title>Trang chủ | CampusBite - Đặt món trực tuyến</title>
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+
     <!-- Ưu tiên tải ảnh banner -->
-    <link
-        rel="preload"
-        as="image"
-        href="images/MonAn/mon-an-noi-bat.jpg"
-        fetchpriority="high"
-    >
+    <link rel="preload"
+          as="image"
+          href="images/MonAn/mon-an-noi-bat.jpg"
+          fetchpriority="high">
 
     <!-- CSS dùng chung -->
     <link rel="stylesheet" href="css/01-bien.css">
     <link rel="stylesheet" href="css/02-chuan-hoa.css">
-    <link rel="stylesheet" href="css/03-bo-cuc.css">
+    <link rel="stylesheet" href="css/03-trang-chu.css">
     <link rel="stylesheet" href="css/04-thanh-phan.css">
     <link rel="stylesheet" href="css/05-tien-ich.css">
 </head>
 
 <body class="home-page">
 
+    <!-- Header -->
     <header class="site-header">
         <div class="container">
-            <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
-                <span class="logo-text">CampusBite</span>
+
+            <a class="logo"
+               href="index.html"
+               aria-label="CampusBite - Trang chủ">
+                <span class="logo-text">Campus<span class="logo-accent">Bite</span></span>
             </a>
 
             <p class="site-slogan">
                 Đặt món dễ dàng - Nhận món đúng giờ
             </p>
+
         </div>
     </header>
 
+    <!-- Thanh điều hướng -->
     <nav class="main-navigation" aria-label="Điều hướng chính">
         <div class="container">
             <ul>
-                <li><a href="index.html" aria-current="page">Trang chủ</a></li>
+                <li>
+                    <a href="index.html" aria-current="page">
+                        Trang chủ
+                    </a>
+                </li>
+
                 <li><a href="danh-sach.html">Thực đơn</a></li>
                 <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
                 <li><a href="gioi-thieu.html">Giới thiệu</a></li>
                 <li><a href="lien-he.html">Liên hệ</a></li>
-                <li><a class="nav-login" href="dang-nhap.html">Đăng nhập</a></li>
+
+                <li>
+                    <a class="nav-login" href="dang-nhap.html">
+                        Đăng nhập
+                    </a>
+                </li>
             </ul>
         </div>
     </nav>
@@ -114,7 +133,6 @@
                     <article class="food-card">
 
                         <figure>
-
                             <img
                                 src="images/MonAn/com-ga.jpg"
                                 alt="Cơm gà với thịt gà và rau ăn kèm"
@@ -126,7 +144,6 @@
                             >
 
                             <figcaption>Món ăn no bụng</figcaption>
-
                         </figure>
 
                         <h3>Cơm gà</h3>
@@ -150,7 +167,6 @@
                     <article class="food-card">
 
                         <figure>
-
                             <img
                                 src="images/MonAn/bun-bo.jpg"
                                 alt="Tô bún bò với thịt bò, rau và nước dùng"
@@ -162,7 +178,6 @@
                             >
 
                             <figcaption>Món nước</figcaption>
-
                         </figure>
 
                         <h3>Bún bò</h3>
@@ -186,7 +201,6 @@
                     <article class="food-card">
 
                         <figure>
-
                             <img
                                 src="images/MonAn/banh-mi.jpg"
                                 alt="Ổ bánh mì nhân thịt và rau tươi"
@@ -198,7 +212,6 @@
                             >
 
                             <figcaption>Món ăn nhanh</figcaption>
-
                         </figure>
 
                         <h3>Bánh mì thịt</h3>
@@ -221,12 +234,10 @@
                 </div>
 
                 <p class="view-all">
-
                     <a class="button button-secondary"
                        href="danh-sach.html">
                         Xem toàn bộ thực đơn
                     </a>
-
                 </p>
 
             </div>
@@ -389,4 +400,4 @@
     </footer>
 
 </body>
-</html>git branch --show-current
+</html>
