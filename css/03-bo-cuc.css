@@ -71,7 +71,7 @@ main > section { padding-block: var(--kc-6); }
 .payment-section { background-color: var(--mau-xanh-nhat); }
 .payment-list { display: flex; flex-wrap: wrap; gap: var(--kc-4); padding: 0; list-style: none; }
 .payment-list li { flex: 1 1 240px; min-width: 0; padding: var(--kc-5); background-color: var(--mau-trang); border-left: 4px solid var(--mau-nhan); border-radius: var(--bo-goc); box-shadow: var(--bong-nhe); }
-.payment-note { max-width: 75ch; margin-top: var(--kc-4); margin-bottom: 0; color: var(--mau-chu-phu); }
+.payment-note { max-width: none; margin-top: var(--kc-4); margin-bottom: 0; color: var(--mau-chu-phu); }
 .main-navigation .nav-login { background-color: var(--mau-chinh); color: var(--mau-trang); }
 .main-navigation .nav-login:hover, .main-navigation .nav-login:active { background-color: var(--mau-chinh-dam); color: var(--mau-trang); }
 @media (min-width: 768px) {
@@ -267,7 +267,7 @@ main > section { padding-block: var(--kc-6); }
 .contact-page .contact-form .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; grid-column: 1 / -1; gap: var(--kc-3); }
 .contact-page .contact-form .form-actions .button { width: 100%; min-height: 44px; }
 .contact-page .contact-note-section { background-color: var(--mau-nen); }
-.contact-page .contact-note { max-width: 65ch; padding: var(--kc-5); margin-bottom: 0; background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-left: 4px solid var(--mau-nhan); border-radius: var(--bo-goc); color: var(--mau-chu-phu); box-shadow: var(--bong-nhe); }
+.contact-page .contact-note { width: 100%; max-width: none; padding: var(--kc-5); margin-bottom: 0; background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-left: 4px solid var(--mau-nhan); border-radius: var(--bo-goc); color: var(--mau-chu-phu); box-shadow: var(--bong-nhe); }
 @media (min-width: 768px) {
   .contact-page .contact-hero h1 { font-size: 2.5rem; }
   .contact-page .contact-information { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -550,7 +550,7 @@ main > section { padding-block: var(--kc-6); }
 .tracking-page .order-card-footer .button { width: 100%; min-height: 44px; }
 .tracking-page .order-cancellation { padding: var(--kc-5); background-color: var(--mau-nen); border: 1px solid var(--mau-vien); border-left: 5px solid var(--mau-nhan); border-radius: var(--bo-goc); box-shadow: var(--bong-nhe); }
 .tracking-page .order-cancellation h2 { margin-bottom: var(--kc-4); color: var(--mau-nhan-dam); font-size: 1.4rem; }
-.tracking-page .order-cancellation p { max-width: 75ch; }
+.tracking-page .order-cancellation p { max-width: none; }
 .tracking-page .order-cancellation p:last-child { margin-bottom: 0; }
 @media (min-width: 768px) {
   .tracking-page .order-tracking-section h1 { font-size: 2.5rem; }
@@ -715,7 +715,7 @@ main > section { padding-block: var(--kc-6); }
 .kitchen-page .kitchen-workflow-list strong { display: block; margin-bottom: var(--kc-2); color: var(--mau-chinh); }
 .kitchen-page .form-note { padding: var(--kc-4); margin-top: var(--kc-5); margin-bottom: 0; background-color: var(--mau-nen); border-left: 4px solid var(--mau-nhan); border-radius: var(--bo-goc-nho); color: var(--mau-chu-phu); font-size: var(--co-chu-nho); }
 .kitchen-page .kitchen-update { padding: var(--kc-5); background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-left: 5px solid var(--mau-chinh); border-radius: var(--bo-goc); box-shadow: var(--bong-nhe); }
-.kitchen-page .kitchen-update p { max-width: 75ch; }
+.kitchen-page .kitchen-update p { max-width: none; }
 .kitchen-page .kitchen-update p:last-child { margin-bottom: 0; color: var(--mau-chu-phu); }
 @media (min-width: 768px) {
   .kitchen-page .page-heading h1 { font-size: 2.5rem; }

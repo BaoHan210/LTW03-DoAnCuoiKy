@@ -71,7 +71,7 @@ main > section { padding-block: var(--kc-6); }
 .payment-section { background-color: var(--mau-xanh-nhat); }
 .payment-list { display: flex; flex-wrap: wrap; gap: var(--kc-4); padding: 0; list-style: none; }
 .payment-list li { flex: 1 1 240px; min-width: 0; padding: var(--kc-5); background-color: var(--mau-trang); border-left: 4px solid var(--mau-nhan); border-radius: var(--bo-goc); box-shadow: var(--bong-nhe); }
-.payment-note { max-width: 75ch; margin-top: var(--kc-4); margin-bottom: 0; color: var(--mau-chu-phu); }
+.payment-note { max-width: none; margin-top: var(--kc-4); margin-bottom: 0; color: var(--mau-chu-phu); }
 .main-navigation .nav-login { background-color: var(--mau-chinh); color: var(--mau-trang); }
 .main-navigation .nav-login:hover, .main-navigation .nav-login:active { background-color: var(--mau-chinh-dam); color: var(--mau-trang); }
 @media (min-width: 768px) {
