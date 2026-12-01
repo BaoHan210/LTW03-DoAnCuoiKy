@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Liên hệ với CampusBite để gửi câu hỏi, góp ý hoặc yêu cầu hỗ trợ về dịch vụ đặt món trực tuyến.">
     <title>Liên hệ | CampusBite</title>
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="css/01-bien.css">
+    <link rel="stylesheet" href="css/02-chuan-hoa.css">
+    <link rel="stylesheet" href="css/03-bo-cuc.css">
+    <link rel="stylesheet" href="css/04-thanh-phan.css">
+    <link rel="stylesheet" href="css/05-tien-ich.css">
 </head>
-<body>
+
+<body class="contact-page">
+
+    <!-- Header -->
     <header class="site-header">
         <div class="container">
             <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
@@ -16,6 +26,7 @@
         </div>
     </header>
 
+    <!-- Thanh điều hướng -->
     <nav class="main-navigation" aria-label="Điều hướng chính">
         <div class="container">
             <ul>
@@ -24,60 +35,89 @@
                 <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
                 <li><a href="gioi-thieu.html">Giới thiệu</a></li>
                 <li><a href="lien-he.html" aria-current="page">Liên hệ</a></li>
-                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+                <li><a class="nav-login" href="dang-nhap.html">Đăng nhập</a></li>
             </ul>
         </div>
     </nav>
 
     <main>
+
+        <!-- Banner liên hệ -->
         <section class="contact-hero">
             <div class="container">
+
                 <p class="section-label">Chúng tôi luôn lắng nghe</p>
+
                 <h1>Liên hệ với CampusBite</h1>
-                <p>
+
+                <p class="contact-description">
                     Nếu có câu hỏi, góp ý hoặc cần hỗ trợ trong quá trình
                     sử dụng website, hãy gửi thông tin qua biểu mẫu bên dưới.
                 </p>
+
             </div>
         </section>
 
+        <!-- Thông tin liên hệ -->
         <section class="contact-information-section">
             <div class="container">
-                <h2>Thông tin liên hệ</h2>
+
+                <h2 class="section-title">Thông tin liên hệ</h2>
 
                 <div class="contact-information">
+
                     <article class="contact-item">
                         <h3>Đơn vị thực hiện</h3>
-                        <p>Nhóm sinh viên thực hiện đồ án LTW03.</p>
+
+                        <p>
+                            Nhóm sinh viên thực hiện đồ án LTW03.
+                        </p>
                     </article>
 
                     <article class="contact-item">
                         <h3>Địa điểm phục vụ</h3>
-                        <p>Khuôn viên trường học (phạm vi minh họa của đồ án).</p>
+
+                        <p>
+                            Khuôn viên trường học
+                            (phạm vi minh họa của đồ án).
+                        </p>
                     </article>
 
                     <article class="contact-item">
                         <h3>Hỗ trợ trực tuyến</h3>
-                        <p>Gửi câu hỏi và góp ý thông qua biểu mẫu liên hệ.</p>
+
+                        <p>
+                            Gửi câu hỏi và góp ý thông qua biểu mẫu liên hệ.
+                        </p>
                     </article>
+
                 </div>
             </div>
         </section>
 
+        <!-- Biểu mẫu liên hệ -->
         <section class="contact-form-section">
             <div class="container">
-                <h2>Gửi thông tin cho chúng tôi</h2>
-                <p>
+
+                <h2 class="section-title">
+                    Gửi thông tin cho chúng tôi
+                </h2>
+
+                <p class="section-description">
                     Các trường có dấu * là thông tin bắt buộc.
-                    Vui lòng cung cấp thông tin chính xác để thuận tiện hỗ trợ.
+                    Vui lòng cung cấp thông tin chính xác
+                    để thuận tiện hỗ trợ.
                 </p>
 
                 <form action="#" method="get" class="contact-form">
+
+                    <!-- Thông tin cá nhân -->
                     <fieldset>
                         <legend>Thông tin người liên hệ</legend>
 
                         <div class="form-group">
                             <label for="full-name">Họ và tên *</label>
+
                             <input
                                 type="text"
                                 id="full-name"
@@ -94,6 +134,7 @@
 
                         <div class="form-group">
                             <label for="email">Địa chỉ email *</label>
+
                             <input
                                 type="email"
                                 id="email"
@@ -107,6 +148,7 @@
 
                         <div class="form-group">
                             <label for="phone">Số điện thoại *</label>
+
                             <input
                                 type="tel"
                                 id="phone"
@@ -120,13 +162,16 @@
                                 required
                             >
                         </div>
+
                     </fieldset>
 
+                    <!-- Nội dung liên hệ -->
                     <fieldset>
                         <legend>Nội dung liên hệ</legend>
 
                         <div class="form-group">
                             <label for="subject">Chủ đề liên hệ *</label>
+
                             <select id="subject" name="subject" required>
                                 <option value="">-- Chọn chủ đề --</option>
                                 <option value="gop-y">Góp ý về website</option>
@@ -138,7 +183,10 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="contact-content">Nội dung chi tiết *</label>
+                            <label for="contact-content">
+                                Nội dung chi tiết *
+                            </label>
+
                             <textarea
                                 id="contact-content"
                                 name="content"
@@ -151,7 +199,10 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="attachment">Tệp đính kèm (nếu có)</label>
+                            <label for="attachment">
+                                Tệp đính kèm (nếu có)
+                            </label>
+
                             <input
                                 type="file"
                                 id="attachment"
@@ -160,7 +211,8 @@
                             >
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group privacy-group">
+
                             <input
                                 type="checkbox"
                                 id="privacy-agreement"
@@ -168,14 +220,19 @@
                                 value="agree"
                                 required
                             >
+
                             <label for="privacy-agreement">
                                 Tôi đồng ý cung cấp thông tin để nhóm tiếp nhận
                                 và xử lý yêu cầu liên hệ. *
                             </label>
+
                         </div>
+
                     </fieldset>
 
+                    <!-- Nút thao tác -->
                     <div class="form-actions">
+
                         <button type="submit" class="button button-primary">
                             Gửi liên hệ
                         </button>
@@ -183,34 +240,56 @@
                         <button type="reset" class="button button-secondary">
                             Nhập lại
                         </button>
+
                     </div>
+
                 </form>
             </div>
         </section>
 
+        <!-- Lưu ý -->
         <section class="contact-note-section">
             <div class="container">
-                <h2>Lưu ý</h2>
-                <p>
+
+                <h2 class="section-title">Lưu ý</h2>
+
+                <p class="contact-note">
                     Biểu mẫu hiện được xây dựng ở mức HTML tĩnh để minh họa
                     cấu trúc và khả năng kiểm tra dữ liệu của HTML5.
                     Chức năng tiếp nhận và lưu thông tin sẽ được triển khai
                     trong các chương tiếp theo.
                 </p>
+
             </div>
         </section>
+
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
-            <p><strong>CampusBite</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
-            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
-            <p>&copy; 2026 CampusBite. Sản phẩm phục vụ mục đích học tập.</p>
+
+            <p>
+                <strong>CampusBite</strong> -
+                Đặt món dễ dàng, nhận món đúng giờ.
+            </p>
+
+            <p>
+                Website đồ án Thiết kế và Lập trình Web - LTW03.
+            </p>
+
+            <p>
+                &copy; 2026 CampusBite.
+                Sản phẩm phục vụ mục đích học tập.
+            </p>
+
             <p>
                 <a href="index.html">Trang chủ</a> |
                 <a href="gioi-thieu.html">Giới thiệu</a>
             </p>
+
         </div>
     </footer>
+
 </body>
 </html>

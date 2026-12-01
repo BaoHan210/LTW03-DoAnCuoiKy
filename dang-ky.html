@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Tạo tài khoản CampusBite để trải nghiệm dịch vụ đặt món trực tuyến và theo dõi đơn hàng dành cho sinh viên.">
     <title>Đăng ký tài khoản | CampusBite</title>
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="css/01-bien.css">
+    <link rel="stylesheet" href="css/02-chuan-hoa.css">
+    <link rel="stylesheet" href="css/03-bo-cuc.css">
+    <link rel="stylesheet" href="css/04-thanh-phan.css">
+    <link rel="stylesheet" href="css/05-tien-ich.css">
 </head>
-<body>
+
+<body class="auth-page register-page">
+
+    <!-- Header -->
     <header class="site-header">
         <div class="container">
             <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
@@ -16,6 +26,7 @@
         </div>
     </header>
 
+    <!-- Thanh điều hướng -->
     <nav class="main-navigation" aria-label="Điều hướng chính">
         <div class="container">
             <ul>
@@ -24,28 +35,46 @@
                 <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
                 <li><a href="gioi-thieu.html">Giới thiệu</a></li>
                 <li><a href="lien-he.html">Liên hệ</a></li>
-                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+                <li><a class="nav-login" href="dang-nhap.html">Đăng nhập</a></li>
             </ul>
         </div>
     </nav>
 
     <main>
+
+        <!-- Khu vực đăng ký -->
         <section class="authentication-section registration-section">
             <div class="container">
+
                 <div class="authentication-content">
-                    <p class="section-label">Tham gia cùng CampusBite</p>
+
+                    <p class="section-label">
+                        Tham gia cùng CampusBite
+                    </p>
+
                     <h1>Tạo tài khoản mới</h1>
-                    <p>
+
+                    <p class="authentication-description">
                         Đăng ký tài khoản để đặt món, lựa chọn thời gian nhận
                         và theo dõi đơn hàng thuận tiện hơn.
                     </p>
 
-                    <form action="#" method="post" class="authentication-form">
-                        <fieldset>
+                    <!-- Biểu mẫu đăng ký -->
+                    <form action="#"
+                          method="post"
+                          class="authentication-form">
+
+                        <!-- Thông tin cá nhân -->
+                        <fieldset class="register-personal">
+
                             <legend>Thông tin cá nhân</legend>
 
                             <div class="form-group">
-                                <label for="full-name">Họ và tên *</label>
+
+                                <label for="full-name">
+                                    Họ và tên *
+                                </label>
+
                                 <input
                                     type="text"
                                     id="full-name"
@@ -58,10 +87,15 @@
                                     autocomplete="name"
                                     required
                                 >
+
                             </div>
 
                             <div class="form-group">
-                                <label for="email">Địa chỉ email *</label>
+
+                                <label for="email">
+                                    Địa chỉ email *
+                                </label>
+
                                 <input
                                     type="email"
                                     id="email"
@@ -71,10 +105,15 @@
                                     autocomplete="email"
                                     required
                                 >
+
                             </div>
 
                             <div class="form-group">
-                                <label for="phone">Số điện thoại *</label>
+
+                                <label for="phone">
+                                    Số điện thoại *
+                                </label>
+
                                 <input
                                     type="tel"
                                     id="phone"
@@ -86,14 +125,22 @@
                                     autocomplete="tel"
                                     required
                                 >
+
                             </div>
+
                         </fieldset>
 
-                        <fieldset>
+                        <!-- Thông tin bảo mật -->
+                        <fieldset class="register-security">
+
                             <legend>Thông tin bảo mật</legend>
 
                             <div class="form-group">
-                                <label for="password">Mật khẩu *</label>
+
+                                <label for="password">
+                                    Mật khẩu *
+                                </label>
+
                                 <input
                                     type="password"
                                     id="password"
@@ -104,10 +151,15 @@
                                     autocomplete="new-password"
                                     required
                                 >
+
                             </div>
 
                             <div class="form-group">
-                                <label for="confirm-password">Xác nhận mật khẩu *</label>
+
+                                <label for="confirm-password">
+                                    Xác nhận mật khẩu *
+                                </label>
+
                                 <input
                                     type="password"
                                     id="confirm-password"
@@ -118,13 +170,18 @@
                                     autocomplete="new-password"
                                     required
                                 >
+
                             </div>
+
                         </fieldset>
 
-                        <fieldset>
+                        <!-- Điều khoản sử dụng -->
+                        <fieldset class="register-terms">
+
                             <legend>Điều khoản sử dụng</legend>
 
-                            <div class="form-group">
+                            <div class="form-group auth-checkbox">
+
                                 <input
                                     type="checkbox"
                                     id="terms"
@@ -132,48 +189,86 @@
                                     value="agree"
                                     required
                                 >
+
                                 <label for="terms">
                                     Tôi đã đọc và đồng ý với các điều khoản
                                     sử dụng của CampusBite. *
                                 </label>
+
                             </div>
+
                         </fieldset>
 
+                        <!-- Nút thao tác -->
                         <div class="form-actions">
-                            <button type="submit" class="button button-primary">
+
+                            <button
+                                type="submit"
+                                class="button button-primary"
+                            >
                                 Đăng ký
                             </button>
 
-                            <button type="reset" class="button button-secondary">
+                            <button
+                                type="reset"
+                                class="button button-secondary"
+                            >
                                 Nhập lại
                             </button>
+
                         </div>
+
                     </form>
 
+                    <!-- Liên kết đăng nhập -->
                     <div class="authentication-links">
+
                         <p>
                             Đã có tài khoản?
-                            <a href="dang-nhap.html">Đăng nhập</a>
+                            <a href="dang-nhap.html">
+                                Đăng nhập
+                            </a>
                         </p>
+
                         <p>
-                            <a href="index.html">Quay lại trang chủ</a>
+                            <a class="back-home" href="index.html">
+                                Quay lại trang chủ
+                            </a>
                         </p>
+
                     </div>
+
                 </div>
             </div>
         </section>
+
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
-            <p><strong>CampusBite</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
-            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
-            <p>&copy; 2026 CampusBite. Sản phẩm phục vụ mục đích học tập.</p>
+
+            <p>
+                <strong>CampusBite</strong> -
+                Đặt món dễ dàng, nhận món đúng giờ.
+            </p>
+
+            <p>
+                Website đồ án Thiết kế và Lập trình Web - LTW03.
+            </p>
+
+            <p>
+                &copy; 2026 CampusBite.
+                Sản phẩm phục vụ mục đích học tập.
+            </p>
+
             <p>
                 <a href="gioi-thieu.html">Giới thiệu</a> |
                 <a href="lien-he.html">Liên hệ</a>
             </p>
+
         </div>
     </footer>
+
 </body>
 </html>
