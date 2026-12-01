@@ -1,0 +1,166 @@
+/* CampusBite - bo cuc rieng cho trang gioi thieu */
+body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; min-height: 100vh; }
+main { min-width: 0; }
+.container { width: 100%; max-width: var(--rong-toi-da); margin-inline: auto; padding-inline: var(--kc-4); }
+.site-header { background-color: var(--mau-nen); border-bottom: 1px solid var(--mau-vien); padding-block: var(--kc-4); }
+.site-header .container { display: flex; flex-direction: column; align-items: center; gap: var(--kc-3); }
+.logo { display: inline-flex; align-items: center; gap: var(--kc-2); color: var(--mau-chinh); text-decoration: none; }
+.logo-text { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; }
+.logo:hover, .logo:active { color: var(--mau-chinh-dam); }
+.site-slogan { margin: 0; color: var(--mau-chu-phu); font-size: var(--co-chu-nho); text-align: center; }
+.main-navigation { background-color: var(--mau-nen); border-bottom: 1px solid var(--mau-vien); }
+.main-navigation ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--kc-2); padding: var(--kc-3) 0; margin: 0; list-style: none; }
+.main-navigation li { margin: 0; }
+.main-navigation a { display: block; padding: 10px 16px; border-radius: var(--bo-goc-tron); text-decoration: none; color: var(--mau-chu); font-size: var(--co-chu-nho); font-weight: 600; transition: background-color var(--chuyen-dong),
+ color var(--chuyen-dong); }
+.main-navigation a:hover { background-color: var(--mau-xanh-nhat); color: var(--mau-chinh); }
+.main-navigation a:active { background-color: var(--mau-chinh-dam); color: var(--mau-trang); }
+.main-navigation a[aria-current="page"], .main-navigation a.active { background-color: var(--mau-chinh); color: var(--mau-trang); }
+main > section { padding-block: var(--kc-6); }
+.section-title { margin-bottom: var(--kc-5); color: var(--mau-chinh); font-size: 1.6rem; }
+.section-label { color: var(--mau-chinh); font-size: var(--co-chu-nho); font-weight: 700; }
+.site-footer { padding-block: var(--kc-6); background-color: var(--mau-chinh); color: var(--mau-trang); }
+.site-footer .container { display: flex; flex-direction: column; flex-wrap: wrap; align-items: center; gap: var(--kc-4); text-align: center; }
+.site-footer h2, .site-footer h3, .site-footer h4 { color: var(--mau-trang); }
+.site-footer p { margin-bottom: var(--kc-2); }
+.site-footer a { color: var(--mau-nen); text-decoration: none; }
+.site-footer a:hover { color: var(--mau-trang); text-decoration: underline; }
+.site-footer a:active { color: var(--mau-xanh-nhat); }
+.site-footer :focus-visible { outline-color: var(--mau-trang); }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+@media (min-width: 768px) {
+  .site-header .container { flex-direction: row; justify-content: space-between; }
+  .site-slogan { text-align: right; }
+  .main-navigation ul { gap: var(--kc-3); }
+  main > section { padding-block: var(--kc-7); }
+  .site-footer .container { flex-direction: row; justify-content: space-between; align-items: flex-start; text-align: left; }
+}
+@media (min-width: 1024px) {
+  .container { padding-inline: var(--kc-5); }
+  .logo-text { font-size: 2rem; }
+  .main-navigation ul { gap: var(--kc-4); }
+  .section-title { font-size: 2rem; }
+}
+.section-description { color: var(--mau-chu-phu); margin-bottom: var(--kc-5); }
+.main-navigation .nav-login { background-color: var(--mau-chinh); color: var(--mau-trang); }
+.main-navigation .nav-login:hover, .main-navigation .nav-login:active { background-color: var(--mau-chinh-dam); color: var(--mau-trang); }
+.about-page .about-hero { background: linear-gradient(
+ 120deg,
+ var(--mau-nen),
+ var(--mau-xanh-nhat)
+ ); text-align: center; }
+.about-page .about-hero .section-label { display: inline-block; padding: 8px 18px; background-color: var(--mau-xanh-nhat); border-radius: var(--bo-goc-tron); }
+.about-page .about-hero h1 { margin-bottom: var(--kc-4); font-size: 2rem; font-weight: 800; }
+.about-page .about-description { max-width: 65ch; margin-inline: auto; margin-bottom: 0; color: var(--mau-chu-phu); }
+.about-page .about-project-section { background-color: var(--mau-nen); }
+.about-page .about-project-section .container { padding-block: var(--kc-4); }
+.about-page .about-project-section p { max-width: 65ch; line-height: 1.8; }
+.about-page .about-project-section p:last-child { margin-bottom: 0; }
+.about-page .about-purpose-section { background-color: var(--mau-xanh-nhat); }
+.about-page .purpose-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kc-3); max-width: 65ch; padding: 0; margin: 0; list-style: none; }
+.about-page .purpose-list li { display: flex; align-items: flex-start; gap: var(--kc-3); min-width: 0; padding: var(--kc-4); background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc); box-shadow: var(--bong-nhe); }
+.about-page .purpose-list li::before { content: "✓"; display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; background-color: var(--mau-chinh); color: var(--mau-trang); border-radius: 50%; font-weight: 700; }
+.about-page .about-features-section { background-color: var(--mau-nen); }
+.about-page .about-features-section .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kc-5); }
+.about-page .about-features-section .section-title { grid-column: 1 / -1; margin-bottom: 0; }
+.about-page .feature-item { min-width: 0; padding: var(--kc-5); background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-top: 4px solid var(--mau-chinh); border-radius: var(--bo-goc); box-shadow: var(--bong-nhe); transition: box-shadow var(--chuyen-dong); }
+.about-page .feature-item:hover { box-shadow: var(--bong-the); }
+.about-page .feature-item h3 { font-size: var(--co-chu-lon); margin-bottom: var(--kc-3); }
+.about-page .feature-item p { max-width: 65ch; margin-bottom: 0; }
+.about-page .about-team-section { background-color: var(--mau-xanh-nhat); }
+.about-page .about-team-section .section-title { text-align: center; }
+.about-page .about-team-section .section-description { max-width: 65ch; margin-inline: auto; text-align: center; }
+.about-page .team-list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kc-5); }
+.about-page .team-member { display: flex; flex-direction: column; align-items: center; flex: 1 1 240px; min-width: 0; max-width: 360px; padding: var(--kc-5); background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc-lon); box-shadow: var(--bong-nhe); text-align: center; transition: box-shadow var(--chuyen-dong); }
+.about-page .team-member:hover { box-shadow: var(--bong-the); }
+.about-page .team-member figure { order: -1; width: 100%; margin-bottom: var(--kc-4); }
+.about-page .team-member img { width: 150px; height: 150px; max-width: 100%; margin-inline: auto; object-fit: cover; border-radius: 50%; border: 4px solid var(--mau-xanh-nhat); }
+.about-page .team-member figcaption { margin-top: var(--kc-2); color: var(--mau-chu-phu); font-size: var(--co-chu-nho); }
+.about-page .team-member h3 { font-size: var(--co-chu-lon); margin-bottom: var(--kc-3); }
+.about-page .team-role { display: inline-block; padding: 6px 14px; margin-bottom: var(--kc-4); background-color: var(--mau-xanh-nhat); color: var(--mau-chinh); border-radius: var(--bo-goc-tron); font-size: var(--co-chu-nho); font-weight: 600; }
+.about-page .team-leader { background-color: var(--mau-nen); color: var(--mau-nhan-dam); border: 1px solid var(--mau-nhan); }
+.about-page .team-member .button { width: 100%; margin-top: auto; }
+.about-page .about-technology-section { background-color: var(--mau-nen); }
+.about-page .technology-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kc-4); padding: 0; margin: 0; list-style: none; }
+.about-page .technology-list li { min-width: 0; padding: var(--kc-5); background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-left: 4px solid var(--mau-nhan); border-radius: var(--bo-goc); box-shadow: var(--bong-nhe); }
+@media (min-width: 768px) {
+  .about-page .about-hero h1 { font-size: 2.5rem; }
+  .about-page .about-features-section .container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-page .team-member { flex: 0 1 calc(50% - 12px); }
+  .about-page .technology-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .about-page .about-hero h1 { font-size: 3rem; }
+  .about-page .about-hero { padding-block: 64px; }
+  .about-page .team-member { flex: 1 1 calc(25% - 18px); }
+  .about-page .technology-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.site-header .logo, .admin-header .logo { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; min-width: 0; max-width: 100%; text-decoration: none; }
+.site-header .logo::before, .admin-header .logo::before { content: ""; display: block; width: 48px; height: 48px; flex-shrink: 0; background-image: url("../images/logo.svg"); background-repeat: no-repeat; background-position: center; background-size: contain; }
+.logo-text { font-weight: 800; letter-spacing: -1px; color: var(--mau-chinh); }
+.logo-accent { color: var(--mau-nhan-dam); }
+.kitchen-header .logo-text { color: var(--mau-trang); }
+.kitchen-header .logo-accent { color: #FFD39F; }
+.admin-header .logo::before { width: 42px; height: 42px; }
+@media (min-width: 768px) {
+  .site-header .logo::before { width: 56px; height: 56px; }
+}
+@media (min-width: 1024px) {
+  .site-header .logo::before { width: 60px; height: 60px; }
+}
+.site-header .container { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+.site-header .site-slogan { margin: 0; padding-left: 0; text-align: left; font-size: 0.875rem; color: var(--mau-chu-phu); }
+
+/* Tong quan va muc tieu: mobile first */
+.about-page .about-overview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--kc-5);
+    width: 100%;
+    max-width: var(--rong-toi-da);
+    margin-inline: auto;
+    padding: var(--kc-6) var(--kc-4);
+}
+.about-page .about-overview-grid > section {
+    min-width: 0;
+    padding: var(--kc-5);
+    border: 1px solid var(--mau-vien);
+    border-radius: var(--bo-goc-lon);
+    box-shadow: var(--bong-nhe);
+}
+.about-page .about-overview-grid > .about-project-section {
+    background-color: var(--mau-trang);
+}
+.about-page .about-overview-grid .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+.about-page .about-overview-grid .section-title {
+    font-size: 1.6rem;
+    text-align: left;
+    margin-bottom: var(--kc-5);
+}
+.about-page .about-overview-grid .purpose-list {
+    max-width: none;
+}
+@media (min-width: 768px) {
+    .about-page .about-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 40px var(--kc-5);
+    }
+}
+@media (min-width: 1024px) {
+    .about-page .about-overview-grid {
+        gap: var(--kc-6);
+        padding-block: var(--kc-7);
+    }
+    .about-page .about-overview-grid > section {
+        padding: var(--kc-6);
+    }
+    .about-page .about-overview-grid .section-title {
+        font-size: 1.8rem;
+    }
+}
