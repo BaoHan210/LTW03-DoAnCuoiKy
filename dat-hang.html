@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Xác nhận thông tin đặt món, chọn hình thức nhận hàng và khung giờ nhận món tại CampusBite.">
     <title>Đặt hàng | CampusBite</title>
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="css/01-bien.css">
+    <link rel="stylesheet" href="css/02-chuan-hoa.css">
+    <link rel="stylesheet" href="css/03-bo-cuc.css">
+    <link rel="stylesheet" href="css/04-thanh-phan.css">
+    <link rel="stylesheet" href="css/05-tien-ich.css">
 </head>
-<body>
+
+<body class="checkout-page">
+
+    <!-- Header -->
     <header class="site-header">
         <div class="container">
             <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
@@ -16,6 +26,7 @@
         </div>
     </header>
 
+    <!-- Thanh điều hướng -->
     <nav class="main-navigation" aria-label="Điều hướng chính">
         <div class="container">
             <ul>
@@ -24,27 +35,37 @@
                 <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
                 <li><a href="gioi-thieu.html">Giới thiệu</a></li>
                 <li><a href="lien-he.html">Liên hệ</a></li>
-                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+                <li><a class="nav-login" href="dang-nhap.html">Đăng nhập</a></li>
             </ul>
         </div>
     </nav>
 
     <main>
+
+        <!-- Khu vực đặt hàng -->
         <section class="checkout-section">
             <div class="container">
+
                 <p class="section-label">Hoàn tất lựa chọn</p>
-                <h1>Thông tin đặt hàng</h1>
-                <p>
+
+                <h1 class="section-title">Thông tin đặt hàng</h1>
+
+                <p class="section-description">
                     Vui lòng kiểm tra thông tin người nhận, lựa chọn hình thức
                     nhận món và khung giờ phù hợp.
                 </p>
 
                 <form action="#" method="post" class="checkout-form">
-                    <fieldset>
+
+                    <!-- 1. Thông tin người đặt hàng -->
+                    <fieldset class="checkout-customer">
                         <legend>1. Thông tin người đặt hàng</legend>
 
                         <div class="form-group">
-                            <label for="customer-name">Họ và tên *</label>
+                            <label for="customer-name">
+                                Họ và tên *
+                            </label>
+
                             <input
                                 type="text"
                                 id="customer-name"
@@ -56,7 +77,10 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="customer-phone">Số điện thoại *</label>
+                            <label for="customer-phone">
+                                Số điện thoại *
+                            </label>
+
                             <input
                                 type="tel"
                                 id="customer-phone"
@@ -72,6 +96,7 @@
 
                         <div class="form-group">
                             <label for="customer-email">Email</label>
+
                             <input
                                 type="email"
                                 id="customer-email"
@@ -80,12 +105,15 @@
                                 autocomplete="email"
                             >
                         </div>
+
                     </fieldset>
 
-                    <fieldset>
+                    <!-- 2. Hình thức nhận món -->
+                    <fieldset class="checkout-method">
                         <legend>2. Hình thức nhận món</legend>
 
-                        <div class="form-group">
+                        <div class="form-group receiving-option">
+
                             <input
                                 type="radio"
                                 id="pickup"
@@ -93,22 +121,38 @@
                                 value="pickup"
                                 required
                             >
-                            <label for="pickup">Nhận món tại quầy</label>
+
+                            <label for="pickup">
+                                Nhận món tại quầy
+                            </label>
+
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group receiving-option">
+
                             <input
                                 type="radio"
                                 id="delivery"
                                 name="receiving_method"
                                 value="delivery"
                             >
-                            <label for="delivery">Giao hàng trong khuôn viên trường</label>
+
+                            <label for="delivery">
+                                Giao hàng trong khuôn viên trường
+                            </label>
+
                         </div>
 
                         <div class="form-group">
-                            <label for="receiving-location">Địa điểm nhận món *</label>
-                            <select id="receiving-location" name="receiving_location" required>
+                            <label for="receiving-location">
+                                Địa điểm nhận món *
+                            </label>
+
+                            <select
+                                id="receiving-location"
+                                name="receiving_location"
+                                required
+                            >
                                 <option value="">-- Chọn địa điểm --</option>
                                 <option value="counter">Quầy nhận món</option>
                                 <option value="building-a">Tòa nhà A</option>
@@ -116,19 +160,25 @@
                                 <option value="library">Thư viện</option>
                                 <option value="other">Địa điểm khác trong trường</option>
                             </select>
+
                         </div>
 
                         <p class="form-note">
                             Địa điểm giao hàng chỉ áp dụng trong khuôn viên trường.
                             Nếu nhận tại quầy, khách hàng vui lòng đến quầy nhận món.
                         </p>
+
                     </fieldset>
 
-                    <fieldset>
+                    <!-- 3. Ngày và khung giờ nhận món -->
+                    <fieldset class="checkout-time">
                         <legend>3. Ngày và khung giờ nhận món</legend>
 
                         <div class="form-group">
-                            <label for="receiving-date">Ngày nhận món *</label>
+                            <label for="receiving-date">
+                                Ngày nhận món *
+                            </label>
+
                             <input
                                 type="date"
                                 id="receiving-date"
@@ -138,8 +188,15 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="receiving-time">Khung giờ nhận món *</label>
-                            <select id="receiving-time" name="receiving_time" required>
+                            <label for="receiving-time">
+                                Khung giờ nhận món *
+                            </label>
+
+                            <select
+                                id="receiving-time"
+                                name="receiving_time"
+                                required
+                            >
                                 <option value="">-- Chọn khung giờ --</option>
                                 <option value="07:00">07:00 - 07:15</option>
                                 <option value="07:15">07:15 - 07:30</option>
@@ -182,6 +239,7 @@
                                 <option value="16:30">16:30 - 16:45</option>
                                 <option value="16:45">16:45 - 17:00</option>
                             </select>
+
                         </div>
 
                         <p class="form-note">
@@ -190,13 +248,18 @@
                             và giao hàng. Khung giờ thực tế phụ thuộc vào số
                             lượng chỗ còn lại tại thời điểm đặt hàng.
                         </p>
+
                     </fieldset>
 
-                    <fieldset>
+                    <!-- 4. Ghi chú đơn hàng -->
+                    <fieldset class="checkout-note">
                         <legend>4. Ghi chú đơn hàng</legend>
 
                         <div class="form-group">
-                            <label for="order-note">Ghi chú cho nhà bếp</label>
+                            <label for="order-note">
+                                Ghi chú cho nhà bếp
+                            </label>
+
                             <textarea
                                 id="order-note"
                                 name="order_note"
@@ -204,52 +267,78 @@
                                 maxlength="500"
                                 placeholder="Ví dụ: Ít cay, không lấy hành..."
                             ></textarea>
+
                         </div>
+
                     </fieldset>
 
+                    <!-- 5. Tóm tắt đơn hàng -->
                     <section class="checkout-summary">
+
                         <h2>5. Tóm tắt đơn hàng</h2>
 
-                        <table>
-                            <caption>Danh sách món ăn trong đơn hàng minh họa</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Tên món</th>
-                                    <th scope="col">Số lượng</th>
-                                    <th scope="col">Đơn giá</th>
-                                    <th scope="col">Thành tiền</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Cơm gà</td>
-                                    <td>1</td>
-                                    <td>35.000 đồng</td>
-                                    <td>35.000 đồng</td>
-                                </tr>
-                                <tr>
-                                    <td>Trà đào</td>
-                                    <td>1</td>
-                                    <td>18.000 đồng</td>
-                                    <td>18.000 đồng</td>
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <th scope="row" colspan="3">Tổng cộng</th>
-                                    <td><strong>53.000 đồng</strong></td>
-                                </tr>
-                            </tfoot>
-                        </table>
+                        <div class="checkout-table-scroll"
+                             role="region"
+                             aria-label="Bảng tóm tắt đơn hàng"
+                             tabindex="0">
+
+                            <table class="checkout-table">
+
+                                <caption>
+                                    Danh sách món ăn trong đơn hàng minh họa
+                                </caption>
+
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Tên món</th>
+                                        <th scope="col">Số lượng</th>
+                                        <th scope="col">Đơn giá</th>
+                                        <th scope="col">Thành tiền</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Cơm gà</td>
+                                        <td>1</td>
+                                        <td>35.000 đồng</td>
+                                        <td>35.000 đồng</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Trà đào</td>
+                                        <td>1</td>
+                                        <td>18.000 đồng</td>
+                                        <td>18.000 đồng</td>
+                                    </tr>
+                                </tbody>
+
+                                <tfoot>
+                                    <tr>
+                                        <th scope="row" colspan="3">
+                                            Tổng cộng
+                                        </th>
+
+                                        <td>
+                                            <strong>53.000 đồng</strong>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+
+                            </table>
+                        </div>
 
                         <p class="form-note">
                             Thông tin món ăn và tổng tiền là dữ liệu minh họa.
                             Hệ thống thực tế sẽ kiểm tra lại giá, số lượng
                             và sức chứa khung giờ ở phía máy chủ.
                         </p>
+
                     </section>
 
-                    <div class="form-actions">
+                    <!-- Nút thao tác -->
+                    <div class="form-actions checkout-actions">
+
                         <button type="submit" class="button button-primary">
                             Xác nhận đặt hàng
                         </button>
@@ -257,22 +346,40 @@
                         <a href="gio-hang.html" class="button button-secondary">
                             Quay lại giỏ hàng
                         </a>
+
                     </div>
+
                 </form>
             </div>
         </section>
+
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
-            <p><strong>CampusBite</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
-            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
-            <p>&copy; 2026 CampusBite. Sản phẩm phục vụ mục đích học tập.</p>
+
+            <p>
+                <strong>CampusBite</strong> -
+                Đặt món dễ dàng, nhận món đúng giờ.
+            </p>
+
+            <p>
+                Website đồ án Thiết kế và Lập trình Web - LTW03.
+            </p>
+
+            <p>
+                &copy; 2026 CampusBite.
+                Sản phẩm phục vụ mục đích học tập.
+            </p>
+
             <p>
                 <a href="gioi-thieu.html">Giới thiệu</a> |
                 <a href="lien-he.html">Liên hệ</a>
             </p>
+
         </div>
     </footer>
+
 </body>
 </html>

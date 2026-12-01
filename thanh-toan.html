@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Lựa chọn phương thức thanh toán cho đơn hàng CampusBite bằng tiền mặt hoặc MoMo Sandbox.">
     <title>Thanh toán | CampusBite</title>
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="css/01-bien.css">
+    <link rel="stylesheet" href="css/02-chuan-hoa.css">
+    <link rel="stylesheet" href="css/03-bo-cuc.css">
+    <link rel="stylesheet" href="css/04-thanh-phan.css">
+    <link rel="stylesheet" href="css/05-tien-ich.css">
 </head>
-<body>
+
+<body class="payment-page">
+
+    <!-- Header -->
     <header class="site-header">
         <div class="container">
             <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
@@ -16,6 +26,7 @@
         </div>
     </header>
 
+    <!-- Thanh điều hướng -->
     <nav class="main-navigation" aria-label="Điều hướng chính">
         <div class="container">
             <ul>
@@ -24,90 +35,131 @@
                 <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
                 <li><a href="gioi-thieu.html">Giới thiệu</a></li>
                 <li><a href="lien-he.html">Liên hệ</a></li>
-                <li><a href="dang-nhap.html">Đăng nhập</a></li>
+                <li><a class="nav-login" href="dang-nhap.html">Đăng nhập</a></li>
             </ul>
         </div>
     </nav>
 
     <main>
+
+        <!-- Khu vực thanh toán -->
         <section class="payment-section">
-            <div class="container">
+            <div class="container payment-layout">
+
                 <p class="section-label">Bước cuối cùng</p>
-                <h1>Thanh toán đơn hàng</h1>
-                <p>
+
+                <h1 class="section-title">Thanh toán đơn hàng</h1>
+
+                <p class="section-description">
                     Vui lòng kiểm tra thông tin đơn hàng và lựa chọn
                     phương thức thanh toán phù hợp.
                 </p>
 
+                <!-- Thông tin đơn hàng -->
                 <section class="order-information">
+
                     <h2>Thông tin đơn hàng</h2>
 
                     <dl class="order-details">
+
                         <div>
                             <dt>Mã đơn hàng</dt>
-                            <dd>UM-2026-0001</dd>
+                            <dd class="payment-order-code">
+                                UM-2026-0001
+                            </dd>
                         </div>
+
                         <div>
                             <dt>Người đặt</dt>
                             <dd>Nguyễn Văn A</dd>
                         </div>
+
                         <div>
                             <dt>Hình thức nhận món</dt>
                             <dd>Nhận tại quầy</dd>
                         </div>
+
                         <div>
                             <dt>Khung giờ nhận</dt>
                             <dd>10:00 - 10:15</dd>
                         </div>
+
                     </dl>
                 </section>
 
+                <!-- Chi tiết thanh toán -->
                 <section class="payment-summary">
+
                     <h2>Chi tiết thanh toán</h2>
 
-                    <table>
-                        <caption>Thông tin chi phí đơn hàng minh họa</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Tên món</th>
-                                <th scope="col">Số lượng</th>
-                                <th scope="col">Thành tiền</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Cơm gà</td>
-                                <td>1</td>
-                                <td>35.000 đồng</td>
-                            </tr>
-                            <tr>
-                                <td>Trà đào</td>
-                                <td>1</td>
-                                <td>18.000 đồng</td>
-                            </tr>
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <th scope="row" colspan="2">Tổng thanh toán</th>
-                                <td><strong>53.000 đồng</strong></td>
-                            </tr>
-                        </tfoot>
-                    </table>
+                    <div class="payment-table-scroll"
+                         role="region"
+                         aria-label="Bảng chi tiết thanh toán"
+                         tabindex="0">
+
+                        <table class="payment-table">
+
+                            <caption>
+                                Thông tin chi phí đơn hàng minh họa
+                            </caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tên món</th>
+                                    <th scope="col">Số lượng</th>
+                                    <th scope="col">Thành tiền</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Cơm gà</td>
+                                    <td>1</td>
+                                    <td>35.000 đồng</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Trà đào</td>
+                                    <td>1</td>
+                                    <td>18.000 đồng</td>
+                                </tr>
+                            </tbody>
+
+                            <tfoot>
+                                <tr>
+                                    <th scope="row" colspan="2">
+                                        Tổng thanh toán
+                                    </th>
+
+                                    <td>
+                                        <strong>53.000 đồng</strong>
+                                    </td>
+                                </tr>
+                            </tfoot>
+
+                        </table>
+                    </div>
 
                     <p class="form-note">
                         Mã đơn hàng, thông tin người đặt và số tiền trên
                         chỉ là dữ liệu minh họa cho giao diện HTML.
                     </p>
+
                 </section>
 
+                <!-- Phương thức thanh toán -->
                 <section class="payment-method-section">
+
                     <h2>Chọn phương thức thanh toán</h2>
 
                     <form action="#" method="post" class="payment-form">
+
                         <fieldset>
                             <legend>Phương thức thanh toán</legend>
 
-                            <div class="payment-method">
+                            <!-- Tiền mặt -->
+                            <div class="payment-method payment-method-cash">
+
                                 <input
                                     type="radio"
                                     id="cash-payment"
@@ -115,99 +167,160 @@
                                     value="cash"
                                     required
                                 >
+
                                 <label for="cash-payment">
+
                                     <strong>Thanh toán tiền mặt</strong>
+
                                     <span>
                                         Thanh toán trực tiếp tại quầy
                                         hoặc khi nhận món.
                                     </span>
+
                                 </label>
+
                             </div>
 
-                            <div class="payment-method">
+                            <!-- MoMo -->
+                            <div class="payment-method payment-method-momo">
+
                                 <input
                                     type="radio"
                                     id="momo-payment"
                                     name="payment_method"
                                     value="momo"
                                 >
+
                                 <label for="momo-payment">
+
                                     <strong>Ví điện tử MoMo</strong>
+
                                     <span>
                                         Thanh toán trực tuyến thông qua
                                         cổng MoMo Sandbox.
                                     </span>
+
                                 </label>
+
                             </div>
+
                         </fieldset>
 
+                        <!-- Lưu ý thanh toán -->
                         <div class="payment-notice">
+
                             <h3>Lưu ý khi thanh toán trực tuyến</h3>
+
                             <ul>
                                 <li>
                                     Đơn hàng thanh toán bằng MoMo có thời hạn
                                     thanh toán dự kiến là 10 phút.
                                 </li>
+
                                 <li>
                                     Nếu giao dịch thất bại, khách hàng có thể
                                     thực hiện thanh toán lại trong thời hạn
                                     cho phép.
                                 </li>
+
                                 <li>
                                     Nếu giao dịch chưa xác định được kết quả,
                                     hệ thống cần kiểm tra trạng thái giao dịch
                                     trước khi xử lý hủy đơn.
                                 </li>
+
                                 <li>
                                     Giao dịch thành công sau khi đơn hàng đã
                                     bị hủy phải được ghi nhận để đối soát
                                     và xử lý hoàn tiền.
                                 </li>
                             </ul>
+
                         </div>
 
+                        <!-- Nút thao tác -->
                         <div class="payment-actions">
+
                             <button type="submit" class="button button-primary">
                                 Xác nhận phương thức thanh toán
                             </button>
 
-                            <a href="theo-doi-don.html" class="button button-secondary">
+                            <a href="theo-doi-don.html"
+                               class="button button-secondary">
                                 Theo dõi đơn hàng
                             </a>
+
                         </div>
+
                     </form>
                 </section>
 
+                <!-- Trạng thái thanh toán -->
                 <section class="payment-status">
+
                     <h2>Trạng thái thanh toán minh họa</h2>
 
-                    <ul>
-                        <li>Chưa thanh toán</li>
-                        <li>Đang xử lý</li>
-                        <li>Thanh toán thành công</li>
-                        <li>Thanh toán thất bại</li>
-                        <li>Đã hoàn tiền</li>
+                    <ul class="payment-status-list">
+
+                        <li class="payment-state payment-state-unpaid">
+                            Chưa thanh toán
+                        </li>
+
+                        <li class="payment-state payment-state-processing">
+                            Đang xử lý
+                        </li>
+
+                        <li class="payment-state payment-state-success">
+                            Thanh toán thành công
+                        </li>
+
+                        <li class="payment-state payment-state-failed">
+                            Thanh toán thất bại
+                        </li>
+
+                        <li class="payment-state payment-state-refunded">
+                            Đã hoàn tiền
+                        </li>
+
                     </ul>
 
                     <p>
                         Trạng thái thanh toán được quản lý độc lập với
                         trạng thái xử lý đơn hàng.
                     </p>
+
                 </section>
+
             </div>
         </section>
+
     </main>
 
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
-            <p><strong>CampusBite</strong> - Đặt món dễ dàng, nhận món đúng giờ.</p>
-            <p>Website đồ án Thiết kế và Lập trình Web - LTW03.</p>
-            <p>&copy; 2026 CampusBite. Sản phẩm phục vụ mục đích học tập.</p>
+
+            <p>
+                <strong>CampusBite</strong> -
+                Đặt món dễ dàng, nhận món đúng giờ.
+            </p>
+
+            <p>
+                Website đồ án Thiết kế và Lập trình Web - LTW03.
+            </p>
+
+            <p>
+                &copy; 2026 CampusBite.
+                Sản phẩm phục vụ mục đích học tập.
+            </p>
+
             <p>
                 <a href="gioi-thieu.html">Giới thiệu</a> |
                 <a href="lien-he.html">Liên hệ</a>
             </p>
+
         </div>
     </footer>
+
 </body>
 </html>
