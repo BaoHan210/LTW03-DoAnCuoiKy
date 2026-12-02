@@ -94,7 +94,7 @@
                         <article class="overview-card overview-new">
                             <h3>Đơn mới</h3>
 
-                            <p class="overview-number">03</p>
+                            <p class="overview-number" id="dem-moi">0</p>
 
                             <p>Đơn đang chờ tiếp nhận</p>
                         </article>
@@ -102,7 +102,7 @@
                         <article class="overview-card overview-preparing">
                             <h3>Đang chuẩn bị</h3>
 
-                            <p class="overview-number">05</p>
+                            <p class="overview-number" id="dem-dang-lam">0</p>
 
                             <p>Đơn đang được thực hiện</p>
                         </article>
@@ -110,7 +110,7 @@
                         <article class="overview-card overview-ready">
                             <h3>Sẵn sàng</h3>
 
-                            <p class="overview-number">02</p>
+                            <p class="overview-number" id="dem-san-sang">0</p>
 
                             <p>Đơn chờ khách nhận</p>
                         </article>
@@ -133,81 +133,9 @@
 
                             <h3>Đơn mới</h3>
 
-                            <!-- Đơn 0002 -->
-                            <article class="kitchen-order-card">
-
-                                <header>
-                                    <h4>Đơn UM-2026-0002</h4>
-
-                                    <p class="order-status status status-new">
-                                        Mới
-                                    </p>
-                                </header>
-
-                                <p class="kitchen-pickup-time">
-                                    <strong>Giờ nhận:</strong>
-                                    10:15 - 10:30
-                                </p>
-
-                                <p>
-                                    <strong>Hình thức:</strong>
-                                    Nhận tại quầy
-                                </p>
-
-                                <ul class="kitchen-item-list">
-                                    <li>Cơm sườn x 1</li>
-                                    <li>Trà đào x 1</li>
-                                </ul>
-
-                                <p class="kitchen-order-note">
-                                    <strong>Ghi chú:</strong>
-                                    Không lấy hành.
-                                </p>
-
-                                <a href="chi-tiet-don-bep.html"
-                                   class="button button-secondary">
-                                    Xem chi tiết
-                                </a>
-
-                            </article>
-
-                            <!-- Đơn 0003 -->
-                            <article class="kitchen-order-card">
-
-                                <header>
-                                    <h4>Đơn UM-2026-0003</h4>
-
-                                    <p class="order-status status status-new">
-                                        Mới
-                                    </p>
-                                </header>
-
-                                <p class="kitchen-pickup-time">
-                                    <strong>Giờ nhận:</strong>
-                                    10:30 - 10:45
-                                </p>
-
-                                <p>
-                                    <strong>Hình thức:</strong>
-                                    Giao hàng
-                                </p>
-
-                                <ul class="kitchen-item-list">
-                                    <li>Bún bò x 1</li>
-                                    <li>Nước suối x 1</li>
-                                </ul>
-
-                                <p class="kitchen-order-note">
-                                    <strong>Ghi chú:</strong>
-                                    Ít cay.
-                                </p>
-
-                                <a href="chi-tiet-don-bep.html"
-                                   class="button button-secondary">
-                                    Xem chi tiết
-                                </a>
-
-                            </article>
+                            <div id="ds-don-moi">
+                             <p>Đang tải đơn hàng...</p>
+                            </div>
 
                         </section>
 
@@ -216,43 +144,9 @@
 
                             <h3>Đang chuẩn bị</h3>
 
-                            <!-- Đơn 0001 -->
-                            <article class="kitchen-order-card">
-
-                                <header>
-                                    <h4>Đơn UM-2026-0001</h4>
-
-                                    <p class="order-status status status-preparing">
-                                        Đang làm
-                                    </p>
-                                </header>
-
-                                <p class="kitchen-pickup-time">
-                                    <strong>Giờ nhận:</strong>
-                                    10:00 - 10:15
-                                </p>
-
-                                <p>
-                                    <strong>Hình thức:</strong>
-                                    Nhận tại quầy
-                                </p>
-
-                                <ul class="kitchen-item-list">
-                                    <li>Cơm gà x 1</li>
-                                    <li>Trà đào x 1</li>
-                                </ul>
-
-                                <p class="kitchen-order-note">
-                                    <strong>Ghi chú:</strong>
-                                    Không có.
-                                </p>
-
-                                <a href="chi-tiet-don-bep.html"
-                                   class="button button-secondary">
-                                    Xem chi tiết
-                                </a>
-
-                            </article>
+                            <div id="ds-don-dang-lam">
+                             <p>Đang tải đơn hàng...</p>
+                            </div>
 
                         </section>
 
@@ -261,42 +155,9 @@
 
                             <h3>Sẵn sàng nhận món</h3>
 
-                            <!-- Đơn 0004 -->
-                            <article class="kitchen-order-card">
-
-                                <header>
-                                    <h4>Đơn UM-2026-0004</h4>
-
-                                    <p class="order-status status status-ready">
-                                        Sẵn sàng
-                                    </p>
-                                </header>
-
-                                <p class="kitchen-pickup-time">
-                                    <strong>Giờ nhận:</strong>
-                                    10:45 - 11:00
-                                </p>
-
-                                <p>
-                                    <strong>Hình thức:</strong>
-                                    Giao hàng
-                                </p>
-
-                                <ul class="kitchen-item-list">
-                                    <li>Mì xào x 2</li>
-                                </ul>
-
-                                <p class="kitchen-order-note">
-                                    <strong>Ghi chú:</strong>
-                                    Đóng gói riêng.
-                                </p>
-
-                                <a href="chi-tiet-don-bep.html"
-                                   class="button button-secondary">
-                                    Xem chi tiết
-                                </a>
-
-                            </article>
+                            <div id="ds-don-san-sang">
+                             <p>Đang tải đơn hàng...</p>
+                            </div>
 
                         </section>
 
@@ -351,14 +212,17 @@
                     </h2>
 
                     <p>
-                        Màn hình nhà bếp dự kiến tự động kiểm tra đơn hàng mới
-                        sau mỗi 3 đến 5 giây thông qua Fetch API.
-                    </p>
+    Màn hình nhà bếp tự động kiểm tra đơn hàng
+    sau mỗi 4 giây thông qua Fetch API.
+</p>
 
-                    <p>
-                        Trong giai đoạn HTML5, dữ liệu trên trang chỉ là
-                        dữ liệu minh họa và chưa có chức năng tự động cập nhật.
-                    </p>
+<p id="lan-cap-nhat" role="status">
+    Chưa cập nhật dữ liệu.
+</p>
+
+<p id="loi-bep" role="alert" hidden></p>
+
+<p id="thong-bao-bep" role="status" hidden></p>
 
                 </section>
 
@@ -386,5 +250,8 @@
         </div>
     </footer>
 
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/05-bep.js"></script>
 </body>
 </html>

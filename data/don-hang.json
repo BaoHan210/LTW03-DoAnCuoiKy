@@ -1,0 +1,115 @@
+
+[
+  {
+    "id": 1,
+    "ma_don": "UM-2026-0001",
+    "trang_thai": "moi",
+    "ngay_dat": "29/11/2026",
+    "nguoi_nhan": "Nguyễn Văn A",
+    "so_dien_thoai": "0900000000",
+    "gio_nhan": "10:00 - 10:15",
+    "hinh_thuc_nhan": "Nhận tại quầy",
+    "dia_diem": "Quầy nhận món CampusBite",
+    "ghi_chu": "Không lấy hành",
+    "mon_an": [
+      {
+        "ten": "Cơm gà",
+        "so_luong": 2,
+        "tuy_chon": ["Lớn", "Trứng ốp la", "Canh"],
+        "don_gia": 54000,
+        "thanh_tien": 108000
+      }
+    ],
+    "phi_giao_hang": 0,
+"tong_tien": 108000,
+    "thanh_toan": {
+      "phuong_thuc": "MoMo Sandbox",
+      "trang_thai": "da_thanh_toan",
+      "so_tien": 108000
+    }
+  },
+  {
+    "id": 2,
+    "ma_don": "UM-2026-0002",
+    "trang_thai": "moi",
+    "ngay_dat": "29/11/2026",
+    "nguoi_nhan": "Trần Văn B",
+    "so_dien_thoai": "0900000000",
+    "gio_nhan": "10:15 - 10:30",
+    "hinh_thuc_nhan": "Giao hàng",
+    "dia_diem": "Khu vực giao hàng CampusBite",
+    "ghi_chu": "Ít cay",
+    "mon_an": [
+      {
+        "ten": "Bún bò",
+        "so_luong": 1,
+        "tuy_chon": ["Ít cay"],
+        "don_gia": 40000,
+        "thanh_tien": 40000
+      }
+    ],
+    "phi_giao_hang": 0,
+"tong_tien": 40000,
+    "thanh_toan": {
+      "phuong_thuc": "Tiền mặt",
+      "trang_thai": "chua_thanh_toan",
+      "so_tien": 40000
+    }
+  },
+  {
+    "id": 3,
+    "ma_don": "UM-2026-0003",
+    "trang_thai": "dang_lam",
+    "ngay_dat": "29/11/2026",
+    "nguoi_nhan": "Lê Thị C",
+    "so_dien_thoai": "0900000000",
+    "gio_nhan": "10:30 - 10:45",
+    "hinh_thuc_nhan": "Nhận tại quầy",
+    "dia_diem": "Quầy nhận món CampusBite",
+    "ghi_chu": "Không có",
+    "mon_an": [
+      {
+        "ten": "Cơm sườn",
+        "so_luong": 1,
+        "tuy_chon": [],
+        "don_gia": 35000,
+        "thanh_tien": 35000
+      }
+    ],
+    "phi_giao_hang": 0,
+"tong_tien": 35000,
+    "thanh_toan": {
+      "phuong_thuc": "MoMo Sandbox",
+      "trang_thai": "da_thanh_toan",
+      "so_tien": 35000
+    }
+  },
+  {
+    "id": 4,
+    "ma_don": "UM-2026-0004",
+    "trang_thai": "san_sang",
+    "ngay_dat": "29/11/2026",
+    "nguoi_nhan": "Phạm Văn D",
+    "so_dien_thoai": "0900000000",
+    "gio_nhan": "10:45 - 11:00",
+    "hinh_thuc_nhan": "Giao hàng",
+    "dia_diem": "Khu vực giao hàng CampusBite",
+    "ghi_chu": "Đóng gói riêng",
+    "mon_an": [
+      {
+        "ten": "Mì xào",
+        "so_luong": 2,
+        "tuy_chon": [],
+        "don_gia": 30000,
+        "thanh_tien": 60000
+      }
+    ],
+    "phi_giao_hang": 0,
+"tong_tien": 60000,
+    "thanh_toan": {
+      "phuong_thuc": "Tiền mặt",
+      "trang_thai": "chua_thanh_toan",
+      "so_tien": 60000
+    }
+  }
+]

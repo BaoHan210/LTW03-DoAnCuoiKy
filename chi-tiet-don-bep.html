@@ -13,6 +13,75 @@
     <link rel="stylesheet" href="css/03-bo-cuc.css">
     <link rel="stylesheet" href="css/04-thanh-phan.css">
     <link rel="stylesheet" href="css/05-tien-ich.css">
+
+
+<style>
+    [hidden] {
+        display: none !important;
+    }
+
+    #nut-cap-nhat-bep:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    #bep-trang-thai-don.status-new {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    #bep-trang-thai-don.status-preparing {
+        background-color: #fef3c7;
+        color: #92400e;
+    }
+
+    #bep-trang-thai-don.status-ready {
+        background-color: #dcfce7;
+        color: #166534;
+    }
+
+    #bep-trang-thai-don.status-cancelled {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+
+
+/* Lịch sử thay đổi trạng thái đơn hàng */
+.order-history {
+    grid-column: 1 / -1;
+    background-color: #ffffff;
+    border: 1px solid #d8ded5;
+    border-top: 4px solid #245c43;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 16px;
+}
+
+.order-history h2 {
+    color: #245c43;
+    margin-bottom: 16px;
+}
+
+.order-history-item {
+    background-color: #e9f1e7;
+    border-left: 4px solid #245c43;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.order-history-item strong {
+    color: #245c43;
+}
+
+.order-history-time {
+    color: #666666;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+</style>
+
 </head>
 
 <body class="kitchen-page kitchen-detail-page">
@@ -90,164 +159,117 @@
                 </nav>
 
                 <!-- Chi tiết đơn hàng -->
-                <article class="order-detail-card">
+                <p id="loi-tai-don-bep" role="alert" hidden></p>
 
-                    <header class="order-detail-header">
+<article class="order-detail-card"
+         id="the-chi-tiet-bep" hidden>
 
-                        <div>
-                            <h2>Đơn hàng UM-2026-0001</h2>
+                    
+<header class="order-detail-header">
 
-                            <p class="kitchen-order-date">
-                                Thời gian đặt: 29/11/2026 - 09:45
-                            </p>
-                        </div>
+    <div>
+        <h2 id="bep-ma-don">Chi tiết đơn hàng</h2>
 
-                        <p class="order-status status status-preparing">
-                            Đang chuẩn bị
-                        </p>
+        <p class="kitchen-order-date" id="bep-ngay-dat">
+            Ngày đặt: --
+        </p>
+    </div>
 
-                    </header>
+    <p class="order-status status"
+       id="bep-trang-thai-don"
+       role="status">
+        Chưa có dữ liệu
+    </p>
 
-                    <!-- Thông tin khách hàng -->
-                    <section class="customer-information">
+</header>
 
-                        <h2>Thông tin khách hàng</h2>
 
-                        <dl>
-                            <div>
-                                <dt>Họ và tên</dt>
-                                <dd>Nguyễn Văn A</dd>
-                            </div>
+                    
+<!-- Thông tin khách hàng -->
+<section class="customer-information">
 
-                            <div>
-                                <dt>Số điện thoại</dt>
-                                <dd>0900000000</dd>
-                            </div>
+    <h2>Thông tin khách hàng</h2>
 
-                            <div>
-                                <dt>Hình thức nhận món</dt>
-                                <dd>Nhận tại quầy</dd>
-                            </div>
+    <dl>
+        <div>
+            <dt>Họ và tên</dt>
+            <dd id="bep-nguoi-nhan">--</dd>
+        </div>
 
-                            <div>
-                                <dt>Địa điểm nhận</dt>
-                                <dd>Quầy nhận món CampusBite</dd>
-                            </div>
+        <div>
+            <dt>Số điện thoại</dt>
+            <dd id="bep-so-dien-thoai">--</dd>
+        </div>
 
-                            <div>
-                                <dt>Khung giờ nhận</dt>
+        <div>
+            <dt>Hình thức nhận món</dt>
+            <dd id="bep-hinh-thuc-nhan">--</dd>
+        </div>
 
-                                <dd class="kitchen-detail-time">
-                                    10:00 - 10:15
-                                </dd>
-                            </div>
+        <div>
+            <dt>Địa điểm nhận</dt>
+            <dd id="bep-dia-diem">--</dd>
+        </div>
 
-                        </dl>
-                    </section>
+        <div>
+            <dt>Khung giờ nhận</dt>
+            <dd class="kitchen-detail-time"
+                id="bep-gio-nhan">--</dd>
+        </div>
+    </dl>
 
-                    <!-- Danh sách món ăn -->
-                    <section class="ordered-items">
+</section>
 
-                        <h2>Danh sách món ăn</h2>
 
-                        <!-- Món cơm gà -->
-                        <article class="ordered-item">
+                    
+<!-- Danh sách món ăn -->
+<section class="ordered-items">
 
-                            <div class="ordered-item-information">
+    <h2>Danh sách món ăn</h2>
 
-                                <h3>Cơm gà</h3>
+    <div id="bep-ds-mon">
+        <p>Đang tải danh sách món ăn...</p>
+    </div>
 
-                                <p>Số lượng: 1</p>
+</section>
 
-                                <p class="ordered-item-price">
-                                    Đơn giá: 35.000 đồng
-                                </p>
-
-                                <h4>Tùy chọn món ăn</h4>
-
-                                <ul>
-                                    <li>Phần ăn: Phần thường</li>
-                                    <li>Mức cay: Không cay</li>
-                                    <li>Dụng cụ ăn: Có muỗng và đũa</li>
-                                </ul>
-
-                            </div>
-
-                            <p class="ordered-item-total">
-                                Thành tiền:
-                                <strong>35.000 đồng</strong>
-                            </p>
-
-                        </article>
-
-                        <!-- Món trà đào -->
-                        <article class="ordered-item">
-
-                            <div class="ordered-item-information">
-
-                                <h3>Trà đào</h3>
-
-                                <p>Số lượng: 1</p>
-
-                                <p class="ordered-item-price">
-                                    Đơn giá: 18.000 đồng
-                                </p>
-
-                                <h4>Tùy chọn đồ uống</h4>
-
-                                <ul>
-                                    <li>Mức đường: 50%</li>
-                                    <li>Mức đá: Ít đá</li>
-                                </ul>
-
-                            </div>
-
-                            <p class="ordered-item-total">
-                                Thành tiền:
-                                <strong>18.000 đồng</strong>
-                            </p>
-
-                        </article>
-
-                    </section>
 
                     <!-- Ghi chú khách hàng -->
                     <section class="kitchen-notes">
 
                         <h2>Ghi chú của khách hàng</h2>
 
-                        <p>Không có ghi chú thêm.</p>
+                        <p id="bep-ghi-chu">--</p>
 
                     </section>
 
-                    <!-- Tổng kết đơn hàng -->
-                    <section class="order-total">
 
-                        <h2>Tổng kết đơn hàng</h2>
+<!-- Tổng kết đơn hàng -->
+<section class="order-total">
 
-                        <dl>
+    <h2>Tổng kết đơn hàng</h2>
 
-                            <div>
-                                <dt>Tổng tiền món ăn</dt>
-                                <dd>53.000 đồng</dd>
-                            </div>
+    <dl>
+        <div>
+            <dt>Tổng tiền món ăn</dt>
+            <dd id="bep-tong-tien-mon">--</dd>
+        </div>
 
-                            <div>
-                                <dt>Phí giao hàng</dt>
-                                <dd>0 đồng</dd>
-                            </div>
+        <div>
+            <dt>Phí giao hàng</dt>
+            <dd id="bep-phi-giao-hang">--</dd>
+        </div>
 
-                            <div class="kitchen-total-row">
-                                <dt>Tổng thanh toán</dt>
+        <div class="kitchen-total-row">
+            <dt>Tổng thanh toán</dt>
+            <dd>
+                <strong id="bep-tong-thanh-toan">--</strong>
+            </dd>
+        </div>
+    </dl>
 
-                                <dd>
-                                    <strong>53.000 đồng</strong>
-                                </dd>
-                            </div>
+</section>
 
-                        </dl>
-
-                    </section>
 
                     <!-- Trạng thái thanh toán -->
                     <section class="order-payment-status">
@@ -255,25 +277,23 @@
                         <h2>Trạng thái thanh toán</h2>
 
                         <dl>
-
                             <div>
                                 <dt>Phương thức</dt>
-                                <dd>MoMo Sandbox</dd>
+                                <dd id="bep-phuong-thuc-tt">Chưa có dữ liệu</dd>
                             </div>
 
                             <div>
                                 <dt>Trạng thái</dt>
-
                                 <dd>
-                                    <span class="status status-ready">
-                                        Đã thanh toán
+                                    <span class="status" id="bep-trang-thai-tt">
+                                        Chưa có dữ liệu
                                     </span>
                                 </dd>
                             </div>
-
                         </dl>
 
-                    </section>
+</section>
+
 
                     <!-- Cập nhật tiến độ -->
                     <section class="kitchen-processing">
@@ -281,8 +301,9 @@
                         <h2>Cập nhật tiến độ chuẩn bị</h2>
 
                         <form action="#"
-                              method="post"
-                              class="kitchen-status-form">
+      method="post"
+      class="kitchen-status-form"
+      id="form-cap-nhat-bep">
 
                             <fieldset>
 
@@ -306,12 +327,11 @@
                                 <div class="form-group kitchen-status-option option-preparing">
 
                                     <input
-                                        type="radio"
-                                        id="status-preparing"
-                                        name="order_status"
-                                        value="dang_lam"
-                                        checked
-                                    >
+    type="radio"
+    id="status-preparing"
+    name="order_status"
+    value="dang_lam"
+>
 
                                     <label for="status-preparing">
                                         Đang chuẩn bị
@@ -352,13 +372,17 @@
                             </fieldset>
 
                             <button type="submit"
-                                    class="button button-primary">
-
-                                Cập nhật trạng thái
-
-                            </button>
+        class="button button-primary"
+        id="nut-cap-nhat-bep"
+        disabled>
+    Cập nhật trạng thái
+</button>
 
                         </form>
+
+                        <p id="loi-chi-tiet-bep" role="alert" hidden></p>
+
+<p id="thong-bao-chi-tiet-bep" role="status" hidden></p>
 
                         <p class="form-note">
                             Trạng thái chỉ được chuyển theo đúng quy trình:
@@ -368,6 +392,22 @@
                         </p>
 
                     </section>
+                
+<!-- Lịch sử thay đổi trạng thái đơn hàng -->
+<section class="order-history" id="lich-su-don-bep">
+
+    <h2>Lịch sử thay đổi trạng thái</h2>
+
+    <p class="form-note">
+        Ghi nhận các lần cập nhật trạng thái
+        xử lý đơn hàng của nhà bếp.
+    </p>
+
+    <div id="bep-ds-lich-su">
+        <p>Chưa có lịch sử thay đổi trạng thái.</p>
+    </div>
+
+</section>
 
                 </article>
 
@@ -406,6 +446,10 @@
 
         </div>
     </footer>
+
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/08-chi-tiet-don-bep.js"></script>    
 
 </body>
 </html>

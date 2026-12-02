@@ -1,0 +1,209 @@
+
+// Trang quản lý đơn hàng nhà bếp
+
+document.addEventListener("DOMContentLoaded", khoiTaoBep);
+
+async function khoiTaoBep() {
+  await taiDonHang();
+
+  setInterval(async () => {
+    const nutDangXuLy = document.querySelector(
+      ".kitchen-order-card button:disabled"
+    );
+
+    if (!nutDangXuLy) {
+      await taiDonHang();
+    }
+  }, 4000);
+}
+
+// 1. Lấy danh sách đơn hàng từ API
+async function taiDonHang() {
+  const oLoi = document.getElementById("loi-bep");
+
+  const ketQua = await goiApi("GET", "/api/bep/don-hang");
+
+  if (!ketQua.success) {
+    hienThiLoi(oLoi, ketQua.message);
+    return;
+  }
+
+  anLoi(oLoi);
+
+  veBangDonHang(ketQua.data);
+
+  document.getElementById("lan-cap-nhat").textContent =
+    "Cập nhật lần cuối: " +
+    new Date().toLocaleTimeString("vi-VN");
+}
+
+// 2. Phân loại đơn hàng theo trạng thái
+function veBangDonHang(ds) {
+  const donMoi = ds.filter(
+    (don) => don.trang_thai === "moi"
+  );
+
+  const donDangLam = ds.filter(
+    (don) => don.trang_thai === "dang_lam"
+  );
+
+  const donSanSang = ds.filter(
+    (don) => don.trang_thai === "san_sang"
+  );
+
+  // Cập nhật số lượng đơn
+  document.getElementById("dem-moi").textContent =
+    donMoi.length;
+
+  document.getElementById("dem-dang-lam").textContent =
+    donDangLam.length;
+
+  document.getElementById("dem-san-sang").textContent =
+    donSanSang.length;
+
+  // Hiển thị đơn vào từng cột
+  veCotDon("ds-don-moi", donMoi);
+  veCotDon("ds-don-dang-lam", donDangLam);
+  veCotDon("ds-don-san-sang", donSanSang);
+}
+
+// 3. Hiển thị đơn hàng trong từng cột
+function veCotDon(idVung, danhSach) {
+  const vung = document.getElementById(idVung);
+  vung.innerHTML = "";
+
+  if (danhSach.length === 0) {
+    vung.textContent = "Không có đơn hàng.";
+    return;
+  }
+
+  const tenTrangThai = {
+    moi: "Mới",
+    dang_lam: "Đang làm",
+    san_sang: "Sẵn sàng",
+  };
+
+  const lopTrangThai = {
+    moi: "status-new",
+    dang_lam: "status-preparing",
+    san_sang: "status-ready",
+  };
+
+  danhSach.forEach((don) => {
+    const article = document.createElement("article");
+    article.className = "kitchen-order-card";
+
+    const dsMon = don.mon_an.map((mon) => `
+      <li>
+        ${thoatHtml(mon.ten)} x ${Number(mon.so_luong)}
+        <p>${thoatHtml(mon.tuy_chon.join(", "))}</p>
+      </li>
+    `).join("");
+
+    article.innerHTML = `
+      <header>
+        <h4>Đơn ${thoatHtml(don.ma_don)}</h4>
+
+        <p class="order-status status ${lopTrangThai[don.trang_thai]}">
+          ${tenTrangThai[don.trang_thai]}
+        </p>
+      </header>
+
+      <p class="kitchen-pickup-time">
+        <strong>Giờ nhận:</strong>
+        ${thoatHtml(don.gio_nhan)}
+      </p>
+
+      <p>
+        <strong>Hình thức:</strong>
+        ${thoatHtml(don.hinh_thuc_nhan)}
+      </p>
+
+      <ul class="kitchen-item-list">
+        ${dsMon}  
+      </ul>
+
+      <p class="kitchen-order-note">
+        <strong>Ghi chú:</strong>
+        ${thoatHtml(don.ghi_chu || "Không có")}
+      </p>
+    `;
+
+// Xác định trạng thái tiếp theo
+const trangThaiTiep = {
+  moi: "dang_lam",
+  dang_lam: "san_sang",
+  san_sang: "da_nhan",
+};
+
+const tenNut = {
+  moi: "Tiếp nhận đơn",
+  dang_lam: "Hoàn thành món",
+  san_sang: "Xác nhận đã nhận",
+};
+
+const nut = document.createElement("button");
+
+nut.type = "button";
+nut.className = "button button-primary";
+nut.textContent = tenNut[don.trang_thai];
+
+nut.addEventListener("click", () => {
+  capNhatTrangThai(
+    don.id,
+    trangThaiTiep[don.trang_thai],
+    nut
+  );
+});
+
+article.appendChild(nut);
+
+
+// Tạo nút xem chi tiết đơn hàng
+const nutChiTiet = document.createElement("a");
+
+nutChiTiet.href =
+  "chi-tiet-don-bep.html?id=" + encodeURIComponent(don.id);
+
+nutChiTiet.className = "button button-secondary";
+
+nutChiTiet.textContent = "Xem chi tiết";
+
+nutChiTiet.style.marginTop = "8px";
+nutChiTiet.style.width = "100%";
+
+article.appendChild(nutChiTiet);
+
+    vung.appendChild(article);
+  });
+}
+
+// 4. Cập nhật trạng thái đơn hàng
+async function capNhatTrangThai(id, trangThai, nut) {
+  const oLoi = document.getElementById("loi-bep");
+  const oOk = document.getElementById("thong-bao-bep");
+
+  anLoi(oLoi);
+  anLoi(oOk);
+
+  nut.disabled = true;
+
+  const ketQua = await goiApi(
+    "PATCH",
+    "/api/bep/don-hang/" + id + "/trang-thai",
+    { trang_thai: trangThai }
+  );
+
+  nut.disabled = false;
+
+  if (!ketQua.success) {
+    hienThiLoi(oLoi, ketQua.message);
+    return;
+  }
+
+  await taiDonHang();
+
+  oOk.textContent = ketQua.message;
+  oOk.hidden = false;
+}
+

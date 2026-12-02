@@ -153,39 +153,16 @@
                 <h2 class="section-title">Tùy chọn món ăn</h2>
 
                 <p class="section-description">
-                    Khi đặt món, khách hàng có thể lựa chọn các tùy chọn
-                    phù hợp. Đây là cấu trúc giao diện tĩnh, chưa xử lý
-                    tính toán giá hoặc lưu lựa chọn.
+                    Khi đặt món, khách hàng có thể lựa chọn kích cỡ,
+                    đồ ăn kèm và số lượng phù hợp. Giá tạm tính sẽ
+                    được tự động cập nhật theo các tùy chọn đã chọn.
                 </p>
 
-                <form action="#" method="get" class="product-options-form">
+                <form action="#" method="get" class="product-options-form" data-mon-id="1">
 
-                    <fieldset>
-                        <legend>Chọn khẩu phần</legend>
-
-                        <label for="portion">
-                            Kích thước phần ăn
-                        </label>
-
-                        <select id="portion" name="portion">
-                            <option value="normal">Phần thường</option>
-                            <option value="large">Phần lớn</option>
-                        </select>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend>Chọn món ăn kèm</legend>
-
-                        <label for="side-dish">
-                            Món ăn kèm
-                        </label>
-
-                        <select id="side-dish" name="side-dish">
-                            <option value="none">Không chọn</option>
-                            <option value="salad">Salad</option>
-                            <option value="vegetables">Rau luộc</option>
-                        </select>
-                    </fieldset>
+                    <div id="vung-tuy-chon">
+                       <p>Đang tải tùy chọn...</p>
+                    </div>
 
                     <fieldset class="product-note">
                         <legend>Ghi chú cho nhà bếp</legend>
@@ -201,11 +178,48 @@
                         ></textarea>
                     </fieldset>
 
-                    <p class="product-actions">
-                        <a href="dang-nhap.html" class="button button-primary">
-                            Đăng nhập để đặt món
-                        </a>
-                    </p>
+                    
+        <!-- Số lượng món ăn -->
+        <fieldset>
+            <legend>Số lượng</legend>
+
+            <label for="so-luong">Số lượng món:</label>
+
+            <input
+              type="number"
+              id="so-luong"
+              name="so-luong"
+              min="1"
+              max="20"
+              step="1"
+              value="1"
+              required
+        >
+         </fieldset>
+
+         <!-- Giá tạm tính -->
+         <p class="product-price">
+             Tạm tính:
+             <strong id="tam-tinh" aria-live="polite">
+                 35.000 đồng
+             </strong>
+         </p>
+
+         <!-- Thông báo lỗi -->
+         <p id="loi-tuy-chon" role="alert" hidden></p>
+
+         <!-- Thông báo thành công -->
+         <p id="thong-bao-ok" role="status" hidden></p>
+
+         <!-- Nút thêm vào giỏ hàng -->
+         <div class="product-actions">
+             <button
+                 type="button"
+                 id="nut-them-gio"
+                 class="button button-primary">
+                Thêm vào giỏ hàng
+             </button>
+         </div>
 
                 </form>
             </div>
@@ -223,18 +237,23 @@
                     Video dưới đây là vị trí minh họa cho nội dung giới thiệu
                     món ăn. Nhóm sẽ bổ sung video phù hợp trong giai đoạn hoàn thiện.
                 </p>
-
                 <iframe
-                    class="product-video"
-                    src="https://www.youtube.com/embed/zDxW95100Hg"
-                    title="Video giới thiệu món cơm gà"
-                    width="560"
-                    height="315"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                ></iframe>
+    class="product-video"
+    src="https://www.youtube.com/embed/zDxW95100Hg"
+    title="Video giới thiệu món cơm gà"
+    width="560"
+    height="315"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+></iframe>
+
+                <p class="product-actions">
+                    <a href="dang-nhap.html" class="button button-primary">
+                        Đăng nhập để đặt món
+                    </a>
+                </p>
 
             </div>
         </section>
@@ -326,5 +345,8 @@
         </div>
     </footer>
 
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/03-chi-tiet.js"></script>
 </body>
 </html>
