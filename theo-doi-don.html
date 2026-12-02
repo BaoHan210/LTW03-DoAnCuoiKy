@@ -13,6 +13,50 @@
     <link rel="stylesheet" href="css/03-bo-cuc.css">
     <link rel="stylesheet" href="css/04-thanh-phan.css">
     <link rel="stylesheet" href="css/05-tien-ich.css">
+
+     <style>
+    [hidden] {
+        display: none !important;
+    }
+
+    .order-polling {
+        grid-area: auto;
+        grid-column: 1 / -1;
+        background-color: #ffffff;
+        border: 1px solid #dddddd;
+        border-radius: 16px;
+        padding: 24px;
+    }
+
+    .order-polling h3 {
+        color: #245c43;
+        margin-bottom: 16px;
+    }
+
+
+/* Màu trạng thái xử lý đơn hàng */
+
+#trang-thai-don.status-new {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+#trang-thai-don.status-preparing {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+#trang-thai-don.status-ready {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+#trang-thai-don.status-cancelled {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+</style>
 </head>
 
 <body class="tracking-page">
@@ -60,7 +104,8 @@
 
                     <h2>Tra cứu đơn hàng</h2>
 
-                    <form action="#" method="get" class="tracking-form">
+                    <form action="#" method="get"
+                          class="tracking-form" id="form-tra-cuu">
 
                         <div class="form-group">
                             <label for="order-code">
@@ -98,24 +143,27 @@
                         </button>
 
                     </form>
+
+                    <p id="loi-tra-cuu" role="alert" hidden></p>
+                    <p id="thong-bao-tra-cuu" role="status" hidden></p>
                 </section>
 
                 <!-- Thẻ đơn hàng -->
-                <article class="order-card">
+                <article class="order-card" id="the-don-hang" hidden>
 
                     <!-- Thông tin đầu đơn hàng -->
                     <header class="order-card-header">
 
                         <div>
-                            <h2>Đơn hàng UM-2026-0001</h2>
-
-                            <p class="order-date">
-                                Ngày đặt: 29/11/2026
-                            </p>
+                             <h2 id="ma-don-hang">Đơn hàng</h2>
+                             <p class="order-date" id="ngay-dat">
+                               Ngày đặt: --
+                             </p>
                         </div>
 
-                        <p class="order-status status status-preparing">
-                            Đang chuẩn bị
+                        <p class="order-status status"
+                        id="trang-thai-don" role="status">
+                              Chưa có dữ liệu
                         </p>
 
                     </header>
@@ -125,9 +173,9 @@
 
                         <h3>Tiến trình xử lý đơn hàng</h3>
 
-                        <ol class="progress-list">
+                        <ol class="progress-list" id="tien-trinh-don">
 
-                            <li class="progress-item completed">
+                            <li class="progress-item">
                                 <strong>Đã tiếp nhận</strong>
 
                                 <p>
@@ -135,8 +183,7 @@
                                 </p>
                             </li>
 
-                            <li class="progress-item current"
-                                aria-current="step">
+                            <li class="progress-item">
 
                                 <strong>Đang chuẩn bị</strong>
 
@@ -175,24 +222,22 @@
 
                             <div>
                                 <dt>Người nhận</dt>
-                                <dd>Nguyễn Văn A</dd>
+                                <dd id="nguoi-nhan">--</dd>
                             </div>
 
                             <div>
                                 <dt>Hình thức nhận</dt>
-                                <dd>Nhận tại quầy</dd>
+                                <dd id="hinh-thuc-nhan">--</dd>
                             </div>
 
                             <div>
                                 <dt>Địa điểm</dt>
-                                <dd>Quầy nhận món CampusBite</dd>
+                                <dd id="dia-diem-nhan">--</dd>
                             </div>
 
                             <div>
                                 <dt>Khung giờ dự kiến</dt>
-                                <dd class="pickup-time">
-                                    10:00 - 10:15
-                                </dd>
+                                <dd class="pickup-time" id="gio-nhan">--</dd>
                             </div>
 
                         </dl>
@@ -223,20 +268,10 @@
                                     </tr>
                                 </thead>
 
-                                <tbody>
-
-                                    <tr>
-                                        <td>Cơm gà</td>
-                                        <td>1</td>
-                                        <td>35.000 đồng</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Trà đào</td>
-                                        <td>1</td>
-                                        <td>18.000 đồng</td>
-                                    </tr>
-
+                                <tbody id="ds-mon-don">
+                                     <tr>
+                                     <td colspan="3">Chưa có dữ liệu.</td>
+                                     </tr>
                                 </tbody>
 
                                 <tfoot>
@@ -247,7 +282,7 @@
                                         </th>
 
                                         <td>
-                                            <strong>53.000 đồng</strong>
+                                            <strong id="tong-tien-don">--</strong>
                                         </td>
                                     </tr>
 
@@ -267,15 +302,15 @@
 
                             <div>
                                 <dt>Phương thức</dt>
-                                <dd>MoMo Sandbox</dd>
+                                <dd id="phuong-thuc-thanh-toan">--</dd>
                             </div>
 
                             <div>
                                 <dt>Trạng thái thanh toán</dt>
 
                                 <dd>
-                                    <span class="status status-ready">
-                                        Đã thanh toán
+                                    <span class="status" id="trang-thai-thanh-toan">
+                                       Chưa có dữ liệu
                                     </span>
                                 </dd>
                             </div>
@@ -283,9 +318,8 @@
                             <div>
                                 <dt>Số tiền</dt>
 
-                                <dd class="tracking-payment-price">
-                                    53.000 đồng
-                                </dd>
+                                <dd class="tracking-payment-price"
+                                  id="so-tien-thanh-toan">--</dd>
                             </div>
 
                         </dl>
@@ -297,6 +331,21 @@
 
                     </section>
 
+                    <section class="order-polling">
+
+    <h3>Cập nhật trạng thái tự động</h3>
+
+    <p>
+        Hệ thống kiểm tra trạng thái đơn hàng
+        sau mỗi 4 giây thông qua Fetch API.
+    </p>
+
+    <p id="lan-cap-nhat-don" role="status">
+        Chưa cập nhật dữ liệu.
+    </p>
+
+</section>
+ 
                     <!-- Hỗ trợ đơn hàng -->
                     <footer class="order-card-footer">
 
@@ -371,5 +420,8 @@
         </div>
     </footer>
 
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/06-theo-doi-don.js"></script>
 </body>
 </html>

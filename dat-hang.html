@@ -13,6 +13,17 @@
     <link rel="stylesheet" href="css/03-bo-cuc.css">
     <link rel="stylesheet" href="css/04-thanh-phan.css">
     <link rel="stylesheet" href="css/05-tien-ich.css">
+
+<style>
+    [hidden] {
+        display: none !important;
+    }
+
+    #nut-xac-nhan-dat-hang:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+</style>
 </head>
 
 <body class="checkout-page">
@@ -56,7 +67,8 @@
                     nhận món và khung giờ phù hợp.
                 </p>
 
-                <form action="#" method="post" class="checkout-form">
+                <form action="#" method="post"
+      class="checkout-form" id="form-dat-hang">
 
                     <!-- 1. Thông tin người đặt hàng -->
                     <fieldset class="checkout-customer">
@@ -278,16 +290,16 @@
 
                         <h2>5. Tóm tắt đơn hàng</h2>
 
-                        <div class="checkout-table-scroll"
-                             role="region"
-                             aria-label="Bảng tóm tắt đơn hàng"
-                             tabindex="0">
+<div class="checkout-table-scroll"
+     role="region"
+     aria-label="Bảng tóm tắt đơn hàng"
+     tabindex="0">
 
-                            <table class="checkout-table">
+    <table class="checkout-table">
 
-                                <caption>
-                                    Danh sách món ăn trong đơn hàng minh họa
-                                </caption>
+        <caption>
+            Danh sách món ăn đã chọn trong giỏ hàng
+        </caption>
 
                                 <thead>
                                     <tr>
@@ -298,21 +310,11 @@
                                     </tr>
                                 </thead>
 
-                                <tbody>
-                                    <tr>
-                                        <td>Cơm gà</td>
-                                        <td>1</td>
-                                        <td>35.000 đồng</td>
-                                        <td>35.000 đồng</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Trà đào</td>
-                                        <td>1</td>
-                                        <td>18.000 đồng</td>
-                                        <td>18.000 đồng</td>
-                                    </tr>
-                                </tbody>
+                                <tbody id="ds-mon-dat-hang">
+    <tr>
+        <td colspan="4">Đang tải giỏ hàng...</td>
+    </tr>
+</tbody>
 
                                 <tfoot>
                                     <tr>
@@ -321,7 +323,7 @@
                                         </th>
 
                                         <td>
-                                            <strong>53.000 đồng</strong>
+                                            <strong id="tong-tien-dat-hang">0 đồng</strong>
                                         </td>
                                     </tr>
                                 </tfoot>
@@ -330,19 +332,26 @@
                         </div>
 
                         <p class="form-note">
-                            Thông tin món ăn và tổng tiền là dữ liệu minh họa.
-                            Hệ thống thực tế sẽ kiểm tra lại giá, số lượng
-                            và sức chứa khung giờ ở phía máy chủ.
-                        </p>
+    Thông tin món ăn và tổng tiền được lấy từ giỏ hàng.
+    Hệ thống thực tế sẽ kiểm tra lại giá, số lượng
+    và sức chứa khung giờ ở phía máy chủ.
+</p>
+
+<p id="loi-dat-hang" role="alert" hidden></p>
+
+<p id="thong-bao-dat-hang" role="status" hidden></p>
 
                     </section>
 
                     <!-- Nút thao tác -->
                     <div class="form-actions checkout-actions">
 
-                        <button type="submit" class="button button-primary">
-                            Xác nhận đặt hàng
-                        </button>
+                        <button type="submit"
+        class="button button-primary"
+        id="nut-xac-nhan-dat-hang"
+        disabled>
+    Xác nhận đặt hàng
+</button>
 
                         <a href="gio-hang.html" class="button button-secondary">
                             Quay lại giỏ hàng
@@ -381,6 +390,10 @@
 
         </div>
     </footer>
+
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/07-dat-hang.js"></script>
 
 </body>
 </html>

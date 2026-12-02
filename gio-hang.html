@@ -13,6 +13,12 @@
     <link rel="stylesheet" href="css/03-bo-cuc.css">
     <link rel="stylesheet" href="css/04-thanh-phan.css">
     <link rel="stylesheet" href="css/05-tien-ich.css">
+<style>
+    #nut-dat-hang[aria-disabled="true"] {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+</style>
 </head>
 
 <body class="cart-page">
@@ -65,126 +71,18 @@
 
                         <h2>Món ăn đã chọn</h2>
 
-                        <!-- Món cơm gà -->
-                        <article class="cart-item">
+                        
+                    <!-- Danh sách món ăn được tải bằng JavaScript -->
+                    <div id="danh-sach-gio">
+                    <p>Đang tải giỏ hàng...</p>
+                    </div>
 
-                            <figure>
-                                <img
-                                    src="images/MonAn/com-ga.jpg"
-                                    alt="Phần cơm gà"
-                                    width="180"
-                                    height="140"
-                                >
-                                <figcaption>Cơm gà</figcaption>
-                            </figure>
+                    <!-- Thông báo lỗi -->
+                    <p id="loi-gio-hang" role="alert" hidden></p>
 
-                            <div class="cart-item-information">
+                    <!-- Thông báo thành công -->
+                    <p id="thong-bao-gio-hang" role="status" hidden></p>
 
-                                <h3>Cơm gà</h3>
-
-                                <p class="cart-item-code">
-                                    Mã món: MA001
-                                </p>
-
-                                <p class="cart-item-price">
-                                    Giá tham khảo: 35.000 đồng
-                                </p>
-
-                                <div class="cart-item-options">
-                                    <p>Tùy chọn: Phần thường</p>
-                                    <p>Ghi chú: Không lấy hành</p>
-                                </div>
-
-                                <div class="quantity-control">
-                                    <label for="quantity-com-ga">
-                                        Số lượng
-                                    </label>
-
-                                    <input
-                                        type="number"
-                                        id="quantity-com-ga"
-                                        name="quantity_com_ga"
-                                        value="1"
-                                        min="1"
-                                        max="10"
-                                    >
-                                </div>
-
-                                <p class="cart-item-total">
-                                    Thành tiền:
-                                    <strong>35.000 đồng</strong>
-                                </p>
-
-                                <button
-                                    type="button"
-                                    class="button button-secondary cart-remove"
-                                >
-                                    Xóa món
-                                </button>
-
-                            </div>
-                        </article>
-
-                        <!-- Món trà đào -->
-                        <article class="cart-item">
-
-                            <figure>
-                                <img
-                                    src="images/MonAn/tra-dao.jpg"
-                                    alt="Ly trà đào"
-                                    width="180"
-                                    height="140"
-                                    loading="lazy"
-                                >
-                                <figcaption>Trà đào</figcaption>
-                            </figure>
-
-                            <div class="cart-item-information">
-
-                                <h3>Trà đào</h3>
-
-                                <p class="cart-item-code">
-                                    Mã món: MA006
-                                </p>
-
-                                <p class="cart-item-price">
-                                    Giá tham khảo: 18.000 đồng
-                                </p>
-
-                                <div class="cart-item-options">
-                                    <p>Tùy chọn: Ít đá</p>
-                                    <p>Ghi chú: Không có</p>
-                                </div>
-
-                                <div class="quantity-control">
-                                    <label for="quantity-tra-dao">
-                                        Số lượng
-                                    </label>
-
-                                    <input
-                                        type="number"
-                                        id="quantity-tra-dao"
-                                        name="quantity_tra_dao"
-                                        value="1"
-                                        min="1"
-                                        max="10"
-                                    >
-                                </div>
-
-                                <p class="cart-item-total">
-                                    Thành tiền:
-                                    <strong>18.000 đồng</strong>
-                                </p>
-
-                                <button
-                                    type="button"
-                                    class="button button-secondary cart-remove"
-                                >
-                                    Xóa món
-                                </button>
-
-                            </div>
-                        </article>
 
                     </section>
 
@@ -197,7 +95,7 @@
 
                             <div class="summary-row">
                                 <dt>Tạm tính</dt>
-                                <dd>53.000 đồng</dd>
+                                <dd id="tam-tinh-gio">0 đồng</dd>
                             </div>
 
                             <div class="summary-row">
@@ -213,20 +111,22 @@
                             <div class="summary-total">
                                 <dt>Tổng cộng</dt>
                                 <dd>
-                                    <strong>53.000 đồng</strong>
+                                    <strong id="tong-cong" aria-live="polite">0 đồng</strong>
                                 </dd>
                             </div>
 
                         </dl>
 
                         <p class="cart-summary-note">
-                            Tổng tiền trên là dữ liệu minh họa,
-                            chưa bao gồm các điều chỉnh phát sinh khi đặt hàng.
+                             Tổng tiền được cập nhật theo số lượng và tùy chọn.
+                             Giá chính thức sẽ được máy chủ kiểm tra khi đặt hàng.
                         </p>
 
-                        <a href="dat-hang.html" class="button button-primary">
-                            Tiến hành đặt hàng
-                        </a>
+                        <a href="dat-hang.html"
+   class="button button-primary"
+   id="nut-dat-hang">
+    Tiến hành đặt hàng
+</a>
 
                         <p class="continue-shopping">
                             <a href="danh-sach.html">
@@ -252,7 +152,7 @@
                     </li>
 
                     <li>
-                        Số lượng mỗi món không vượt quá 10 phần
+                        Số lượng mỗi món không vượt quá 20 phần
                         trong một lựa chọn.
                     </li>
 
@@ -298,5 +198,8 @@
         </div>
     </footer>
 
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/04-gio-hang.js"></script>
 </body>
 </html>
