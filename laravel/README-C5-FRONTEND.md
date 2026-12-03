@@ -1,0 +1,3 @@
+# Tích hợp C5 – CampusBite
+
+Bản chạy Laravel nằm trong `public/`, dựa trên ZIP C2–C4 ban đầu. Giữ nguyên bản frontend gốc ngoài Laravel. Mở `/index.html`, `/danh-sach.html`, `/dang-nhap.html`, `/gio-hang.html`, `/dat-hang.html`, `/theo-doi-don.html`. Các API thật cùng origin, dùng cookie Session và XSRF-TOKEN. Giỏ hàng chuyển `items` thành `danh_sach` ở lớp JS để tương thích C4. Checkout dùng tiền mặt; chưa kích hoạt MoMo. Thực đơn chỉ có món đã seed; phần mô tả chi tiết và trang chủ còn nội dung giới thiệu mẫu. Bếp, quản trị CRUD, thanh toán MoMo và tích hợp triển khai toàn hệ thống thuộc phần phối hợp C6–C8, không nằm trong gói này. Không đưa .env, vendor, file upload thử nghiệm, cookie hay bản dump CSDL lên Git.

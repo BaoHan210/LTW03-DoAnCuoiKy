@@ -1,0 +1,358 @@
+/* =========================================
+   CAMPUSBITE - BOOTSTRAP 5
+   ========================================= */
+
+/* 1. Biến màu và tùy chỉnh Bootstrap */
+
+:root {
+    --mau-chinh: #245C43;
+    --mau-chinh-dam: #194532;
+    --mau-xanh-nhat: #EAF2E8;
+    --mau-nen: #FFF8E9;
+    --mau-nhan: #D98B42;
+    --mau-nhan-dam: #A65312;
+    --mau-chu: #26332B;
+    --mau-chu-phu: #526057;
+    --mau-vien: #D6DED4;
+    --mau-trang: #FFFFFF;
+    --mau-focus: #1D4ED8;
+
+    --bs-primary: #245C43;
+    --bs-primary-rgb: 36, 92, 67;
+    --bs-body-bg: #FFF8E9;
+    --bs-body-color: #26332B;
+    --bs-secondary-color: #526057;
+    --bs-border-color: #D6DED4;
+
+    --bs-body-font-family:
+        system-ui, "Segoe UI", sans-serif;
+
+    --bs-link-color: #245C43;
+    --bs-link-hover-color: #194532;
+    --bs-border-radius: 14px;
+}
+
+/* 2. Cài đặt chung */
+
+.bootstrap-page {
+    overflow-wrap: break-word;
+}
+
+.bootstrap-page h1,
+.bootstrap-page h2,
+.bootstrap-page h3 {
+    color: var(--mau-chinh);
+}
+
+.bootstrap-page img {
+    max-width: 100%;
+    height: auto;
+}
+
+.bootstrap-page a,
+.bootstrap-page button {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.bootstrap-page :focus-visible {
+    outline: 3px solid var(--mau-focus);
+    outline-offset: 3px;
+}
+
+/* 3. Thanh điều hướng */
+
+.campus-navbar {
+    --bs-navbar-color: var(--mau-chu);
+    --bs-navbar-hover-color: var(--mau-chinh);
+    --bs-navbar-active-color: var(--mau-chinh);
+    --bs-navbar-brand-color: var(--mau-chinh);
+    --bs-navbar-brand-hover-color: var(--mau-chinh-dam);
+
+    padding-block: 16px;
+    background-color: var(--mau-nen);
+    border-bottom: 1px solid var(--mau-vien);
+}
+
+.campus-navbar .navbar-brand {
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+}
+
+.brand-accent {
+    color: var(--mau-nhan-dam);
+}
+
+.campus-navbar .nav-link {
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.campus-navbar .nav-link:hover {
+    background-color: var(--mau-xanh-nhat);
+}
+
+.campus-navbar .nav-link.active {
+    background-color: var(--mau-chinh);
+    color: var(--mau-trang);
+}
+
+/* 4. Tùy chỉnh nút Bootstrap */
+
+.btn-primary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: #245C43;
+    --bs-btn-border-color: #245C43;
+
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #194532;
+    --bs-btn-hover-border-color: #194532;
+
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #194532;
+    --bs-btn-active-border-color: #194532;
+
+    --bs-btn-disabled-color: #526057;
+    --bs-btn-disabled-bg: #D6DED4;
+    --bs-btn-disabled-border-color: #D6DED4;
+
+    --bs-btn-focus-shadow-rgb: 36, 92, 67;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #245C43;
+    --bs-btn-border-color: #245C43;
+
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #245C43;
+    --bs-btn-hover-border-color: #245C43;
+
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #194532;
+    --bs-btn-active-border-color: #194532;
+
+    --bs-btn-focus-shadow-rgb: 36, 92, 67;
+}
+
+.bootstrap-page .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* 5. Khu vực giới thiệu thực đơn */
+
+.menu-hero {
+    background: linear-gradient(
+        135deg,
+        var(--mau-nen),
+        var(--mau-xanh-nhat)
+    );
+}
+
+.hero-food-image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.campus-badge {
+    background-color: var(--mau-xanh-nhat);
+    color: var(--mau-chinh);
+    padding: 8px 12px;
+}
+
+/* 6. Thẻ món ăn */
+
+.food-card {
+    --bs-card-bg: #FFFFFF;
+    --bs-card-border-color: #D6DED4;
+    --bs-card-border-radius: 14px;
+
+    min-width: 0;
+    overflow: hidden;
+
+    transition: box-shadow 0.2s ease;
+}
+
+.food-card:hover {
+    box-shadow: 0 6px 20px rgba(36, 92, 67, 0.15);
+}
+
+.food-card .card-img-top {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.food-card .card-body {
+    padding: 20px;
+}
+
+.food-price {
+    color: var(--mau-nhan-dam);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* 7. Trạng thái món ăn */
+
+.status-available {
+    background-color: #DCFCE7;
+    color: #166534;
+    padding: 7px 10px;
+}
+
+.status-unavailable {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    padding: 7px 10px;
+}
+
+/* 8. Bảng thực đơn */
+
+.menu-summary {
+    background-color: var(--mau-xanh-nhat);
+}
+
+.bootstrap-page .table {
+    --bs-table-bg: #FFFFFF;
+    --bs-table-color: #26332B;
+    --bs-table-striped-bg: #EAF2E8;
+    --bs-table-striped-color: #26332B;
+    --bs-table-hover-bg: #FFF8E9;
+    --bs-table-hover-color: #26332B;
+
+    min-width: 600px;
+}
+
+.bootstrap-page .table thead th {
+    background-color: var(--mau-chinh);
+    color: var(--mau-trang);
+    white-space: nowrap;
+}
+
+.bootstrap-page .table th,
+.bootstrap-page .table td {
+    padding: 12px;
+}
+
+.bootstrap-page .table td.food-price {
+    color: var(--mau-nhan-dam);
+}
+
+.bootstrap-page .table .badge {
+    white-space: nowrap;
+}
+
+/* 9. Khung lưu ý */
+
+.campus-alert {
+    --bs-alert-bg: #FFF8E9;
+    --bs-alert-color: #26332B;
+    --bs-alert-border-color: #D98B42;
+
+    border-left: 5px solid var(--mau-nhan);
+    padding: 24px;
+}
+
+.campus-alert li {
+    margin-bottom: 8px;
+}
+
+/* 10. Footer */
+
+.campus-footer {
+    background-color: var(--mau-chinh);
+    color: var(--mau-trang);
+}
+
+.campus-footer h2 {
+    color: var(--mau-trang);
+}
+
+/* 11. Responsive - Tablet */
+
+@media (min-width: 768px) {
+
+    .campus-navbar .navbar-brand {
+        font-size: 2rem;
+    }
+
+    .food-card .card-body {
+        padding: 24px;
+    }
+
+    .menu-hero h1 {
+        font-size: 2.8rem;
+    }
+}
+
+/* 12. Responsive - Desktop */
+
+@media (min-width: 1024px) {
+
+    .menu-hero h1 {
+        font-size: 3.2rem;
+    }
+
+    .food-card .card-img-top {
+        aspect-ratio: 4 / 3;
+    }
+
+    .campus-navbar .navbar-nav {
+        gap: 4px;
+    }
+}
+
+/* 13. Hỗ trợ giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bootstrap-page a,
+    .bootstrap-page button,
+    .food-card {
+        transition: none;
+    }
+}
+/* Logo CampusBite - Bootstrap 5 */
+
+.campus-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 1.5rem;
+}
+
+.campus-navbar .navbar-brand::before {
+    content: "";
+    display: block;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background-image: url("../images/logo.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+@media (min-width: 768px) {
+    .campus-navbar .navbar-brand {
+        font-size: 1.8rem;
+    }
+
+    .campus-navbar .navbar-brand::before {
+        width: 52px;
+        height: 52px;
+    }
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "ma_mon": "MA001",
+    "ten": "Cơm gà",
+    "danh_muc": "Cơm và món chính",
+    "gia": 35000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/com-ga.jpg",
+    "nhom_tuy_chon": [
+      {
+        "id": 1,
+        "ten": "Kích cỡ",
+        "bat_buoc": true,
+        "so_luong_toi_thieu": 1,
+        "so_luong_toi_da": 1,
+        "lua_chon": [
+          { "id": 1, "ten": "Vừa", "gia_cong_them": 0 },
+          { "id": 2, "ten": "Lớn", "gia_cong_them": 8000 }
+        ]
+      },
+      {
+        "id": 2,
+        "ten": "Đồ ăn kèm",
+        "bat_buoc": false,
+        "so_luong_toi_thieu": 0,
+        "so_luong_toi_da": 2,
+        "lua_chon": [
+          { "id": 3, "ten": "Trứng ốp la", "gia_cong_them": 6000 },
+          { "id": 4, "ten": "Dưa leo", "gia_cong_them": 0 },
+          { "id": 5, "ten": "Canh", "gia_cong_them": 5000 }
+        ]
+      }
+    ]
+  }
+]
