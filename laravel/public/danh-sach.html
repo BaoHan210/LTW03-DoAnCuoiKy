@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Khám phá thực đơn CampusBite với các món ăn, đồ uống, giá tham khảo và tình trạng kinh doanh dành cho sinh viên trong khuôn viên trường.">
+    <title>Thực đơn | CampusBite - Đặt món trực tuyến</title>
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="css/01-bien.css">
+    <link rel="stylesheet" href="css/02-chuan-hoa.css">
+    <link rel="stylesheet" href="css/03-bo-cuc.css">
+    <link rel="stylesheet" href="css/04-thanh-phan.css">
+    <link rel="stylesheet" href="css/05-tien-ich.css">
+</head>
+
+<body class="menu-page">
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
+                <span class="logo-text">Campus<span class="logo-accent">Bite</span></span>
+            </a>
+            <p class="site-slogan">Đặt món dễ dàng - Nhận món đúng giờ</p>
+        </div>
+    </header>
+
+    <!-- Thanh điều hướng -->
+    <nav class="main-navigation" aria-label="Điều hướng chính">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="danh-sach.html" aria-current="page">Thực đơn</a></li>
+                <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a class="nav-login" href="dang-nhap.html">Đăng nhập</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Banner thực đơn -->
+        <section class="menu-introduction">
+            <div class="container">
+                <p class="section-label">Khám phá món ngon mỗi ngày</p>
+
+                <h1>Thực đơn CampusBite</h1>
+
+                <p>
+                    Lựa chọn các món ăn phù hợp với khẩu vị và lịch học.
+                    Thông tin giá và tình trạng món ăn dưới đây là dữ liệu
+                    minh họa phục vụ xây dựng giao diện đồ án.
+                </p>
+            </div>
+        </section>
+
+        <!-- Danh mục món ăn -->
+        <section class="menu-categories">
+            <div class="container">
+                <h2 class="section-title">Danh mục món ăn</h2>
+
+                <ul class="category-list">
+                    <li><a href="#mon-com">Cơm và món chính</a></li>
+                    <li><a href="#mon-nuoc">Bún, mì và món nước</a></li>
+                    <li><a href="#mon-an-nhanh">Đồ ăn nhanh</a></li>
+                    <li><a href="#do-uong">Đồ uống</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Bảng thực đơn -->
+        <section class="menu-table-section">
+            <div class="container">
+                <h2 class="section-title">Bảng thực đơn và giá tham khảo</h2>
+
+                <div class="menu-table-scroll">
+                    <table>
+                        <caption>
+                            Danh sách món ăn minh họa của CampusBite
+                        </caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Mã món</th>
+                                <th scope="col">Tên món</th>
+                                <th scope="col">Danh mục</th>
+                                <th scope="col">Giá tham khảo</th>
+                                <th scope="col">Tình trạng</th>
+                                <th scope="col">Chi tiết</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>MA001</td>
+                                <td>Cơm gà</td>
+                                <td>Cơm và món chính</td>
+                                <td>35.000 đồng</td>
+                                <td>
+                                    <span class="status status-ready">
+                                        Đang kinh doanh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="chi-tiet.html">Xem món</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>MA002</td>
+                                <td>Cơm sườn</td>
+                                <td>Cơm và món chính</td>
+                                <td>35.000 đồng</td>
+                                <td>
+                                    <span class="status status-ready">
+                                        Đang kinh doanh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="chi-tiet.html">Xem món</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>MA003</td>
+                                <td>Bún bò</td>
+                                <td>Bún, mì và món nước</td>
+                                <td>30.000 đồng</td>
+                                <td>
+                                    <span class="status status-ready">
+                                        Đang kinh doanh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="chi-tiet.html">Xem món</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>MA004</td>
+                                <td>Mì xào trứng</td>
+                                <td>Bún, mì và món nước</td>
+                                <td>25.000 đồng</td>
+                                <td>
+                                    <span class="status status-ready">
+                                        Đang kinh doanh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="chi-tiet.html">Xem món</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>MA005</td>
+                                <td>Bánh mì thịt</td>
+                                <td>Đồ ăn nhanh</td>
+                                <td>20.000 đồng</td>
+                                <td>
+                                    <span class="status status-ready">
+                                        Đang kinh doanh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="chi-tiet.html">Xem món</a>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>MA006</td>
+                                <td>Trà đào</td>
+                                <td>Đồ uống</td>
+                                <td>18.000 đồng</td>
+                                <td>
+                                    <span class="status status-ready">
+                                        Đang kinh doanh
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="chi-tiet.html">Xem món</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cơm và món chính -->
+        <section class="menu-group" id="mon-com">
+            <div class="container">
+
+                <h2 class="section-title">Cơm và món chính</h2>
+
+                <article class="food-item">
+                    <h3>Cơm gà</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/com-ga.jpg"
+                            alt="Phần cơm gà với thịt gà và rau ăn kèm"
+                            width="400"
+                            height="300"
+                            loading="lazy"
+                        >
+                        <figcaption>Cơm gà</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 35.000 đồng
+                    </p>
+
+                    <p>Món cơm dùng kèm thịt gà và rau ăn kèm.</p>
+
+                    <a class="button button-primary" href="chi-tiet.html">
+                        Xem chi tiết món
+                    </a>
+                </article>
+
+                <article class="food-item">
+                    <h3>Cơm sườn</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/com-suon.jpg"
+                            alt="Phần cơm sườn với sườn nướng và rau"
+                            width="400"
+                            height="300"
+                            loading="lazy"
+                        >
+                        <figcaption>Cơm sườn</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 35.000 đồng
+                    </p>
+
+                    <p>Cơm trắng ăn cùng sườn nướng và rau.</p>
+
+                    <a class="button button-primary" href="chi-tiet.html">
+                        Xem chi tiết món
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Bún, mì và món nước -->
+        <section class="menu-group" id="mon-nuoc">
+            <div class="container">
+
+                <h2 class="section-title">Bún, mì và món nước</h2>
+
+                <article class="food-item">
+                    <h3>Bún bò</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/bun-bo.jpg"
+                            alt="Tô bún bò với thịt bò và rau ăn kèm"
+                            width="400"
+                            height="300"
+                            loading="lazy"
+                        >
+                        <figcaption>Bún bò</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 30.000 đồng
+                    </p>
+
+                    <p>Bún, thịt bò, rau và nước dùng.</p>
+
+                    <a class="button button-primary" href="chi-tiet.html">
+                        Xem chi tiết món
+                    </a>
+                </article>
+
+                <article class="food-item">
+                    <h3>Mì xào</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/mi-xao.jpg"
+                            alt="Đĩa mì xào trứng với rau củ"
+                            width="400"
+                            height="300"
+                            loading="lazy"
+                        >
+                        <figcaption>Mì xào trứng</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 25.000 đồng
+                    </p>
+
+                    <p>Mì xào cùng trứng và rau củ.</p>
+
+                    <a class="button button-primary" href="chi-tiet.html">
+                        Xem chi tiết món
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Đồ ăn nhanh -->
+        <section class="menu-group" id="mon-an-nhanh">
+            <div class="container">
+
+                <h2 class="section-title">Đồ ăn nhanh</h2>
+
+                <article class="food-item">
+                    <h3>Bánh mì</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/banh-mi.jpg"
+                            alt="Ổ bánh mì nhân thịt và rau tươi"
+                            width="400"
+                            height="300"
+                            loading="lazy"
+                        >
+                        <figcaption>Bánh mì thịt</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 20.000 đồng
+                    </p>
+
+                    <p>Bánh mì giòn với nhân thịt và rau tươi.</p>
+
+                    <a class="button button-primary" href="chi-tiet.html">
+                        Xem chi tiết món
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Đồ uống -->
+        <section class="menu-group" id="do-uong">
+            <div class="container">
+
+                <h2 class="section-title">Đồ uống</h2>
+
+                <article class="food-item">
+                    <h3>Trà đào</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/tra-dao.jpg"
+                            alt="Ly trà đào với lát đào và đá"
+                            width="400"
+                            height="300"
+                            loading="lazy"
+                        >
+                        <figcaption>Trà đào</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 18.000 đồng
+                    </p>
+
+                    <p>Trà đào mát lạnh dùng kèm đá.</p>
+
+                    <a class="button button-primary" href="chi-tiet.html">
+                        Xem chi tiết món
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Lưu ý đặt món -->
+        <section class="ordering-note">
+            <div class="container">
+
+                <h2 class="section-title">Lưu ý khi đặt món</h2>
+
+                <ul>
+                    <li>
+                        Khách chưa đăng nhập vẫn có thể xem thực đơn
+                        và chi tiết món ăn.
+                    </li>
+
+                    <li>
+                        Khách cần đăng nhập để thực hiện đặt hàng.
+                    </li>
+
+                    <li>
+                        Một số món có nhóm tùy chọn bắt buộc
+                        hoặc không bắt buộc.
+                    </li>
+
+                    <li>
+                        Món hết hàng không được phép đặt.
+                    </li>
+
+                    <li>
+                        Khung giờ nhận món được chia theo từng khoảng
+                        15 phút và phụ thuộc vào sức chứa còn lại.
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                <strong>CampusBite</strong> -
+                Đặt món dễ dàng, nhận món đúng giờ.
+            </p>
+
+            <p>
+                Website đồ án Thiết kế và Lập trình Web - LTW03.
+            </p>
+
+            <p>
+                &copy; 2026 CampusBite.
+                Sản phẩm phục vụ mục đích học tập.
+            </p>
+
+            <p>
+                <a href="gioi-thieu.html">Giới thiệu</a> |
+                <a href="lien-he.html">Liên hệ</a>
+            </p>
+
+        </div>
+    </footer>
+
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/10-thuc-don-c5.js"></script>
+<script src="js/11-dieu-huong-c5.js"></script>
+</body>
+</html>
