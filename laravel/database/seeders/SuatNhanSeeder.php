@@ -11,47 +11,84 @@ class SuatNhanSeeder extends Seeder
 {
     public function run(): void
     {
-        $ngayNhan = Carbon::now('Asia/Ho_Chi_Minh')
+        // Ngay bat dau: ngay mai
+        $ngayBatDau = Carbon::now('Asia/Ho_Chi_Minh')
             ->addDay()
             ->startOfDay();
 
-        $gioBatDau = $ngayNhan->copy()
-            ->setTime(10, 0, 0);
+        $soNgay = 7;
+        $soSuatMoiNgay = 16;
+        $thoiLuongSuat = 15;
+        $sucChua = 10;
+
+        $soSuatMoi = 0;
 
         DB::transaction(function () use (
-            $ngayNhan,
-            $gioBatDau
+            $ngayBatDau,
+            $soNgay,
+            $soSuatMoiNgay,
+            $thoiLuongSuat,
+            $sucChua,
+            &$soSuatMoi
         ) {
-            for ($i = 0; $i < 16; $i++) {
+            for ($ngay = 0; $ngay < $soNgay; $ngay++) {
 
-                $batDau = $gioBatDau->copy()
-                    ->addMinutes($i * 15);
+                $ngayNhan = $ngayBatDau->copy()
+                    ->addDays($ngay);
 
-                $ketThuc = $batDau->copy()
-                    ->addMinutes(15);
+                $gioBatDau = $ngayNhan->copy()
+                    ->setTime(10, 0, 0);
 
-                SuatNhan::firstOrCreate(
-                    [
-                        'ngay_nhan' =>
-                            $ngayNhan->toDateString(),
+                for ($i = 0; $i < $soSuatMoiNgay; $i++) {
 
-                        'gio_bat_dau' =>
-                            $batDau->format('H:i:s'),
+                    $batDau = $gioBatDau->copy()
+                        ->addMinutes($i * $thoiLuongSuat);
 
-                        'gio_ket_thuc' =>
-                            $ketThuc->format('H:i:s')
-                    ],
-                    [
-                        'so_don_toi_da' => 10,
-                        'so_don_da_dat' => 0,
-                        'trang_thai' => 'mo'
-                    ]
-                );
+                    $ketThuc = $batDau->copy()
+                        ->addMinutes($thoiLuongSuat);
+
+                    $suat = SuatNhan::firstOrCreate(
+                        [
+                            'ngay_nhan' =>
+                                $ngayNhan->toDateString(),
+
+                            'gio_bat_dau' =>
+                                $batDau->format('H:i:s'),
+
+                            'gio_ket_thuc' =>
+                                $ketThuc->format('H:i:s')
+                        ],
+                        [
+                            'so_don_toi_da' => $sucChua,
+                            'so_don_da_dat' => 0,
+                            'trang_thai' => 'mo'
+                        ]
+                    );
+
+                    if ($suat->wasRecentlyCreated) {
+                        $soSuatMoi++;
+                    }
+                }
             }
         });
 
         $this->command->info(
-            'Da tao du lieu khung gio nhan mon.'
+            'Khoang ngay: '
+            . $ngayBatDau->toDateString()
+            . ' den '
+            . $ngayBatDau->copy()->addDays(6)->toDateString()
+        );
+
+        $this->command->info(
+            'So khung gio muc tieu: 112.'
+        );
+
+        $this->command->info(
+            'So khung gio moi duoc tao: ' . $soSuatMoi
+        );
+
+        $this->command->info(
+            'Da hoan thanh Seeder khung gio C6.'
         );
     }
 }

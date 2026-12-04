@@ -146,3 +146,148 @@ Route::get('/api/anh-mon/{ten}', [
     AnhMonController::class,
     'hienThi'
 ]);
+
+// ===================================
+// C6 - API QUAN TRI DANH MUC
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        Route::get('/danh-muc', [
+            \App\Http\Controllers\QuanTri\DanhMucController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/danh-muc/{id}', [
+            \App\Http\Controllers\QuanTri\DanhMucController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::post('/danh-muc', [
+            \App\Http\Controllers\QuanTri\DanhMucController::class,
+            'them'
+        ]);
+
+        Route::put('/danh-muc/{id}', [
+            \App\Http\Controllers\QuanTri\DanhMucController::class,
+            'capNhat'
+        ])->whereNumber('id');
+
+        Route::delete('/danh-muc/{id}', [
+            \App\Http\Controllers\QuanTri\DanhMucController::class,
+            'xoa'
+        ])->whereNumber('id');
+
+    });
+
+// ===================================
+// C6 - API QUAN TRI MON AN
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        Route::get('/mon-an', [
+            \App\Http\Controllers\QuanTri\MonController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/mon-an/du-lieu-bieu-mau', [
+            \App\Http\Controllers\QuanTri\MonController::class,
+            'duLieuBieuMau'
+        ]);
+
+        Route::get('/mon-an/{id}', [
+            \App\Http\Controllers\QuanTri\MonController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::post('/mon-an', [
+            \App\Http\Controllers\QuanTri\MonController::class,
+            'them'
+        ]);
+
+        Route::put('/mon-an/{id}', [
+            \App\Http\Controllers\QuanTri\MonController::class,
+            'capNhat'
+        ])->whereNumber('id');
+
+        Route::delete('/mon-an/{id}', [
+            \App\Http\Controllers\QuanTri\MonController::class,
+            'xoa'
+        ])->whereNumber('id');
+
+    });
+
+// ===================================
+// C6 - API QUAN TRI NHOM TUY CHON
+// VA LUA CHON
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        // NHOM TUY CHON
+
+        Route::get('/nhom-tuy-chon', [
+            \App\Http\Controllers\QuanTri\NhomTuyChonController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/nhom-tuy-chon/du-lieu-bieu-mau', [
+            \App\Http\Controllers\QuanTri\NhomTuyChonController::class,
+            'duLieuBieuMau'
+        ]);
+
+        Route::get('/nhom-tuy-chon/{id}', [
+            \App\Http\Controllers\QuanTri\NhomTuyChonController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::post('/nhom-tuy-chon', [
+            \App\Http\Controllers\QuanTri\NhomTuyChonController::class,
+            'them'
+        ]);
+
+        Route::put('/nhom-tuy-chon/{id}', [
+            \App\Http\Controllers\QuanTri\NhomTuyChonController::class,
+            'capNhat'
+        ])->whereNumber('id');
+
+        Route::delete('/nhom-tuy-chon/{id}', [
+            \App\Http\Controllers\QuanTri\NhomTuyChonController::class,
+            'xoa'
+        ])->whereNumber('id');
+
+        // LUA CHON
+
+        Route::get('/tuy-chon', [
+            \App\Http\Controllers\QuanTri\TuyChonController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/tuy-chon/{id}', [
+            \App\Http\Controllers\QuanTri\TuyChonController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::post('/tuy-chon', [
+            \App\Http\Controllers\QuanTri\TuyChonController::class,
+            'them'
+        ]);
+
+        Route::put('/tuy-chon/{id}', [
+            \App\Http\Controllers\QuanTri\TuyChonController::class,
+            'capNhat'
+        ])->whereNumber('id');
+
+        Route::delete('/tuy-chon/{id}', [
+            \App\Http\Controllers\QuanTri\TuyChonController::class,
+            'xoa'
+        ])->whereNumber('id');
+
+    });

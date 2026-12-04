@@ -1538,3 +1538,547 @@ body.admin-page { display: grid; grid-template-columns: minmax(0, 1fr); grid-tem
 }
 .site-header .container { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
 .site-header .site-slogan { margin: 0; padding-left: 0; text-align: left; font-size: 0.875rem; color: var(--mau-chu-phu); }
+
+
+/* CAN CHINH BO CUC TRANG DANG KY - C6 */
+.register-page .authentication-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--kc-5);
+}
+.register-page .authentication-form > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+.register-page .authentication-form > fieldset {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+.register-page .register-personal,
+.register-page .register-security {
+    align-self: stretch;
+}
+@media (min-width: 768px) {
+    .register-page .authentication-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .register-page .authentication-form > .register-personal {
+        grid-column: 1;
+    }
+    .register-page .authentication-form > .register-security {
+        grid-column: 2;
+    }
+    .register-page .authentication-form > .register-personal,
+    .register-page .authentication-form > .register-security {
+        align-self: stretch;
+        padding: var(--kc-5);
+    }
+}
+@media (min-width: 1024px) {
+    .register-page .authentication-form { gap: var(--kc-6); }
+}
+/* C6 - HOAN THIEN GIAO DIEN QUAN LY DANH MUC */
+
+/* An cac thanh phan chua can hien thi */
+.admin-category-page [hidden] {
+    display: none !important;
+}
+
+/* Mo rong bieu mau danh muc */
+.admin-category-page #category-form .admin-form {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Can chinh o nhap du lieu */
+.admin-category-page #category-form fieldset {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-category-page #category-form input,
+.admin-category-page #category-form select,
+.admin-category-page #category-form textarea {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Bo loc danh muc */
+.admin-category-page #category-list .admin-filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: var(--kc-3);
+    width: 100%;
+}
+
+.admin-category-page .admin-filter-form .form-group {
+    min-width: 0;
+    margin: 0;
+}
+
+.admin-category-page .admin-filter-form button {
+    width: 100%;
+    min-height: 44px;
+}
+
+/* May tinh bang */
+@media (min-width: 768px) {
+    .admin-category-page #category-list .admin-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-category-page .admin-filter-form button {
+        grid-column: 1 / -1;
+    }
+}
+
+/* May tinh de ban */
+@media (min-width: 1200px) {
+    .admin-category-page #category-list .admin-filter-form {
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            minmax(0, 0.8fr)
+            auto;
+    }
+
+    .admin-category-page .admin-filter-form button {
+        grid-column: auto;
+    }
+}
+
+/* ========================================
+   C6 - QUAN TRI MON AN
+   ======================================== */
+
+.admin-food-page [hidden] {
+    display: none !important;
+}
+
+/* Bo loc mon an */
+
+.admin-food-page #food-list .admin-filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: end;
+}
+
+.admin-food-page #food-list .form-group {
+    min-width: 0;
+    margin: 0;
+}
+
+.admin-food-page #food-list input,
+.admin-food-page #food-list select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.admin-food-page #food-list .admin-filter-form button {
+    width: 100%;
+}
+
+/* Bieu mau mon an */
+
+.admin-food-page #food-form fieldset {
+    min-width: 0;
+}
+
+.admin-food-page #food-form input:not([type="checkbox"]),
+.admin-food-page #food-form select,
+.admin-food-page #food-form textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.admin-food-page #food-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Anh xem truoc */
+
+.admin-food-page .c6-food-preview {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: 140px;
+    margin-top: 12px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #d5ddd6;
+}
+
+/* Cau hinh nhom tuy chon */
+
+.admin-food-page .c6-option-group-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.admin-food-page .c6-option-group {
+    background-color: #f4f7f3;
+    border: 1px solid #d5ddd6;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.admin-food-page .c6-option-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.admin-food-page .c6-option-checkbox input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #245c43;
+}
+
+.admin-food-page .c6-option-config {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.admin-food-page .c6-option-config > .c6-option-checkbox {
+    grid-column: 1 / -1;
+}
+
+.admin-food-page .c6-option-config .form-group {
+    margin: 0;
+    min-width: 0;
+}
+
+.admin-food-page .c6-option-config label {
+    font-size: 13px;
+}
+
+/* Thong bao */
+
+.admin-food-page .c6-food-message {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+.admin-food-page .c6-food-success {
+    color: #166534;
+    background-color: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.admin-food-page .c6-food-error {
+    color: #991b1b;
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+/* Nut xoa */
+
+.admin-food-page .c6-food-delete {
+    color: #ffffff;
+    background-color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+.admin-food-page .c6-food-delete:hover {
+    color: #ffffff;
+    background-color: #991b1b;
+}
+
+.admin-food-page .status-cancelled {
+    color: #991b1b;
+    background-color: #fee2e2;
+}
+
+/* Phan trang */
+
+.admin-food-page .c6-food-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-food-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.admin-food-page .admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Responsive */
+
+@media (min-width: 768px) {
+    .admin-food-page #food-list .admin-filter-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .admin-food-page .c6-option-group-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    .admin-food-page #food-list .admin-filter-form {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-food-page .c6-option-config {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+/* C6 - Khac phuc hien thi nhom tuy chon */
+
+.admin-food-page .c6-option-group-list {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100%;
+    height: auto;
+    gap: 12px;
+}
+
+.admin-food-page .c6-option-group {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto;
+    min-width: 0;
+}
+
+.admin-food-page .c6-option-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-food-page .c6-group-selected,
+.admin-food-page .c6-group-required {
+    display: inline-block !important;
+    appearance: auto !important;
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.admin-food-page .c6-option-checkbox span {
+    display: inline !important;
+    color: #245c43;
+}
+
+/* ========================================
+   C6 - QUAN LY NHOM TUY CHON VA LUA CHON
+   ======================================== */
+
+.admin-option-page [hidden] {
+    display: none !important;
+}
+
+/* Bieu mau */
+
+.admin-option-page .option-forms-grid {
+    align-items: start;
+}
+
+.admin-option-page .option-forms-grid fieldset {
+    min-width: 0;
+}
+
+.admin-option-page .option-forms-grid input,
+.admin-option-page .option-forms-grid select,
+.admin-option-page .option-forms-grid textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.admin-option-page .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Bo loc */
+
+.admin-option-page .c6-option-filter {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    background-color: #e9f0e8;
+    border: 1px solid #d5ddd6;
+    border-radius: 10px;
+}
+
+.admin-option-page .c6-option-filter .form-group {
+    min-width: 0;
+    margin: 0;
+}
+
+.admin-option-page .c6-option-filter input,
+.admin-option-page .c6-option-filter select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.admin-option-page .c6-option-filter button {
+    width: 100%;
+}
+
+/* Danh sach */
+
+.admin-option-page .option-group-list,
+.admin-option-page .option-detail-list {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-option-page .option-detail-list.admin-panel {
+    display: block;
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #d5ddd6;
+    border-radius: 12px;
+}
+
+.admin-option-page .admin-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-option-page .admin-table {
+    width: 100%;
+    min-width: 850px;
+}
+
+.admin-option-page .admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-option-page .admin-actions button {
+    white-space: nowrap;
+}
+
+/* Nut xoa */
+
+.admin-option-page .c6-option-delete {
+    color: #ffffff;
+    background-color: #b91c1c;
+    border: 1px solid #b91c1c;
+}
+
+.admin-option-page .c6-option-delete:hover {
+    color: #ffffff;
+    background-color: #991b1b;
+}
+
+/* Trang thai */
+
+.admin-option-page .c6-option-inactive {
+    color: #991b1b;
+    background-color: #fee2e2;
+}
+
+/* Thong bao */
+
+.admin-option-page .c6-option-message {
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+.admin-option-page .c6-option-success {
+    color: #166534;
+    background-color: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.admin-option-page .c6-option-error {
+    color: #991b1b;
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+/* Phan trang */
+
+.admin-option-page .c6-option-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-option-page button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (min-width: 768px) {
+
+    .admin-option-page .c6-option-filter {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+
+    .admin-option-page .option-group-list
+    .c6-option-filter {
+        grid-template-columns:
+            repeat(5, minmax(0, 1fr));
+    }
+
+    .admin-option-page .option-detail-list
+    .c6-option-filter {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    .admin-option-page .option-detail-list.admin-panel {
+        padding: 14px;
+    }
+}
