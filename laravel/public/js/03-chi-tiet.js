@@ -39,7 +39,59 @@ async function khoiTao() {
 }
 
 // ---- Vẽ các nhóm tùy chọn ----
+
+// C7 - Tạo phần tử DOM an toàn, không ghép HTML động
 function veNhomTuyChon(dsNhom) {
+  const vung = document.getElementById("vung-tuy-chon");
+  vung.replaceChildren();
+
+  dsNhom.forEach((nhom) => {
+    const mot = nhom.so_luong_toi_da === 1;
+    const kieu = mot ? "radio" : "checkbox";
+
+    const fieldset = document.createElement("fieldset");
+    fieldset.dataset.nhomId = nhom.id;
+
+    const ghiChu = nhom.bat_buoc
+      ? "bắt buộc, chọn " + (
+          mot ? "1" : "từ " + nhom.so_luong_toi_thieu
+          + " đến " + nhom.so_luong_toi_da
+        )
+      : "không bắt buộc, tối đa " + nhom.so_luong_toi_da;
+
+    const legend = document.createElement("legend");
+    legend.textContent = nhom.ten + " (" + ghiChu + ")";
+    fieldset.appendChild(legend);
+
+    nhom.lua_chon.forEach((lc, vitri) => {
+      const p = document.createElement("p");
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+
+      input.type = kieu;
+      input.name = "nhom_" + nhom.id;
+      input.value = String(lc.id);
+      input.dataset.gia = String(lc.gia_cong_them);
+
+      input.checked = mot && nhom.bat_buoc && vitri === 0;
+
+      const giaThem = lc.gia_cong_them > 0
+        ? " (+" + dinhDangGia(lc.gia_cong_them) + ")"
+        : "";
+
+      label.appendChild(input);
+      label.appendChild(
+        document.createTextNode(" " + lc.ten + giaThem)
+      );
+
+      p.appendChild(label);
+      fieldset.appendChild(p);
+    });
+
+    vung.appendChild(fieldset);
+  });
+}
+ {
   const vung = document.getElementById("vung-tuy-chon");
   vung.innerHTML = "";
 
