@@ -53,6 +53,13 @@ Route::get('/api/mon-an', [
     'danhSach'
 ]);
 
+// C6 BO SUNG
+// Tim kiem, loc, sap xep va phan trang
+Route::get('/api/mon-an/tim-kiem', [
+    ThucDonController::class,
+    'timKiem'
+]);
+
 Route::get('/api/mon-an/{id}', [
     ThucDonController::class,
     'chiTiet'

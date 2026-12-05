@@ -1,0 +1,113 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 01. Lay danh sach danh muc
+GET {{baseUrl}}/api/danh-muc
+Accept: application/json
+
+### 02. Lay danh sach mon an
+GET {{baseUrl}}/api/mon-an
+Accept: application/json
+
+### 03. Lay chi tiet mon an
+GET {{baseUrl}}/api/mon-an/1
+Accept: application/json
+
+### 04. Phan trang mac dinh
+GET {{baseUrl}}/api/mon-an/tim-kiem?trang=1&so_dong=10
+Accept: application/json
+
+### 05. Tim kiem co dau
+GET {{baseUrl}}/api/mon-an/tim-kiem?tu_khoa=C%C6%A1m%20g%C3%A0
+Accept: application/json
+
+### 06. Tim kiem khong dau
+GET {{baseUrl}}/api/mon-an/tim-kiem?tu_khoa=com%20ga
+Accept: application/json
+
+### 07. Tim kiem chu hoa
+GET {{baseUrl}}/api/mon-an/tim-kiem?tu_khoa=COM%20GA
+Accept: application/json
+
+### 08. Tim kiem dau nhay don
+GET {{baseUrl}}/api/mon-an/tim-kiem?tu_khoa=Chef%27s%20Special
+Accept: application/json
+
+### 09. Tim kiem ky tu phan tram
+GET {{baseUrl}}/api/mon-an/tim-kiem?tu_khoa=%25
+Accept: application/json
+
+### 10. Loc theo danh muc
+GET {{baseUrl}}/api/mon-an/tim-kiem?danh_muc_id=1
+Accept: application/json
+
+### 11. Loc khoang gia
+GET {{baseUrl}}/api/mon-an/tim-kiem?gia_min=20000&gia_max=35000
+Accept: application/json
+
+### 12. Sap xep gia tang dan
+GET {{baseUrl}}/api/mon-an/tim-kiem?sap_xep=gia_tang
+Accept: application/json
+
+### 13. Sap xep gia giam dan
+GET {{baseUrl}}/api/mon-an/tim-kiem?sap_xep=gia_giam
+Accept: application/json
+
+### 14. Ket hop loc, sap xep va phan trang
+GET {{baseUrl}}/api/mon-an/tim-kiem?gia_max=50000&sap_xep=gia_tang&trang=2&so_dong=5
+Accept: application/json
+
+### 15. Trang vuot gioi han
+GET {{baseUrl}}/api/mon-an/tim-kiem?trang=9999
+Accept: application/json
+
+### 16. Trang am
+GET {{baseUrl}}/api/mon-an/tim-kiem?trang=-5
+Accept: application/json
+
+### 17. Tham so khong hop le
+GET {{baseUrl}}/api/mon-an/tim-kiem?trang=abc&sap_xep=xyz&gia_max=abc
+Accept: application/json
+
+### 18. Khoang gia khong hop le - HTTP 422
+GET {{baseUrl}}/api/mon-an/tim-kiem?gia_min=50000&gia_max=20000
+Accept: application/json
+
+### 19. Danh muc khong ton tai
+GET {{baseUrl}}/api/mon-an/tim-kiem?danh_muc_id=999
+Accept: application/json
+
+### 20. Mon an khong ton tai - HTTP 404
+GET {{baseUrl}}/api/mon-an/999999
+Accept: application/json
+
+### 21. Mon tam het hang - HTTP 404
+GET {{baseUrl}}/api/mon-an/30
+Accept: application/json
+
+### 22. Lay khung gio nhan mon
+GET {{baseUrl}}/api/suat-nhan
+Accept: application/json
+
+### 23. Kiem tra nguoi dung chua dang nhap - HTTP 401
+GET {{baseUrl}}/api/nguoi-dung
+Accept: application/json
+
+### 24. Quan tri danh muc chua dang nhap - HTTP 401
+GET {{baseUrl}}/api/admin/danh-muc
+Accept: application/json
+
+### 25. Quan tri mon an chua dang nhap - HTTP 401
+GET {{baseUrl}}/api/admin/mon-an
+Accept: application/json
+
+### 26. Quan tri nhom tuy chon chua dang nhap - HTTP 401
+GET {{baseUrl}}/api/admin/nhom-tuy-chon
+Accept: application/json
+
+### 27. Quan tri lua chon chua dang nhap - HTTP 401
+GET {{baseUrl}}/api/admin/tuy-chon
+Accept: application/json
+
+### 28. Xem don hang khi chua dang nhap - HTTP 401
+GET {{baseUrl}}/api/don-hang-cua-toi
+Accept: application/json

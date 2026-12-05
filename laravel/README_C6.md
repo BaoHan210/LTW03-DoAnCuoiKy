@@ -246,3 +246,241 @@ trước khi đánh dấu hoàn thành toàn bộ.
 Mã nguồn Chương 6 được phát triển trên nhánh
 chuong6-csdl để nhóm trưởng review và hợp
 nhất vào nhánh main thông qua Pull Request.
+
+---
+
+# C6 - BO SUNG YEU CAU BAI TAP NHOM SO 6
+
+## 1. Noi dung da bo sung
+
+- Nâng dữ liệu mẫu lên 30 món ăn.
+- Bổ sung danh mục Món tráng miệng chưa chứa món.
+- Bổ sung món ăn có trạng thái tạm hết hàng.
+- Bổ sung tên món chứa dấu nháy đơn.
+- Khởi tạo 4 tài khoản quản trị viên của nhóm.
+- Khởi tạo 2 tài khoản khách hàng mẫu.
+- Tạo đơn hàng mẫu cho hai khách hàng.
+- Bổ sung tìm kiếm, lọc, sắp xếp và phân trang
+  phía khách hàng.
+- Tìm kiếm tức thời với debounce 400ms.
+- Giữ bộ lọc khi chuyển trang và tải lại trang.
+- Kiểm thử CRUD, Transaction và Rollback.
+
+## 2. Cac tep ban giao
+
+- database/schema.sql
+- database/seed.sql
+- database/erd.png
+- database/seeders/TaiKhoanSeeder.php
+- database/seeders/DonHangMauSeeder.php
+- api.http
+
+## 3. Huong dan cai dat bang Laravel
+
+Yêu cầu:
+
+- PHP 8.2 trở lên.
+- Composer.
+- MySQL hoặc MariaDB.
+- XAMPP hoặc môi trường tương đương.
+
+Trong thư mục laravel, chạy:
+
+    composer install
+
+Nếu chưa có file .env:
+
+    cp .env.example .env
+    php artisan key:generate
+
+Tạo một CSDL mới trong phpMyAdmin.
+
+Cấu hình DB_DATABASE trong file .env theo tên CSDL
+vừa tạo và kiểm tra thông tin kết nối MySQL.
+
+Sau đó chạy:
+
+    php artisan config:clear
+    php artisan migrate --seed
+    php artisan serve
+
+Truy cập:
+
+    http://127.0.0.1:8000/index.html
+
+Không chạy migrate:fresh trên CSDL đang sử dụng
+hoặc chứa dữ liệu cần bảo toàn.
+
+## 4. Khoi tao tai khoan va don hang mau
+
+Thêm các biến sau vào file .env:
+
+    C6_SEED_TAI_KHOAN=true
+    C6_ADMIN_BINH_PASSWORD=
+    C6_ADMIN_HAN_PASSWORD=
+    C6_ADMIN_TRINH_PASSWORD=
+    C6_ADMIN_NA_PASSWORD=
+    C6_CUSTOMER_1_PASSWORD=
+    C6_CUSTOMER_2_PASSWORD=
+
+Điền mật khẩu riêng cho từng tài khoản,
+tối thiểu 12 ký tự.
+
+Không commit file .env hoặc mật khẩu lên GitHub.
+
+Chạy:
+
+    php artisan config:clear
+    php artisan db:seed
+
+Chỉ chạy Seeder dữ liệu mẫu trên môi trường
+phát triển hoặc kiểm thử.
+
+## 5. Danh sach tai khoan mau
+
+| Thành viên | Email | Vai trò |
+|---|---|---|
+| Bình | binh@campusbite.test | admin |
+| Hân | han@campusbite.test | admin |
+| Trinh | trinh@campusbite.test | admin |
+| Na | na@campusbite.test | admin |
+| Khách hàng 1 | khach1@campusbite.test | customer |
+| Khách hàng 2 | khach2@campusbite.test | customer |
+
+Mật khẩu được cấu hình riêng trong .env
+và lưu dưới dạng hash trong CSDL.
+
+Seeder không tạo trùng tài khoản, không tự động
+đặt lại mật khẩu hoặc thay đổi quyền của
+tài khoản đã tồn tại.
+
+## 6. Du lieu mau
+
+| Dữ liệu | Số lượng |
+|---|---:|
+| Vai trò | 3 |
+| Danh mục | 6 |
+| Món ăn | 30 |
+| Món đang kinh doanh | 29 |
+| Món tạm hết hàng | 1 |
+| Danh mục trống | 1 |
+| Nhóm tùy chọn | 6 |
+| Tùy chọn | 20 |
+| Liên kết món - nhóm | 7 |
+| Admin mẫu | 4 |
+| Khách hàng mẫu | 2 |
+| Đơn hàng mẫu | 2 |
+
+Khung giờ nhận món được tạo theo ngày chạy Seeder.
+
+## 7. Khoi tao CSDL bang tep SQL
+
+Có thể nhập database/schema.sql và database/seed.sql
+vào một CSDL trống để kiểm tra cấu trúc và dữ liệu.
+
+Thứ tự nhập:
+
+1. database/schema.sql
+2. database/seed.sql
+
+Schema gồm 22 bảng, trong đó có 13 bảng nghiệp vụ
+và 9 bảng hệ thống Laravel.
+
+File seed.sql chỉ chứa dữ liệu của 6 bảng:
+
+- vai_tro
+- danh_muc
+- mon
+- nhom_tuy_chon
+- tuy_chon
+- mon_nhom_tuy_chon
+
+Không xuất hash mật khẩu, Session hoặc dữ liệu
+đơn hàng kiểm thử vào file SQL.
+
+Hai tệp SQL phục vụ kiểm tra và bàn giao CSDL.
+Phương án cài đặt ứng dụng được khuyến nghị
+là sử dụng Migration và Seeder Laravel.
+
+Không chạy migrate trực tiếp trên CSDL đã nhập
+schema.sql vì có thể xảy ra lỗi trùng bảng.
+
+## 8. API tim kiem thuc don
+
+GET /api/mon-an/tim-kiem
+
+Các tham số:
+
+- tu_khoa: Tên món, mã món hoặc mô tả.
+- danh_muc_id: ID danh mục.
+- gia_min: Giá tối thiểu.
+- gia_max: Giá tối đa.
+- sap_xep: Kiểu sắp xếp.
+- trang: Trang hiện tại.
+- so_dong: Số món mỗi trang.
+
+Các kiểu sắp xếp:
+
+- mac_dinh
+- gia_tang
+- gia_giam
+- ten_az
+- moi_nhat
+
+Giữ nguyên API thực đơn và chi tiết món ăn
+đã xây dựng ở C5.
+
+File api.http chứa 28 request kiểm thử thủ công.
+
+## 9. Ket qua kiem thu
+
+- Tìm kiếm có dấu, không dấu và chữ hoa.
+- Tìm kiếm tên món chứa dấu nháy đơn.
+- Tìm kiếm ký tự phần trăm.
+- Lọc theo danh mục và khoảng giá.
+- Sắp xếp và phân trang.
+- Kiểm tra tham số không hợp lệ.
+- Kiểm thử debounce.
+- Kiểm tra giao diện bộ lọc ở 360px.
+- Không tạo trùng tài khoản và đơn hàng mẫu.
+- Ngăn xóa món đã xuất hiện trong đơn hàng.
+- Đặt hàng gồm hai món.
+- Kiểm tra sức chứa khung giờ.
+- Kiểm tra đặt hàng thất bại.
+- Kiểm tra Rollback sau cập nhật dữ liệu.
+- Kiểm thử nhập lại các tệp SQL.
+
+## 10. Cac noi dung can phoi hop bo sung
+
+C5/C7/C8:
+
+- Chuyển hướng admin đến trang quản trị
+  sau khi đăng nhập.
+- Bảo vệ trực tiếp các trang HTML quản trị
+  bằng kiểm soát truy cập phía máy chủ.
+- Chặn truy cập trang quản trị khi chưa đăng nhập
+  hoặc không có quyền admin.
+- Rà soát chuyển trang sau khi đặt hàng thành công.
+
+Các yêu cầu cần nhóm tiếp tục thống nhất:
+
+- Hỗ trợ thực đơn khi tắt JavaScript.
+- Chức năng lưu thông tin liên hệ vào CSDL.
+- Kiểm thử Rollback giữa chừng của toàn bộ
+  DonHangService.
+- Kiểm thử chất lượng và nghiệm thu toàn hệ thống.
+
+## 11. Pham vi thay doi
+
+C6 bổ sung tập trung vào dữ liệu mẫu, Seeder,
+truy vấn MySQL, giao diện tìm kiếm thực đơn,
+Transaction và tài liệu bàn giao.
+
+Không chủ động sửa các file bảo mật riêng của C7.
+
+Mã nguồn bổ sung được phát triển trên nhánh:
+
+    chuong6-bo-sung
+
+Cần phối hợp với nhóm trưởng khi tích hợp
+để không đưa trùng các commit của C7.

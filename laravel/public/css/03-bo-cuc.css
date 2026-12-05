@@ -2082,3 +2082,204 @@ body.admin-page { display: grid; grid-template-columns: minmax(0, 1fr); grid-tem
         padding: 14px;
     }
 }
+
+/* ========================================
+   C6 BO SUNG - TIM KIEM VA PHAN TRANG
+   PHIA KHACH HANG
+   ======================================== */
+
+.menu-page .c6-menu-filter {
+    padding: 24px 0;
+}
+
+.menu-page .c6-filter-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #dfe7e2;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.menu-page .c6-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.menu-page .c6-filter-keyword {
+    grid-column: 1 / -1;
+}
+
+.menu-page .c6-filter-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #244b39;
+}
+
+.menu-page .c6-filter-field input,
+.menu-page .c6-filter-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #ccd8d0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #25362d;
+    font: inherit;
+}
+
+.menu-page .c6-filter-field input:focus,
+.menu-page .c6-filter-field select:focus {
+    outline: 2px solid #287a52;
+    outline-offset: 2px;
+}
+
+.menu-page .c6-filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu-page .c6-filter-actions button {
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.menu-page .c6-reset-button {
+    padding: 10px 22px;
+    border: 1px solid #a9bcb0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #244b39;
+    font: inherit;
+    font-weight: 600;
+}
+
+.menu-page .c6-reset-button:hover {
+    background: #edf5ef;
+}
+
+.menu-page .c6-category-button {
+    padding: 10px 16px;
+    border: 1px solid #cadbd0;
+    border-radius: 8px;
+    background: #edf5ef;
+    color: #245c43;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu-page .c6-category-button:hover {
+    color: #ffffff;
+    background: #245c43;
+}
+
+.menu-page .c6-result-summary {
+    margin: 12px 0 18px;
+    color: #41564a;
+    font-weight: 600;
+}
+
+.menu-page .c6-filter-error {
+    margin-top: 12px;
+    padding: 12px;
+    background: #fff1f1;
+    color: #9f2525;
+    border: 1px solid #edbcbc;
+    border-radius: 8px;
+}
+
+.menu-page .c6-empty-message {
+    padding: 24px;
+    text-align: center;
+    color: #526159;
+}
+
+.menu-page .c6-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0;
+}
+
+.menu-page .c6-page-button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #ccd8d0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #245c43;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu-page .c6-page-button:hover:not(:disabled),
+.menu-page .c6-page-button.is-active {
+    background: #245c43;
+    border-color: #245c43;
+    color: #ffffff;
+}
+
+.menu-page .c6-page-button:disabled:not(.is-active) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.menu-page .c6-page-button:focus-visible,
+.menu-page .c6-category-button:focus-visible,
+.menu-page .c6-reset-button:focus-visible {
+    outline: 2px solid #287a52;
+    outline-offset: 2px;
+}
+
+.menu-page .menu-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+
+    .menu-page .c6-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 18px;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .menu-page .c6-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+    }
+
+    .menu-page .c6-filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .menu-page .c6-filter-actions button {
+        width: 100%;
+    }
+
+    .menu-page .c6-pagination {
+        gap: 6px;
+    }
+
+    .menu-page .c6-page-button {
+        padding: 8px;
+    }
+}
