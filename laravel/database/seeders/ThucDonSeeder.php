@@ -119,6 +119,18 @@ class ThucDonSeeder extends Seeder
                     $lienKetNhom
                 );
             }
+
+            // 6. C6 bổ sung: Tạo danh mục chưa có món ăn
+            DanhMuc::firstOrCreate(
+                [
+                    'ten' => 'Món tráng miệng'
+                ],
+                [
+                    'mo_ta' => 'Danh mục dành cho các món tráng miệng.',
+                    'hoat_dong' => true,
+                    'thu_tu' => 6
+                ]
+            );
         });
 
         $this->command->info(

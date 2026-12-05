@@ -365,5 +365,61 @@
     "tinh_trang": "dang_kinh_doanh",
     "hinh_anh": "images/MonAn/tra-dao.jpg",
     "nhom_tuy_chon": []
+
+  },
+  {
+    "id": 26,
+    "ma_mon": "MA026",
+    "ten": "Cơm gà sốt tiêu",
+    "danh_muc": "Cơm và món chính",
+    "mo_ta": "Cơm gà ăn kèm sốt tiêu đậm đà.",
+    "gia": 38000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/com-ga.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 27,
+    "ma_mon": "MA027",
+    "ten": "Bún bò đặc biệt",
+    "danh_muc": "Bún và món nước",
+    "mo_ta": "Bún bò đặc biệt với nước dùng đậm đà.",
+    "gia": 45000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/bun-bo.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 28,
+    "ma_mon": "MA028",
+    "ten": "Bánh mì Chef's Special",
+    "danh_muc": "Bánh mì",
+    "mo_ta": "Bánh mì đặc biệt của căng tin.",
+    "gia": 30000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/banh-mi.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 29,
+    "ma_mon": "MA029",
+    "ten": "Mì xào trứng",
+    "danh_muc": "Mì và món xào",
+    "mo_ta": "Mì xào kết hợp trứng và rau củ.",
+    "gia": 28000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/mi-xao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 30,
+    "ma_mon": "MA030",
+    "ten": "Trà đào nhiệt đới",
+    "danh_muc": "Đồ uống",
+    "mo_ta": "Trà đào kết hợp hương vị trái cây nhiệt đới.",
+    "gia": 25000,
+    "tinh_trang": "tam_het",
+    "hinh_anh": "images/MonAn/tra-dao.jpg",
+    "nhom_tuy_chon": []
   }
 ]
