@@ -1,18 +1,22 @@
+
 // Hàm dùng chung cho mọi trang
 
-// 31000 -> "31.000 đồng"
+// Định dạng giá tiền Việt Nam
 function dinhDangGia(so) {
   return Number(so).toLocaleString("vi-VN") + " đồng";
 }
 
-// Chống XSS: luôn dùng hàm này khi chèn dữ liệu vào innerHTML
+// C7 - Mã hóa ký tự đặc biệt trong HTML
 function thoatHtml(chuoi) {
-  const div = document.createElement("div");
-  div.textContent = chuoi ?? "";
-  return div.innerHTML;
+  return String(chuoi ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-// Hiển thị thông báo lỗi vào một phần tử
+// Hiển thị thông báo lỗi an toàn
 function hienThiLoi(phanTu, thongBao) {
   if (!phanTu) return;
   phanTu.textContent = thongBao;
@@ -20,6 +24,7 @@ function hienThiLoi(phanTu, thongBao) {
   phanTu.setAttribute("role", "alert");
 }
 
+// Ẩn thông báo lỗi
 function anLoi(phanTu) {
   if (!phanTu) return;
   phanTu.textContent = "";
