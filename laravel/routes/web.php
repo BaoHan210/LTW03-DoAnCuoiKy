@@ -359,3 +359,61 @@ Route::get('/thanhvien/{thanhVien}/gioithieu.html',
         );
     }
 )->where('thanhVien', 'ana|binh|han|trinh');
+
+// ===================================
+// C4 - API VA GIAO DIEN NHA BEP
+// ===================================
+
+Route::middleware(
+    \App\Http\Middleware\NhaBepMiddleware::class
+)->group(function () {
+
+    Route::get('/bep.html', function () {
+        return response(
+            file_get_contents(
+                resource_path('nha-bep/bep.html')
+            ),
+            200,
+            ['Content-Type' => 'text/html; charset=UTF-8']
+        );
+    });
+
+    Route::get('/chi-tiet-don-bep.html', function () {
+        return response(
+            file_get_contents(
+                resource_path('nha-bep/chi-tiet-don-bep.html')
+            ),
+            200,
+            ['Content-Type' => 'text/html; charset=UTF-8']
+        );
+    });
+
+    Route::prefix('api/bep')->group(function () {
+
+        Route::get('/don-hang', [
+            \App\Http\Controllers\NhaBepController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/don-hang/{id}', [
+            \App\Http\Controllers\NhaBepController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::patch('/don-hang/{id}/trang-thai', [
+            \App\Http\Controllers\NhaBepController::class,
+            'capNhat'
+        ])->whereNumber('id')->middleware('throttle:60,1');
+
+    });
+});
+
+// C4 - Xac nhan thu tien mat
+
+Route::post('/api/bep/don-hang/{id}/xac-nhan-thanh-toan', [
+    \App\Http\Controllers\NhaBepController::class,
+    'xacNhanThanhToan'
+])->whereNumber('id')->middleware([
+    \App\Http\Middleware\NhaBepMiddleware::class,
+    'throttle:30,1'
+]);

@@ -75,7 +75,7 @@ if ($status === 419) {
             "style-src 'self'",
             "img-src 'self' data: blob:",
             "font-src 'self'",
-            "connect-src 'self'",
+            "connect-src 'self' https://api.open-meteo.com https://jsonplaceholder.typicode.com",
             "frame-src https://www.youtube.com",
             "object-src 'none'",
             "base-uri 'self'",

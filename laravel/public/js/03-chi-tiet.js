@@ -1,206 +1,453 @@
-// Trang chi tiết món: tải tùy chọn từ API, tính tạm tính, thêm vào giỏ.
-// Lưu ý bảo mật: giá ở đây CHỈ để hiển thị. Khi gửi lên máy chủ
-// chỉ gửi id món, id tùy chọn, số lượng; máy chủ tự tính lại giá.
+
+// C4 - Trang chi tiết món ăn CampusBite.
+// Tải dữ liệu từ API Laravel, tạo DOM và tính tạm tính.
+// Kiểm tra tùy chọn, số lượng và xử lý thêm vào giỏ.
+// Giá hiển thị chỉ để tham khảo; máy chủ tự tính lại.
 
 let monHienTai = null;
 
-document.addEventListener("DOMContentLoaded", khoiTao);
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector(".product-options-form");
+
+    if (!form) return;
+
+    form.addEventListener("change", xuLyThayDoi);
+
+    form.addEventListener("submit", (suKien) => {
+        suKien.preventDefault();
+    });
+
+    document.getElementById("so-luong")
+        .addEventListener("input", capNhatTamTinh);
+
+    document.getElementById("nut-them-gio")
+        .addEventListener("click", themVaoGio);
+
+    const oOk = document.getElementById("thong-bao-ok");
+    oOk.setAttribute("aria-live", "polite");
+
+    khoiTao();
+});
+
+// 1. Tải chi tiết món ăn
 
 async function khoiTao() {
-  const form = document.querySelector(".product-options-form");
-  if (!form) return;
+    const form = document.querySelector(".product-options-form");
+    const vung = document.getElementById("vung-tuy-chon");
+    const oLoi = document.getElementById("loi-tuy-chon");
+    const nut = document.getElementById("nut-them-gio");
 
-  const id = new URLSearchParams(location.search).get('id');
-  if (id && /^\d+$/.test(id)) form.dataset.monId = id;
-  document.getElementById('nut-them-gio').disabled = true;
-  const ketQua = await goiApi("GET", "/api/mon-an/" + form.dataset.monId);
-  const oLoi = document.getElementById("loi-tuy-chon");
+    monHienTai = null;
+    nut.disabled = true;
 
-  if (!ketQua.success) {
-    document.getElementById("vung-tuy-chon").textContent = "";
-    hienThiLoi(oLoi, ketQua.message);
-    return;
-  }
+    anLoi(oLoi);
 
-  monHienTai = ketQua.data;
-  document.querySelector('.product-detail h2').textContent = monHienTai.ten;
-  document.querySelector('.product-code').textContent = 'Mã món: ' + monHienTai.ma_mon;
-  document.querySelector('.product-detail .product-price strong').textContent = dinhDangGia(monHienTai.gia);
-  const anh = document.querySelector('.product-gallery img');
-  if (anhC5(monHienTai.hinh_anh)) anh.src = anhC5(monHienTai.hinh_anh);
-  anh.alt = monHienTai.ten;
-  document.getElementById('nut-them-gio').disabled = false;
-  veNhomTuyChon(monHienTai.nhom_tuy_chon);
+    const params = new URLSearchParams(location.search);
+    const id = params.has("id")
+        ? params.get("id")
+        : form.dataset.monId;
 
-  form.addEventListener("change", xuLyThayDoi);
-  document.getElementById("so-luong").addEventListener("input", capNhatTamTinh);
-  document.getElementById("nut-them-gio").addEventListener("click", themVaoGio);
-  capNhatTamTinh();
-}
-
-// ---- Vẽ các nhóm tùy chọn ----
-
-// C7 - Tạo phần tử DOM an toàn, không ghép HTML động
-function veNhomTuyChon(dsNhom) {
-  const vung = document.getElementById("vung-tuy-chon");
-  vung.replaceChildren();
-
-  dsNhom.forEach((nhom) => {
-    const mot = nhom.so_luong_toi_da === 1;
-    const kieu = mot ? "radio" : "checkbox";
-
-    const fieldset = document.createElement("fieldset");
-    fieldset.dataset.nhomId = nhom.id;
-
-    const ghiChu = nhom.bat_buoc
-      ? "bắt buộc, chọn " + (
-          mot ? "1" : "từ " + nhom.so_luong_toi_thieu
-          + " đến " + nhom.so_luong_toi_da
-        )
-      : "không bắt buộc, tối đa " + nhom.so_luong_toi_da;
-
-    const legend = document.createElement("legend");
-    legend.textContent = nhom.ten + " (" + ghiChu + ")";
-    fieldset.appendChild(legend);
-
-    nhom.lua_chon.forEach((lc, vitri) => {
-      const p = document.createElement("p");
-      const label = document.createElement("label");
-      const input = document.createElement("input");
-
-      input.type = kieu;
-      input.name = "nhom_" + nhom.id;
-      input.value = String(lc.id);
-      input.dataset.gia = String(lc.gia_cong_them);
-
-      input.checked = mot && nhom.bat_buoc && vitri === 0;
-
-      const giaThem = lc.gia_cong_them > 0
-        ? " (+" + dinhDangGia(lc.gia_cong_them) + ")"
-        : "";
-
-      label.appendChild(input);
-      label.appendChild(
-        document.createTextNode(" " + lc.ten + giaThem)
-      );
-
-      p.appendChild(label);
-      fieldset.appendChild(p);
-    });
-
-    vung.appendChild(fieldset);
-  });
-}
- {
-  const vung = document.getElementById("vung-tuy-chon");
-  vung.innerHTML = "";
-
-  dsNhom.forEach((nhom) => {
-    const mot = nhom.so_luong_toi_da === 1;
-    const kieu = mot ? "radio" : "checkbox";
-
-    const fieldset = document.createElement("fieldset");
-    fieldset.dataset.nhomId = nhom.id;
-
-    const ghiChu = nhom.bat_buoc
-      ? "bắt buộc, chọn " + (mot ? "1" : "từ " + nhom.so_luong_toi_thieu + " đến " + nhom.so_luong_toi_da)
-      : "không bắt buộc, tối đa " + nhom.so_luong_toi_da;
-
-    let html = "<legend>" + thoatHtml(nhom.ten) + " (" + ghiChu + ")</legend>";
-
-    nhom.lua_chon.forEach((lc, vitri) => {
-      const macDinh = mot && nhom.bat_buoc && vitri === 0 ? "checked" : "";
-      const giaThem = lc.gia_cong_them > 0 ? " (+" + dinhDangGia(lc.gia_cong_them) + ")" : "";
-      html +=
-        '<p><label><input type="' + kieu + '" name="nhom_' + nhom.id + '"' +
-        ' value="' + lc.id + '" data-gia="' + lc.gia_cong_them + '" ' + macDinh + "> " +
-        thoatHtml(lc.ten) + thoatHtml(giaThem) + "</label></p>";
-    });
-
-    fieldset.innerHTML = html;
-    vung.appendChild(fieldset);
-  });
-}
-
-// ---- Xử lý khi khách đổi lựa chọn ----
-function xuLyThayDoi(suKien) {
-  const o = suKien.target;
-  const oLoi = document.getElementById("loi-tuy-chon");
-  anLoi(oLoi);
-
-  // Chặn chọn vượt số lượng tối đa của nhóm checkbox
-  if (o.type === "checkbox") {
-    const fieldset = o.closest("fieldset");
-    const nhom = monHienTai.nhom_tuy_chon.find((n) => n.id === Number(fieldset.dataset.nhomId));
-    const daChon = fieldset.querySelectorAll("input:checked").length;
-    if (nhom && daChon > nhom.so_luong_toi_da) {
-      o.checked = false;
-      hienThiLoi(oLoi, "Nhóm \"" + nhom.ten + "\" chỉ được chọn tối đa " + nhom.so_luong_toi_da + " lựa chọn.");
+    if (
+        !/^\d+$/.test(id ?? "") ||
+        !Number.isSafeInteger(Number(id)) ||
+        Number(id) <= 0
+    ) {
+        hienThiKhongTimThay();
+        return;
     }
-  }
-  capNhatTamTinh();
+
+    form.dataset.monId = id;
+
+    vung.textContent = "Đang tải thông tin món ăn...";
+    vung.setAttribute("aria-live", "polite");
+    vung.setAttribute("aria-busy", "true");
+
+    try {
+        const ketQua = await goiApi(
+            "GET",
+            "/api/mon-an/" + encodeURIComponent(id)
+        );
+
+        if (!ketQua.success) {
+            if (ketQua.status === 404) {
+                hienThiKhongTimThay();
+            } else {
+                hienThiLoi(oLoi, ketQua.message);
+                hienThiThuLai();
+            }
+
+            return;
+        }
+
+        if (!ketQua.data || !ketQua.data.ten) {
+            hienThiLoi(oLoi, "Dữ liệu món ăn không hợp lệ.");
+            hienThiThuLai();
+            return;
+        }
+
+        monHienTai = ketQua.data;
+
+        document.title = monHienTai.ten + " | CampusBite";
+
+        document.querySelector(".product-detail h2")
+            .textContent = monHienTai.ten;
+
+        document.querySelector(".product-code")
+            .textContent = "Mã món: " + monHienTai.ma_mon;
+
+        document.querySelector(
+            ".product-detail .product-price strong"
+        ).textContent = dinhDangGia(monHienTai.gia);
+
+        const anh = document.querySelector(".product-gallery img");
+        const duongDanAnh = anhC5(monHienTai.hinh_anh);
+
+        if (anh) {
+            if (duongDanAnh) {
+                anh.src = duongDanAnh;
+            } else {
+                anh.removeAttribute("src");
+            }
+
+            anh.alt = monHienTai.ten;
+        }
+
+        monHienTai.nhom_tuy_chon =
+            monHienTai.nhom_tuy_chon || [];
+
+        veNhomTuyChon(monHienTai.nhom_tuy_chon);
+
+        capNhatTamTinh();
+
+        nut.disabled = false;
+
+    } catch (loi) {
+        monHienTai = null;
+
+        hienThiLoi(
+            oLoi,
+            "Không tải được thông tin món ăn."
+        );
+
+        hienThiThuLai();
+
+    } finally {
+        vung.setAttribute("aria-busy", "false");
+    }
+}
+
+// 2. Hiển thị trạng thái không tìm thấy
+
+function hienThiKhongTimThay() {
+    const main = document.querySelector("main");
+
+    if (main) {
+        const khung = document.createElement("section");
+        khung.className = "container c4-khong-tim-thay";
+
+        const tieuDe = document.createElement("h1");
+        tieuDe.textContent = "Không tìm thấy món ăn";
+
+        const moTa = document.createElement("p");
+        moTa.textContent =
+            "Món ăn không tồn tại hoặc không còn khả dụng.";
+
+        const link = document.createElement("a");
+        link.href = "danh-sach.html";
+        link.textContent = "Quay lại thực đơn";
+
+        khung.append(tieuDe, moTa, link);
+        main.replaceChildren(khung);
+
+        document.title = "Không tìm thấy món ăn | CampusBite";
+        return;
+    }
+    const vung = document.getElementById("vung-tuy-chon");
+    const oLoi = document.getElementById("loi-tuy-chon");
+
+    document.title = "Không tìm thấy món ăn | CampusBite";
+
+    document.querySelector(".product-detail h2")
+        .textContent = "Không tìm thấy món ăn";
+
+    document.querySelector(".product-code")
+        .textContent = "";
+
+    document.querySelector(
+        ".product-detail .product-price strong"
+    ).textContent = "—";
+
+    document.getElementById("tam-tinh").textContent = "—";
+
+    const anh = document.querySelector(".product-gallery img");
+
+    if (anh) {
+        anh.closest(".product-gallery").hidden = true;
+    }
+
+    document.getElementById("nut-them-gio").disabled = true;
+
+    vung.replaceChildren();
+
+    hienThiLoi(oLoi, "Món ăn không tồn tại hoặc không khả dụng.");
+
+    const link = document.createElement("a");
+
+    link.href = "danh-sach.html";
+    link.textContent = "Quay lại thực đơn";
+
+    vung.appendChild(link);
+}
+
+// 3. Hiển thị nút thử lại
+
+function hienThiThuLai() {
+    const vung = document.getElementById("vung-tuy-chon");
+
+    vung.replaceChildren();
+
+    const nut = document.createElement("button");
+
+    nut.type = "button";
+    nut.textContent = "Thử lại";
+
+    nut.addEventListener("click", khoiTao);
+
+    vung.appendChild(nut);
+}
+
+// 4. Tạo nhóm tùy chọn bằng DOM an toàn
+
+function veNhomTuyChon(dsNhom) {
+    const vung = document.getElementById("vung-tuy-chon");
+
+    vung.replaceChildren();
+
+    if (dsNhom.length === 0) {
+        vung.textContent = "Món ăn không có tùy chọn bổ sung.";
+        return;
+    }
+
+    dsNhom.forEach((nhom) => {
+        const mot = Number(nhom.so_luong_toi_da) === 1;
+
+        // Nhóm không bắt buộc phải cho phép bỏ chọn.
+        const kieu = mot && nhom.bat_buoc
+            ? "radio"
+            : "checkbox";
+
+        const fieldset = document.createElement("fieldset");
+
+        fieldset.dataset.nhomId = nhom.id;
+
+        const ghiChu = nhom.bat_buoc
+            ? "bắt buộc, chọn " +
+                (mot
+                    ? "1"
+                    : "từ " + nhom.so_luong_toi_thieu +
+                      " đến " + nhom.so_luong_toi_da)
+            : "không bắt buộc, tối đa " +
+                nhom.so_luong_toi_da;
+
+        const legend = document.createElement("legend");
+
+        legend.textContent = nhom.ten + " (" + ghiChu + ")";
+
+        fieldset.appendChild(legend);
+
+        nhom.lua_chon.forEach((lc, viTri) => {
+            const p = document.createElement("p");
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+
+            input.type = kieu;
+            input.name = "nhom_" + nhom.id;
+            input.value = String(lc.id);
+            input.dataset.gia = String(lc.gia_cong_them);
+
+            input.checked =
+                mot && nhom.bat_buoc && viTri === 0;
+
+            const giaThem = Number(lc.gia_cong_them) > 0
+                ? " (+" + dinhDangGia(lc.gia_cong_them) + ")"
+                : "";
+
+            label.appendChild(input);
+
+            label.appendChild(
+                document.createTextNode(
+                    " " + lc.ten + giaThem
+                )
+            );
+
+            p.appendChild(label);
+            fieldset.appendChild(p);
+        });
+
+        vung.appendChild(fieldset);
+    });
+}
+
+// 5. Xử lý thay đổi tùy chọn
+
+function xuLyThayDoi(suKien) {
+    if (!monHienTai) return;
+
+    const o = suKien.target;
+    const oLoi = document.getElementById("loi-tuy-chon");
+
+    anLoi(oLoi);
+
+    if (o.type === "checkbox") {
+        const fieldset = o.closest("fieldset[data-nhom-id]");
+
+        if (fieldset) {
+            const nhom = monHienTai.nhom_tuy_chon.find(
+                n => Number(n.id) === Number(fieldset.dataset.nhomId)
+            );
+
+            const daChon =
+                fieldset.querySelectorAll("input:checked").length;
+
+            if (nhom && daChon > nhom.so_luong_toi_da) {
+                o.checked = false;
+
+                hienThiLoi(
+                    oLoi,
+                    "Nhóm \"" + nhom.ten +
+                    "\" chỉ được chọn tối đa " +
+                    nhom.so_luong_toi_da + " lựa chọn."
+                );
+            }
+        }
+    }
+
+    capNhatTamTinh();
 }
 
 function layLuaChonDaChon() {
-  return Array.from(document.querySelectorAll("#vung-tuy-chon input:checked"));
+    return Array.from(
+        document.querySelectorAll(
+            "#vung-tuy-chon input:checked"
+        )
+    );
 }
 
 function layBaoNhieu() {
-  const so = Number(document.getElementById("so-luong").value);
-  return Number.isInteger(so) && so >= 1 && so <= 20 ? so : 0;
+    const so = Number(
+        document.getElementById("so-luong").value
+    );
+
+    return Number.isInteger(so) && so >= 1 && so <= 20
+        ? so
+        : 0;
 }
+
+// 6. Tính tạm tính
 
 function capNhatTamTinh() {
-  if (!monHienTai) return;
-  const giaThem = layLuaChonDaChon().reduce((tong, o) => tong + Number(o.dataset.gia), 0);
-  const tamTinh = (monHienTai.gia + giaThem) * layBaoNhieu();
-  document.getElementById("tam-tinh").textContent = dinhDangGia(tamTinh);
+    if (!monHienTai) return;
+
+    const giaThem = layLuaChonDaChon().reduce(
+        (tong, o) => tong + Number(o.dataset.gia),
+        0
+    );
+
+    const tamTinh =
+        (Number(monHienTai.gia) + giaThem) * layBaoNhieu();
+
+    document.getElementById("tam-tinh").textContent =
+        dinhDangGia(tamTinh);
 }
 
-// ---- Kiểm tra dữ liệu phía giao diện (máy chủ vẫn kiểm tra lại) ----
+// 7. Kiểm tra dữ liệu
+
 function kiemTraTuyChon() {
-  if (layBaoNhieu() === 0) return "Số lượng phải từ 1 đến 20.";
+    if (!monHienTai) {
+        return "Chưa tải được thông tin món ăn.";
+    }
 
-  for (const nhom of monHienTai.nhom_tuy_chon) {
-    const fieldset = document.querySelector('fieldset[data-nhom-id="' + nhom.id + '"]');
-    const soChon = fieldset.querySelectorAll("input:checked").length;
-    if (soChon < nhom.so_luong_toi_thieu) {
-      return "Vui lòng chọn ít nhất " + nhom.so_luong_toi_thieu + " lựa chọn cho nhóm \"" + nhom.ten + "\".";
+    if (layBaoNhieu() === 0) {
+        return "Số lượng phải từ 1 đến 20.";
     }
-    if (soChon > nhom.so_luong_toi_da) {
-      return "Nhóm \"" + nhom.ten + "\" chỉ được chọn tối đa " + nhom.so_luong_toi_da + ".";
+
+    for (const nhom of monHienTai.nhom_tuy_chon) {
+        const fieldset = document.querySelector(
+            'fieldset[data-nhom-id="' +
+            Number(nhom.id) + '"]'
+        );
+
+        const soChon = fieldset
+            ? fieldset.querySelectorAll("input:checked").length
+            : 0;
+
+        if (soChon < nhom.so_luong_toi_thieu) {
+            return "Vui lòng chọn ít nhất " +
+                nhom.so_luong_toi_thieu +
+                " lựa chọn cho nhóm \"" + nhom.ten + "\".";
+        }
+
+        if (soChon > nhom.so_luong_toi_da) {
+            return "Nhóm \"" + nhom.ten +
+                "\" chỉ được chọn tối đa " +
+                nhom.so_luong_toi_da + ".";
+        }
     }
-  }
-  return "";
+
+    return "";
 }
 
-// ---- Thêm vào giỏ: gọi POST /api/gio-hang ----
+// 8. Thêm món vào giỏ bằng API thật
+
 async function themVaoGio() {
-  const oLoi = document.getElementById("loi-tuy-chon");
-  const oOk = document.getElementById("thong-bao-ok");
-  const nut = document.getElementById("nut-them-gio");
-  anLoi(oLoi);
-  anLoi(oOk);
+    const oLoi = document.getElementById("loi-tuy-chon");
+    const oOk = document.getElementById("thong-bao-ok");
+    const nut = document.getElementById("nut-them-gio");
 
-  const loi = kiemTraTuyChon();
-  if (loi) {
-    hienThiLoi(oLoi, loi);
-    return;
+    if (nut.disabled || !monHienTai) return;
+
+    anLoi(oLoi);
+    anLoi(oOk);
+
+    const loi = kiemTraTuyChon();
+
+    if (loi) {
+        hienThiLoi(oLoi, loi);
+        return;
+    }
+
+    nut.disabled = true;
+
+    try {
+        const ketQua = await goiApi(
+            "POST",
+            "/api/gio-hang",
+            {
+                mon_id: monHienTai.id,
+                so_luong: layBaoNhieu(),
+                tuy_chon: layLuaChonDaChon().map(
+                    o => Number(o.value)
+                ),
+                ghi_chu: document.getElementById(
+                    "order-note"
+                ).value.trim()
+            }
+        );
+
+        if (ketQua.success) {
+            oOk.textContent = ketQua.message;
+            oOk.hidden = false;
+        } else {
+            hienThiLoi(oLoi, ketQua.message);
+        }
+
+    } catch (loi) {
+        hienThiLoi(
+            oLoi,
+            "Không thể thêm món vào giỏ. Vui lòng thử lại."
+        );
+
+    } finally {
+        nut.disabled = !monHienTai;
+    }
   }
-
-  nut.disabled = true; // tránh bấm nhiều lần
-  const ketQua = await goiApi("POST", "/api/gio-hang", {
-    mon_id: monHienTai.id,
-    so_luong: layBaoNhieu(),
-    tuy_chon: layLuaChonDaChon().map((o) => Number(o.value)),
-    ghi_chu: document.getElementById("order-note").value.trim(),
-  });
-  nut.disabled = false;
-
-  if (ketQua.success) {
-    oOk.textContent = ketQua.message;
-    oOk.hidden = false;
-  } else {
-    hienThiLoi(oLoi, ketQua.message);
-  }
-}

@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 location.href = '/dang-nhap.html';
             } else if (k.data?.vai_tro === 'admin') {
                 location.replace('/quan-tri/index.html');
+            } else if (k.data?.vai_tro === 'kitchen') {
+                location.replace('/bep.html');
             } else {
                 location.replace('/danh-sach.html');
             }

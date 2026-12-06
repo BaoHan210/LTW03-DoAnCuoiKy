@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/03-bo-cuc.css">
     <link rel="stylesheet" href="css/04-thanh-phan.css">
     <link rel="stylesheet" href="css/05-tien-ich.css">
+<link rel="stylesheet" href="css/06-tuong-tac-c4.css">
 </head>
 
 <body class="contact-page">
@@ -110,7 +111,7 @@
                     để thuận tiện hỗ trợ.
                 </p>
 
-                <form action="#" method="get" class="contact-form">
+                <form action="#" method="post" class="contact-form" novalidate>
 
                     <!-- Thông tin cá nhân -->
                     <fieldset>
@@ -234,7 +235,7 @@
                     <!-- Nút thao tác -->
                     <div class="form-actions">
 
-                        <button type="submit" class="button button-primary">
+                        <button type="submit" disabled class="button button-primary">
                             Gửi liên hệ
                         </button>
 
@@ -244,7 +245,7 @@
 
                     </div>
 
-                </form>
+                </form><noscript><p>Bật JavaScript để gửi thử nghiệm. Không nhập dữ liệu cá nhân thật.</p></noscript>
             </div>
         </section>
 
@@ -292,5 +293,6 @@
         </div>
     </footer>
 
+<script type="module" src="js/modules/main.js"></script>
 </body>
 </html>
