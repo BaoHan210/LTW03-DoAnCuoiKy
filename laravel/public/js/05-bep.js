@@ -140,7 +140,7 @@ function veCotDon(idVung, danhSach) {
 
       <p><strong>Thanh toán:</strong> ${don.thanh_toan?.trang_thai === "da_thanh_toan" ? "Đã thanh toán" : "Chưa thanh toán"}</p>
       <ul class="kitchen-item-list">
-        ${dsMon}  
+        ${dsMon}
       </ul>
 
       <p class="kitchen-order-note">
