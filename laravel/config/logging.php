@@ -51,6 +51,13 @@ return [
     */
 
     'channels' => [
+        'bao_mat' => [
+    'driver' => 'single',
+    'path' => storage_path('logs/bao-mat.log'),
+    'level' => 'warning',
+    'permission' => 0600,
+    'replace_placeholders' => true,
+    ],
 
         'stack' => [
             'driver' => 'stack',

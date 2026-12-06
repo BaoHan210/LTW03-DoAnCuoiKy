@@ -7,6 +7,8 @@ use App\Models\VaiTro;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Validation\ValidationException;
@@ -53,18 +55,58 @@ class AuthService
         Request $request
     ): ?NguoiDung
     {
+        $email = mb_strtolower(trim($duLieu['email']));
+
+        $khoa = 'c7-login:' . hash('sha256', $email);
+
+        // Giới hạn 5 lần đăng nhập sai trong 15 phút
+        if (RateLimiter::tooManyAttempts($khoa, 5)) {
+            $giay = RateLimiter::availableIn($khoa);
+
+            Log::channel('bao_mat')->warning(
+                'dang_nhap_sai',
+                [
+                    'email_hash' => hash('sha256', $email),
+                    'ip' => $request->ip(),
+                    'ly_do' => 'vuot_gioi_han',
+                ]
+            );
+
+            abort(
+                429,
+                "Vui lòng thử lại sau {$giay} giây.",
+                [
+                    'Retry-After' => (string) $giay
+                ]
+            );
+        }
+
         $thongTin = [
-            'email' => $duLieu['email'],
+            'email' => $email,
             'password' => $duLieu['password'],
             'trang_thai' => 'hoat_dong'
         ];
 
-        $ghiNho = (bool) ($duLieu['remember'] ?? false);
+        // Không sử dụng cookie ghi nhớ đăng nhập
+        if (!Auth::attempt($thongTin, false)) {
+            RateLimiter::hit($khoa, 900);
 
-        if (!Auth::attempt($thongTin, $ghiNho)) {
+            Log::channel('bao_mat')->warning(
+                'dang_nhap_sai',
+                [
+                    'email_hash' => hash('sha256', $email),
+                    'ip' => $request->ip(),
+                    'so_lan' => RateLimiter::attempts($khoa),
+                ]
+            );
+
             return null;
         }
 
+        // Xóa bộ đếm khi đăng nhập thành công
+        RateLimiter::clear($khoa);
+
+        // Tạo lại mã phiên đăng nhập
         $request->session()->regenerate();
 
         return Auth::user();
