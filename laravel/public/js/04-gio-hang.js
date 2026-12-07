@@ -14,6 +14,9 @@ async function taiGioHang() {
 
   if (!ketQua.success) {
     vung.textContent = "";
+    capNhatNutDatHang(0);
+    document.getElementById("tam-tinh-gio").textContent = "—";
+    document.getElementById("tong-cong").textContent = "—";
     hienThiLoi(oLoi, ketQua.message);
     return;
   }
@@ -43,6 +46,24 @@ function veGioHang(danhSach) {
   danhSach.forEach((item) => {
     const article = document.createElement("article");
     article.className = "cart-item";
+
+    // C5: C6 có thể ngừng bán món hoặc thay đổi tùy chọn khi món còn trong Session.
+    // Dòng lỗi không có đơn giá/thành tiền hợp lệ; không hiển thị giá giả.
+    if (item.hop_le === false) {
+      const ten = document.createElement("h3");
+      ten.textContent = item.ten || "Món không còn hợp lệ";
+      const loi = document.createElement("p");
+      loi.textContent = Object.values(item.errors || {}).flat().join(" ") ||
+        "Món không còn hợp lệ. Vui lòng xóa và chọn lại.";
+      const nut = document.createElement("button");
+      nut.type = "button";
+      nut.className = "button button-secondary cart-remove";
+      nut.textContent = "Xóa món";
+      nut.addEventListener("click", () => xoaMon(item.id, nut));
+      article.append(ten, loi, nut);
+      vung.appendChild(article);
+      return;
+    }
 
     article.innerHTML = `
       <figure>
@@ -106,7 +127,6 @@ const nutXoa = article.querySelector(".cart-remove");
 nutXoa.addEventListener("click", () => {
   xoaMon(item.id, nutXoa);
 });
-    if (item.hop_le === false) { oSoLuong.disabled = true; const p = document.createElement("p"); p.textContent = "Món không còn hợp lệ: " + Object.values(item.errors || {}).flat().join(" "); article.appendChild(p); }
     vung.appendChild(article);
   });
 }

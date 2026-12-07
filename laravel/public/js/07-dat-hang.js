@@ -13,6 +13,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   for (const [id,val] of [['customer-name',khach.ho_ten],['customer-phone',khach.so_dien_thoai],['customer-email',khach.email]]) { elDat(id).value=val || ''; elDat(id).readOnly=true; }
   const [g,s] = await Promise.all([goiApi('GET','/api/gio-hang'),goiApi('GET','/api/suat-nhan')]);
   if (!g.success || !s.success) { hienThiLoi(elDat('loi-dat-hang'),loiC5(!g.success?g:s)); return; }
+  // C5: không dựng giá hoặc gửi đơn nếu một dòng giỏ hàng đã mất hiệu lực.
+  if (!g.data.hop_le || !g.data.danh_sach.length) {
+    gioHangDatHang=[]; dsSuat=[];
+    elDat('ds-mon-dat-hang').textContent='Vui lòng quay lại giỏ hàng và kiểm tra món đã chọn.';
+    elDat('tong-tien-dat-hang').textContent='—';
+    hienThiLoi(elDat('loi-dat-hang'),'Giỏ hàng trống hoặc có món không hợp lệ.');
+    return;
+  }
   gioHangDatHang=g.data.danh_sach; dsSuat=s.data;
   elDat('ds-mon-dat-hang').innerHTML=gioHangDatHang.map(m=>`<tr><td>${thoatHtml(m.ten)}<p>${thoatHtml(m.ten_tuy_chon.join(', '))}</p></td><td>${Number(m.so_luong)}</td><td>${dinhDangGia(m.don_gia)}</td><td>${dinhDangGia(m.thanh_tien)}</td></tr>`).join('');
   elDat('tong-tien-dat-hang').textContent=dinhDangGia(g.data.tong_tien);
@@ -33,7 +41,7 @@ function doiHinhThuc() {
   loc.value=taiQuay?'counter':'';
 }
 async function xuLyDatHang(e) {
-  e.preventDefault(); if (dangGui || !khach || !gioHangDatHang.length) return;
+  e.preventDefault(); if (dangGui || !khach || !gioHangDatHang.length || elDat('nut-xac-nhan-dat-hang').disabled) return;
   const nut=elDat('nut-xac-nhan-dat-hang'), oLoi=elDat('loi-dat-hang'), oOk=elDat('thong-bao-dat-hang'); anLoi(oLoi); anLoi(oOk);
   const id=Number(elDat('receiving-time').value), loc=elDat('receiving-location');
   if (!dsSuat.some(s=>s.id===id && s.ngay_nhan===elDat('receiving-date').value)) { hienThiLoi(oLoi,'Vui lòng chọn khung giờ hợp lệ.'); return; }
