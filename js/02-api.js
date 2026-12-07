@@ -36,8 +36,11 @@ async function goiApi(phuongThuc, duongDan, duLieu = null) {
 
 // ---- Phần giả lập: đọc file JSON trong thư mục data/ ----
 async function docJson(tep) {
-  const phanHoi = await fetch("/data/" + tep);
-  return await phanHoi.json();
+  const phanHoi = await fetch(new URL("data/" + tep, document.baseURI));
+  if (!phanHoi.ok) throw new Error("HTTP " + phanHoi.status);
+  const data = await phanHoi.json();
+  if (tep === "mon-an.json" && Array.isArray(data)) return data.map(mon => ({...mon, gia: Number(mon.gia), nhom_tuy_chon: (mon.nhom_tuy_chon || []).map(n => ({...n, lua_chon: (n.lua_chon || n.tuy_chon || []).map(t => ({...t, gia_cong_them: Number(t.gia_cong_them ?? t.gia_them ?? 0)}))}))}));
+  return data;
 }
 
 async function giaLapApi(phuongThuc, duongDan, duLieu) {

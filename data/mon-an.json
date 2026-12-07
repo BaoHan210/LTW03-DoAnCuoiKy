@@ -4,6 +4,7 @@
     "ma_mon": "MA001",
     "ten": "Cơm gà",
     "danh_muc": "Cơm và món chính",
+    "mo_ta": "Cơm gà ăn kèm rau và nước sốt.",
     "gia": 35000,
     "tinh_trang": "dang_kinh_doanh",
     "hinh_anh": "images/MonAn/com-ga.jpg",
@@ -15,8 +16,8 @@
         "so_luong_toi_thieu": 1,
         "so_luong_toi_da": 1,
         "lua_chon": [
-          { "id": 1, "ten": "Vừa", "gia_cong_them": 0 },
-          { "id": 2, "ten": "Lớn", "gia_cong_them": 8000 }
+          {"id": 1, "ten": "Vừa", "gia_cong_them": 0},
+          {"id": 2, "ten": "Lớn", "gia_cong_them": 8000}
         ]
       },
       {
@@ -26,11 +27,399 @@
         "so_luong_toi_thieu": 0,
         "so_luong_toi_da": 2,
         "lua_chon": [
-          { "id": 3, "ten": "Trứng ốp la", "gia_cong_them": 6000 },
-          { "id": 4, "ten": "Dưa leo", "gia_cong_them": 0 },
-          { "id": 5, "ten": "Canh", "gia_cong_them": 5000 }
+          {"id": 3, "ten": "Trứng ốp la", "gia_cong_them": 6000},
+          {"id": 4, "ten": "Dưa leo", "gia_cong_them": 0},
+          {"id": 5, "ten": "Canh", "gia_cong_them": 5000}
         ]
       }
     ]
+  },
+  {
+    "id": 2,
+    "ma_mon": "MA002",
+    "ten": "Cơm sườn",
+    "danh_muc": "Cơm và món chính",
+    "mo_ta": "Cơm trắng ăn kèm sườn nướng.",
+    "gia": 35000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/com-suon.jpg",
+    "nhom_tuy_chon": [
+      {
+        "id": 2,
+        "ten": "Đồ ăn kèm",
+        "bat_buoc": false,
+        "so_luong_toi_thieu": 0,
+        "so_luong_toi_da": 2,
+        "lua_chon": [
+          {"id": 3, "ten": "Trứng ốp la", "gia_cong_them": 6000},
+          {"id": 4, "ten": "Dưa leo", "gia_cong_them": 0},
+          {"id": 5, "ten": "Canh", "gia_cong_them": 5000}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "ma_mon": "MA003",
+    "ten": "Cơm gà xé",
+    "danh_muc": "Cơm và món chính",
+    "mo_ta": "Cơm ăn kèm thịt gà xé.",
+    "gia": 30000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/com-ga.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 4,
+    "ma_mon": "MA004",
+    "ten": "Cơm gà đặc biệt",
+    "danh_muc": "Cơm và món chính",
+    "mo_ta": "Phần cơm gà đặc biệt của căng tin.",
+    "gia": 45000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/com-ga.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 5,
+    "ma_mon": "MA005",
+    "ten": "Cơm sườn trứng",
+    "danh_muc": "Cơm và món chính",
+    "mo_ta": "Cơm sườn nướng ăn kèm trứng.",
+    "gia": 41000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/com-suon.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 6,
+    "ma_mon": "MA006",
+    "ten": "Bún bò",
+    "danh_muc": "Bún và món nước",
+    "mo_ta": "Bún bò với nước dùng đậm đà.",
+    "gia": 35000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/bun-bo.jpg",
+    "nhom_tuy_chon": [
+      {
+        "id": 3,
+        "ten": "Đồ ăn thêm cho bún",
+        "bat_buoc": false,
+        "so_luong_toi_thieu": 0,
+        "so_luong_toi_da": 3,
+        "lua_chon": [
+          {"id": 6, "ten": "Thêm bún", "gia_cong_them": 5000},
+          {"id": 7, "ten": "Thêm thịt bò", "gia_cong_them": 10000},
+          {"id": 8, "ten": "Thêm chả", "gia_cong_them": 7000},
+          {"id": 9, "ten": "Thêm rau", "gia_cong_them": 0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "ma_mon": "MA007",
+    "ten": "Bún bò tái",
+    "danh_muc": "Bún và món nước",
+    "mo_ta": "Bún bò với thịt bò tái.",
+    "gia": 40000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/bun-bo.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 8,
+    "ma_mon": "MA008",
+    "ten": "Bún bò chả",
+    "danh_muc": "Bún và món nước",
+    "mo_ta": "Bún bò ăn kèm chả.",
+    "gia": 38000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/bun-bo.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 9,
+    "ma_mon": "MA009",
+    "ten": "Bún bò đặc biệt",
+    "danh_muc": "Bún và món nước",
+    "mo_ta": "Phần bún bò đầy đủ đồ ăn kèm.",
+    "gia": 50000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/bun-bo.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 10,
+    "ma_mon": "MA010",
+    "ten": "Bún bò phần nhỏ",
+    "danh_muc": "Bún và món nước",
+    "mo_ta": "Phần bún bò nhỏ.",
+    "gia": 25000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/bun-bo.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 11,
+    "ma_mon": "MA011",
+    "ten": "Bánh mì thịt",
+    "danh_muc": "Bánh mì",
+    "mo_ta": "Bánh mì thịt ăn kèm rau.",
+    "gia": 20000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/banh-mi.jpg",
+    "nhom_tuy_chon": [
+      {
+        "id": 4,
+        "ten": "Nhân bánh mì bổ sung",
+        "bat_buoc": false,
+        "so_luong_toi_thieu": 0,
+        "so_luong_toi_da": 3,
+        "lua_chon": [
+          {"id": 10, "ten": "Thêm trứng", "gia_cong_them": 5000},
+          {"id": 11, "ten": "Thêm thịt", "gia_cong_them": 7000},
+          {"id": 12, "ten": "Thêm chả", "gia_cong_them": 5000},
+          {"id": 13, "ten": "Thêm pate", "gia_cong_them": 3000}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "ma_mon": "MA012",
+    "ten": "Bánh mì trứng",
+    "danh_muc": "Bánh mì",
+    "mo_ta": "Bánh mì với nhân trứng.",
+    "gia": 15000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/banh-mi.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 13,
+    "ma_mon": "MA013",
+    "ten": "Bánh mì chả",
+    "danh_muc": "Bánh mì",
+    "mo_ta": "Bánh mì chả ăn kèm rau.",
+    "gia": 18000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/banh-mi.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 14,
+    "ma_mon": "MA014",
+    "ten": "Bánh mì pate",
+    "danh_muc": "Bánh mì",
+    "mo_ta": "Bánh mì với nhân pate.",
+    "gia": 17000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/banh-mi.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 15,
+    "ma_mon": "MA015",
+    "ten": "Bánh mì đặc biệt",
+    "danh_muc": "Bánh mì",
+    "mo_ta": "Bánh mì đầy đủ các loại nhân.",
+    "gia": 30000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/banh-mi.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 16,
+    "ma_mon": "MA016",
+    "ten": "Mì xào bò",
+    "danh_muc": "Mì và món xào",
+    "mo_ta": "Mì xào thịt bò và rau củ.",
+    "gia": 35000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/mi-xao.jpg",
+    "nhom_tuy_chon": [
+      {
+        "id": 5,
+        "ten": "Đồ ăn thêm cho mì",
+        "bat_buoc": false,
+        "so_luong_toi_thieu": 0,
+        "so_luong_toi_da": 3,
+        "lua_chon": [
+          {"id": 14, "ten": "Thêm mì", "gia_cong_them": 5000},
+          {"id": 15, "ten": "Thêm bò", "gia_cong_them": 10000},
+          {"id": 16, "ten": "Thêm trứng", "gia_cong_them": 6000},
+          {"id": 17, "ten": "Thêm rau củ", "gia_cong_them": 3000}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "ma_mon": "MA017",
+    "ten": "Mì xào trứng",
+    "danh_muc": "Mì và món xào",
+    "mo_ta": "Mì xào với trứng và rau.",
+    "gia": 25000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/mi-xao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 18,
+    "ma_mon": "MA018",
+    "ten": "Mì xào gà",
+    "danh_muc": "Mì và món xào",
+    "mo_ta": "Mì xào thịt gà và rau củ.",
+    "gia": 32000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/mi-xao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 19,
+    "ma_mon": "MA019",
+    "ten": "Mì xào rau củ",
+    "danh_muc": "Mì và món xào",
+    "mo_ta": "Mì xào với các loại rau củ.",
+    "gia": 22000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/mi-xao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 20,
+    "ma_mon": "MA020",
+    "ten": "Mì xào đặc biệt",
+    "danh_muc": "Mì và món xào",
+    "mo_ta": "Phần mì xào đầy đủ đồ ăn kèm.",
+    "gia": 45000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/mi-xao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 21,
+    "ma_mon": "MA021",
+    "ten": "Trà đào",
+    "danh_muc": "Đồ uống",
+    "mo_ta": "Trà đào thanh mát.",
+    "gia": 20000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/tra-dao.jpg",
+    "nhom_tuy_chon": [
+      {
+        "id": 6,
+        "ten": "Mức đá",
+        "bat_buoc": true,
+        "so_luong_toi_thieu": 1,
+        "so_luong_toi_da": 1,
+        "lua_chon": [
+          {"id": 18, "ten": "Không đá", "gia_cong_them": 0},
+          {"id": 19, "ten": "Ít đá", "gia_cong_them": 0},
+          {"id": 20, "ten": "Đá bình thường", "gia_cong_them": 0}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "ma_mon": "MA022",
+    "ten": "Trà đào cam sả",
+    "danh_muc": "Đồ uống",
+    "mo_ta": "Trà đào kết hợp cam và sả.",
+    "gia": 25000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/tra-dao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 23,
+    "ma_mon": "MA023",
+    "ten": "Trà đào mật ong",
+    "danh_muc": "Đồ uống",
+    "mo_ta": "Trà đào kết hợp mật ong.",
+    "gia": 25000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/tra-dao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 24,
+    "ma_mon": "MA024",
+    "ten": "Trà đào chanh",
+    "danh_muc": "Đồ uống",
+    "mo_ta": "Trà đào kết hợp nước chanh.",
+    "gia": 22000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/tra-dao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 25,
+    "ma_mon": "MA025",
+    "ten": "Trà đào size lớn",
+    "danh_muc": "Đồ uống",
+    "mo_ta": "Trà đào phần lớn.",
+    "gia": 30000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/tra-dao.jpg",
+    "nhom_tuy_chon": []
+
+  },
+  {
+    "id": 26,
+    "ma_mon": "MA026",
+    "ten": "Cơm gà sốt tiêu",
+    "danh_muc": "Cơm và món chính",
+    "mo_ta": "Cơm gà ăn kèm sốt tiêu đậm đà.",
+    "gia": 38000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/com-ga.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 27,
+    "ma_mon": "MA027",
+    "ten": "Bún bò đặc biệt",
+    "danh_muc": "Bún và món nước",
+    "mo_ta": "Bún bò đặc biệt với nước dùng đậm đà.",
+    "gia": 45000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/bun-bo.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 28,
+    "ma_mon": "MA028",
+    "ten": "Bánh mì Chef's Special",
+    "danh_muc": "Bánh mì",
+    "mo_ta": "Bánh mì đặc biệt của căng tin.",
+    "gia": 30000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/banh-mi.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 29,
+    "ma_mon": "MA029",
+    "ten": "Mì xào trứng",
+    "danh_muc": "Mì và món xào",
+    "mo_ta": "Mì xào kết hợp trứng và rau củ.",
+    "gia": 28000,
+    "tinh_trang": "dang_kinh_doanh",
+    "hinh_anh": "images/MonAn/mi-xao.jpg",
+    "nhom_tuy_chon": []
+  },
+  {
+    "id": 30,
+    "ma_mon": "MA030",
+    "ten": "Trà đào nhiệt đới",
+    "danh_muc": "Đồ uống",
+    "mo_ta": "Trà đào kết hợp hương vị trái cây nhiệt đới.",
+    "gia": 25000,
+    "tinh_trang": "tam_het",
+    "hinh_anh": "images/MonAn/tra-dao.jpg",
+    "nhom_tuy_chon": []
   }
 ]

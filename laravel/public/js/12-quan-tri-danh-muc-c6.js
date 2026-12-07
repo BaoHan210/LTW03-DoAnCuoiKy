@@ -55,9 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     thongBao.hidden = true;
     thongBao.setAttribute('role', 'status');
-    thongBao.style.padding = '12px';
-    thongBao.style.marginBottom = '16px';
-    thongBao.style.borderRadius = '8px';
+    thongBao.classList.add('c7-thong-bao');
 
     form.before(thongBao);
 
@@ -200,8 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const phanTrang = document.createElement('div');
 
     phanTrang.className = 'button-group';
-    phanTrang.style.justifyContent = 'center';
-    phanTrang.style.marginTop = '20px';
+    phanTrang.classList.add('c7-phan-trang');
 
     const nutTruoc = document.createElement('button');
     nutTruoc.type = 'button';
@@ -236,13 +233,15 @@ document.addEventListener('DOMContentLoaded', function () {
         thongBao.hidden = false;
         thongBao.textContent = noiDung;
 
-        thongBao.style.backgroundColor = thanhCong
-            ? '#E8F2E9'
-            : '#FDE8E8';
+       thongBao.classList.toggle(
+        'c7-thong-bao-thanh-cong',
+         thanhCong
+      );
 
-        thongBao.style.color = thanhCong
-            ? '#245C43'
-            : '#B91C1C';
+       thongBao.classList.toggle(
+         'c7-thong-bao-loi',
+         !thanhCong
+       );
     }
 
     function xuLyLoi(k) {
@@ -263,7 +262,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         td.colSpan = 6;
         td.textContent = noiDung;
-        td.style.textAlign = 'center';
+        td.classList.add('c7-can-giua');
 
         tr.appendChild(td);
         tbody.appendChild(tr);
@@ -366,7 +365,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 () => xoaDanhMuc(dm.id)
             );
 
-            nutXoa.style.backgroundColor = '#B91C1C';
+            nutXoa.classList.add('c7-nut-xoa');
 
             thaoTac.append(nutXem, nutSua, nutXoa);
 

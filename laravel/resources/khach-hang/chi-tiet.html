@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Xem thông tin chi tiết món cơm gà tại CampusBite, thành phần, giá tham khảo và các tùy chọn khi đặt món.">
+    <title>Chi tiết món ăn | CampusBite</title>
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="css/01-bien.css">
+    <link rel="stylesheet" href="css/02-chuan-hoa.css">
+    <link rel="stylesheet" href="css/03-bo-cuc.css">
+    <link rel="stylesheet" href="css/04-thanh-phan.css">
+    <link rel="stylesheet" href="css/05-tien-ich.css">
+    <link rel="stylesheet" href="/css/06-tuong-tac-c4.css">
+</head>
+
+<body class="detail-page">
+
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
+                <span class="logo-text">Campus<span class="logo-accent">Bite</span></span>
+            </a>
+            <p class="site-slogan">Đặt món dễ dàng - Nhận món đúng giờ</p>
+        </div>
+    </header>
+
+    <nav class="main-navigation" aria-label="Điều hướng chính">
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="danh-sach.html">Thực đơn</a></li>
+                <li><a href="chi-tiet.html" aria-current="page">Chi tiết món ăn</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+                <li><a class="nav-login" href="dang-nhap.html">Đăng nhập</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Điều hướng phân cấp -->
+        <nav class="breadcrumb" aria-label="Điều hướng phân cấp">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="danh-sach.html">Thực đơn</a></li>
+                    <li aria-current="page">Chi tiết món ăn</li>
+                </ol>
+            </div>
+        </nav>
+
+        <!-- Thông tin chi tiết món ăn -->
+        <section class="product-detail-section">
+            <div class="container">
+                <p class="section-label">Khám phá món ngon</p>
+
+                <h1 class="section-title">Chi tiết món ăn</h1>
+
+                <article class="product-detail">
+
+                    <div class="product-gallery">
+                        <figure>
+                            <img
+                                src="images/MonAn/com-ga.jpg"
+                                alt="Phần cơm gà gồm cơm trắng, thịt gà và rau ăn kèm"
+                                width="600"
+                                height="450"
+                            >
+                            <figcaption>
+                                Cơm gà - Món ăn minh họa tại CampusBite
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="product-information">
+
+                        <p class="product-category">
+                            Cơm và món chính
+                        </p>
+
+                        <h2>Cơm gà</h2>
+
+                        <p class="product-code">
+                            Mã món: MA001
+                        </p>
+
+                        <p class="product-price">
+                            Giá tham khảo:
+                            <strong>35.000 đồng</strong>
+                        </p>
+
+                        <p class="product-description">
+                            Cơm gà là món ăn gồm cơm trắng dùng kèm thịt gà
+                            được chế biến vừa ăn và rau ăn kèm. Đây là lựa chọn
+                            phù hợp cho bữa trưa hoặc bữa tối của sinh viên.
+                        </p>
+
+                        <h3>Thông tin món ăn</h3>
+
+                        <table class="product-specifications">
+                            <caption>Thông số món cơm gà</caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Thông tin</th>
+                                    <th scope="col">Chi tiết</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Mã món</th>
+                                    <td>MA001</td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Danh mục</th>
+                                    <td>Cơm và món chính</td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Thành phần</th>
+                                    <td>Cơm, thịt gà, rau ăn kèm</td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Giá tham khảo</th>
+                                    <td>35.000 đồng</td>
+                                </tr>
+
+                                <tr>
+                                    <th scope="row">Tình trạng</th>
+                                    <td class="product-availability">
+                                        Đang kinh doanh (dữ liệu minh họa)
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </article>
+            </div>
+        </section>
+
+        <!-- Tùy chọn món ăn -->
+        <section class="product-options-section">
+            <div class="container">
+
+                <h2 class="section-title">Tùy chọn món ăn</h2>
+
+                <p class="section-description">
+                    Khi đặt món, khách hàng có thể lựa chọn kích cỡ,
+                    đồ ăn kèm và số lượng phù hợp. Giá tạm tính sẽ
+                    được tự động cập nhật theo các tùy chọn đã chọn.
+                </p>
+
+                <form action="#" method="get" class="product-options-form" data-mon-id="1">
+
+                    <div id="vung-tuy-chon">
+                       <p>Đang tải tùy chọn...</p>
+                    </div>
+
+                    <fieldset class="product-note">
+                        <legend>Ghi chú cho nhà bếp</legend>
+
+                        <label for="order-note">Yêu cầu thêm</label>
+
+                        <textarea
+                            id="order-note"
+                            name="order-note"
+                            rows="4"
+                            maxlength="300"
+                            placeholder="Ví dụ: Không lấy hành, ít cay..."
+                        ></textarea>
+                    </fieldset>
+
+                    
+        <!-- Số lượng món ăn -->
+        <fieldset>
+            <legend>Số lượng</legend>
+
+            <label for="so-luong">Số lượng món:</label>
+
+            <input
+              type="number"
+              id="so-luong"
+              name="so-luong"
+              min="1"
+              max="20"
+              step="1"
+              value="1"
+              required
+        >
+         </fieldset>
+
+         <!-- Giá tạm tính -->
+         <p class="product-price">
+             Tạm tính:
+             <strong id="tam-tinh" aria-live="polite">
+                 35.000 đồng
+             </strong>
+         </p>
+
+         <!-- Thông báo lỗi -->
+         <p id="loi-tuy-chon" role="alert" hidden></p>
+
+         <!-- Thông báo thành công -->
+         <p id="thong-bao-ok" role="status" hidden></p>
+
+         <!-- Nút thêm vào giỏ hàng -->
+         <div class="product-actions">
+             <button
+                 type="button"
+                 id="nut-them-gio"
+                 class="button button-primary">
+                Thêm vào giỏ hàng
+             </button>
+         </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Video giới thiệu -->
+        <section class="product-video-section">
+            <div class="container">
+
+                <h2 class="section-title">
+                    Video giới thiệu món ăn
+                </h2>
+
+                <p class="section-description">
+                    Video dưới đây là vị trí minh họa cho nội dung giới thiệu
+                    món ăn. Nhóm sẽ bổ sung video phù hợp trong giai đoạn hoàn thiện.
+                </p>
+                <iframe
+    class="product-video"
+    src="https://www.youtube.com/embed/zDxW95100Hg"
+    title="Video giới thiệu món cơm gà"
+    width="560"
+    height="315"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+></iframe>
+
+                <p class="product-actions">
+                    <a href="dang-nhap.html" class="button button-primary">
+                        Đăng nhập để đặt món
+                    </a>
+                </p>
+
+            </div>
+        </section>
+
+        <!-- Món ăn liên quan -->
+        <section class="related-products-section">
+            <div class="container">
+
+                <h2 class="section-title">Có thể bạn cũng thích</h2>
+
+                <article class="related-product food-card">
+
+                    <h3>Cơm sườn</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/com-suon.jpg"
+                            alt="Phần cơm sườn nướng ăn kèm rau"
+                            width="300"
+                            height="220"
+                            loading="lazy"
+                        >
+                        <figcaption>Cơm sườn</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 35.000 đồng
+                    </p>
+
+                    <a class="button button-primary" href="danh-sach.html">
+                        Xem trong thực đơn
+                    </a>
+
+                </article>
+
+                <article class="related-product food-card">
+
+                    <h3>Bún bò</h3>
+
+                    <figure>
+                        <img
+                            src="images/MonAn/bun-bo.jpg"
+                            alt="Tô bún bò với thịt bò và rau"
+                            width="300"
+                            height="220"
+                            loading="lazy"
+                        >
+                        <figcaption>Bún bò</figcaption>
+                    </figure>
+
+                    <p class="food-price">
+                        Giá tham khảo: 30.000 đồng
+                    </p>
+
+                    <a class="button button-primary" href="danh-sach.html">
+                        Xem trong thực đơn
+                    </a>
+
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <p>
+                <strong>CampusBite</strong> -
+                Đặt món dễ dàng, nhận món đúng giờ.
+            </p>
+
+            <p>
+                Website đồ án Thiết kế và Lập trình Web - LTW03.
+            </p>
+
+            <p>
+                &copy; 2026 CampusBite.
+                Sản phẩm phục vụ mục đích học tập.
+            </p>
+
+            <p>
+                <a href="gioi-thieu.html">Giới thiệu</a> |
+                <a href="lien-he.html">Liên hệ</a>
+            </p>
+
+        </div>
+    </footer>
+
+<script src="js/01-tien-ich.js"></script>
+<script src="js/02-api.js"></script>
+<script src="js/03-chi-tiet.js"></script>
+<script src="js/11-dieu-huong-c5.js"></script>
+    <script type="module" src="/js/modules/main.js"></script>
+</body>
+</html>

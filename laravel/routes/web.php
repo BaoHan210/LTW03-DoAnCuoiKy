@@ -12,7 +12,7 @@ use App\Http\Middleware\KhachHangMiddleware;
 use App\Http\Middleware\QuanTriMiddleware;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/index.html');
 });
 
 // ===================================
@@ -27,7 +27,7 @@ Route::post('/api/dang-ky', [
 Route::post('/api/dang-nhap', [
     AuthController::class,
     'dangNhap'
-])->middleware('throttle:5,1');
+])->middleware('throttle:30,1');
 
 Route::post('/api/dang-xuat', [
     AuthController::class,
@@ -296,5 +296,124 @@ Route::prefix('api/admin')
             \App\Http\Controllers\QuanTri\TuyChonController::class,
             'xoa'
         ])->whereNumber('id');
+    });
+// ===================================
+// C7 BO SUNG - BAO VE TRANG QUAN TRI
+// ===================================
+
+Route::prefix('quan-tri')
+    ->middleware(
+        \App\Http\Middleware\QuanTriTrangMiddleware::class
+    )
+    ->group(function () {
+
+        Route::get('/', function () {
+            return redirect('/quan-tri/index.html');
+        });
+
+        Route::get('/{trang}.html', function ($trang) {
+            return response(
+                file_get_contents(
+                    resource_path('quan-tri/' . $trang . '.html')
+                ),
+                200,
+                ['Content-Type' => 'text/html; charset=UTF-8']
+            );
+        })->where(
+            'trang',
+            'index|danh-muc|mon-an|tuy-chon|tai-khoan|khung-gio|don-hang|thanh-toan|thong-ke'
+        );
+    });
+
+    // ===================================
+// C7 - TRANG GIAO DIEN KHACH HANG
+// ===================================
+
+Route::get('/{trang}.html', function ($trang) {
+    return response(
+        file_get_contents(
+            resource_path('khach-hang/' . $trang . '.html')
+        ),
+        200,
+        ['Content-Type' => 'text/html; charset=UTF-8']
+    );
+})->where(
+    'trang',
+    'index|danh-sach|chi-tiet|gioi-thieu|lien-he|gio-hang|dat-hang|theo-doi-don|dang-nhap|dang-ky'
+);
+
+// ===================================
+// C7 - TRANG GIOI THIEU THANH VIEN
+// ===================================
+
+Route::get('/thanhvien/{thanhVien}/gioithieu.html',
+    function ($thanhVien) {
+        return response(
+            file_get_contents(
+                resource_path(
+                    'thanhvien/' . $thanhVien . '/gioithieu.html'
+                )
+            ),
+            200,
+            ['Content-Type' => 'text/html; charset=UTF-8']
+        );
+    }
+)->where('thanhVien', 'ana|binh|han|trinh');
+
+// ===================================
+// C4 - API VA GIAO DIEN NHA BEP
+// ===================================
+
+Route::middleware(
+    \App\Http\Middleware\NhaBepMiddleware::class
+)->group(function () {
+
+    Route::get('/bep.html', function () {
+        return response(
+            file_get_contents(
+                resource_path('nha-bep/bep.html')
+            ),
+            200,
+            ['Content-Type' => 'text/html; charset=UTF-8']
+        );
+    });
+
+    Route::get('/chi-tiet-don-bep.html', function () {
+        return response(
+            file_get_contents(
+                resource_path('nha-bep/chi-tiet-don-bep.html')
+            ),
+            200,
+            ['Content-Type' => 'text/html; charset=UTF-8']
+        );
+    });
+
+    Route::prefix('api/bep')->group(function () {
+
+        Route::get('/don-hang', [
+            \App\Http\Controllers\NhaBepController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/don-hang/{id}', [
+            \App\Http\Controllers\NhaBepController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::patch('/don-hang/{id}/trang-thai', [
+            \App\Http\Controllers\NhaBepController::class,
+            'capNhat'
+        ])->whereNumber('id')->middleware('throttle:60,1');
 
     });
+});
+
+// C4 - Xac nhan thu tien mat
+
+Route::post('/api/bep/don-hang/{id}/xac-nhan-thanh-toan', [
+    \App\Http\Controllers\NhaBepController::class,
+    'xacNhanThanhToan'
+])->whereNumber('id')->middleware([
+    \App\Http\Middleware\NhaBepMiddleware::class,
+    'throttle:30,1'
+]);

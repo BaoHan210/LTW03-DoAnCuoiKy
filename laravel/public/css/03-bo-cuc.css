@@ -2283,3 +2283,63 @@ body.admin-page { display: grid; grid-template-columns: minmax(0, 1fr); grid-tem
         padding: 8px;
     }
 }
+
+/* C7 - Nut dang xuat quan tri */
+.admin-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: #205943;
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-logout:hover {
+    background-color: #174332;
+}
+
+.admin-logout:focus-visible {
+    outline: 2px solid #205943;
+    outline-offset: 3px;
+}
+
+.admin-logout:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* C7 - Chuan hoa CSS quan tri */
+
+.c7-thong-bao {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+.c7-thong-bao-thanh-cong {
+    background-color: #E8F2E9;
+    color: #245C43;
+}
+
+.c7-thong-bao-loi {
+    background-color: #FDE8E8;
+    color: #B91C1C;
+}
+
+.c7-phan-trang {
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.c7-can-giua {
+    text-align: center;
+}
+
+button.c7-nut-xoa {
+    background-color: #B91C1C;
+}

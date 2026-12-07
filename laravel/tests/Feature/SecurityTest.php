@@ -358,4 +358,204 @@ class SecurityTest extends TestCase
             $ketQua['thanh_tien']
         );
     }
+
+    // 20. Bao ve toan bo trang quan tri
+    public function test_guest_khong_duoc_vao_trang_quan_tri(): void
+    {
+        $cacTrang = [
+            'index',
+            'danh-muc',
+            'mon-an',
+            'tuy-chon',
+            'tai-khoan',
+            'khung-gio',
+            'don-hang',
+            'thanh-toan',
+            'thong-ke',
+        ];
+
+        foreach ($cacTrang as $trang) {
+            $this->get('/quan-tri/' . $trang . '.html')
+                ->assertRedirect('/dang-nhap.html');
+        }
+    }
+
+    // 21. Customer khong duoc vao trang quan tri
+    public function test_customer_khong_duoc_vao_trang_quan_tri(): void
+    {
+        $user = $this->taoTaiKhoan('customer');
+
+        $this->actingAs($user)
+            ->get('/quan-tri/index.html')
+            ->assertForbidden();
+    }
+
+    // 22. Admin duoc vao trang quan tri
+    public function test_admin_duoc_vao_trang_quan_tri(): void
+    {
+        $user = $this->taoTaiKhoan('admin');
+
+        $this->actingAs($user)
+            ->get('/quan-tri/index.html')
+            ->assertOk();
+    }
+
+    // 23. Nhan vien bep khong duoc vao trang quan tri
+    public function test_kitchen_khong_duoc_vao_trang_quan_tri(): void
+    {
+        $user = $this->taoTaiKhoan('kitchen');
+
+        $this->actingAs($user)
+            ->get('/quan-tri/index.html')
+            ->assertForbidden();
+    }
+
+    // 24. Tu choi truy cap quan tri sau dang xuat
+    public function test_trang_quan_tri_sau_dang_xuat(): void
+    {
+        $user = $this->taoTaiKhoan('admin');
+
+        $this->actingAs($user)
+            ->postJson('/api/dang-xuat')
+            ->assertOk();
+
+        $this->assertGuest();
+
+        $this->get('/quan-tri/index.html')
+            ->assertRedirect('/dang-nhap.html');
+    }
+
+    // 25. Gioi han so lan dang nhap sai
+    public function test_gioi_han_dang_nhap_sai(): void
+    {
+        $user = $this->taoTaiKhoan();
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/dang-nhap', [
+                'email' => $user->email,
+                'password' => 'MatKhauSai2026!',
+            ])->assertStatus(401);
+        }
+
+        $this->postJson('/api/dang-nhap', [
+            'email' => $user->email,
+            'password' => 'MatKhauSai2026!',
+        ])->assertStatus(429);
+
+        $this->assertGuest();
+    }
+
+    // 26. Kiem tra HTTP Security Headers
+    public function test_http_security_headers(): void
+    {
+        $response = $this->get('/index.html');
+
+        $response->assertOk()
+            ->assertHeader(
+                'X-Content-Type-Options',
+                'nosniff'
+            )
+            ->assertHeader(
+                'X-Frame-Options',
+                'DENY'
+            )
+            ->assertHeader(
+                'Referrer-Policy',
+                'strict-origin-when-cross-origin'
+            )
+            ->assertHeader('Permissions-Policy')
+            ->assertHeader('Content-Security-Policy');
+    }
+
+    // 27. Kiem tra chinh sach CORS
+    public function test_cors_khong_cho_phep_nguon_la(): void
+    {
+        $this->withHeaders([
+            'Origin' => 'https://example.invalid',
+        ])->getJson('/api/danh-muc')
+            ->assertOk()
+            ->assertHeaderMissing(
+                'Access-Control-Allow-Origin'
+            );
+    }
+
+    // 28. Tim kiem tu khoa chua dau nhay don
+    public function test_tim_kiem_dau_nhay_don(): void
+    {
+        $query = http_build_query([
+            'tu_khoa' => "C7's Test",
+        ]);
+
+        $this->getJson('/api/mon-an/tim-kiem?' . $query)
+            ->assertOk()
+            ->assertJsonPath('success', true);
+    }
+
+    // 29. Ky tu phan tram khong phai ky tu dai dien
+    public function test_tim_kiem_ky_tu_phan_tram(): void
+    {
+        $this->getJson('/api/mon-an/tim-kiem?tu_khoa=%25')
+            ->assertOk()
+            ->assertJsonPath('data.tong_so', 0);
+    }
+
+    // 30. Ky tu gach duoi khong phai ky tu dai dien
+    public function test_tim_kiem_ky_tu_gach_duoi(): void
+    {
+        $this->getJson('/api/mon-an/tim-kiem?tu_khoa=_')
+            ->assertOk()
+            ->assertJsonPath('data.tong_so', 0);
+    }
+
+    // 31. Gioi han so mon moi trang
+    public function test_gioi_han_so_dong_phan_trang(): void
+    {
+        $this->getJson('/api/mon-an/tim-kiem?so_dong=999')
+            ->assertOk()
+            ->assertJsonPath('data.so_dong', 50);
+    }
+
+    // 32. Tu choi khoang gia khong hop le
+    public function test_tu_choi_khoang_gia_khong_hop_le(): void
+    {
+        $this->getJson(
+            '/api/mon-an/tim-kiem?gia_min=50000&gia_max=20000'
+        )
+            ->assertStatus(422)
+            ->assertJsonPath('success', false)
+            ->assertJsonValidationErrors(['gia_max']);
+    }
+
+    // 33. Xu ly kieu sap xep khong hop le
+    public function test_xu_ly_sap_xep_khong_hop_le(): void
+    {
+        $macDinh = $this->getJson(
+            '/api/mon-an/tim-kiem?sap_xep=mac_dinh'
+        )->assertOk();
+
+        $khongHopLe = $this->getJson(
+            '/api/mon-an/tim-kiem?sap_xep=khong_hop_le'
+        )->assertOk();
+
+        $this->assertSame(
+            $macDinh->json('data'),
+            $khongHopLe->json('data')
+        );
+    }
+
+    // 34. Chuan hoa trang khong hop le
+    public function test_chuan_hoa_so_trang(): void
+    {
+        $this->getJson('/api/mon-an/tim-kiem?trang=0')
+            ->assertOk()
+            ->assertJsonPath('data.trang_hien_tai', 1);
+    }
+
+    // 35. Xu ly tu khoa khong dung kieu du lieu
+    public function test_tu_khoa_khong_dung_kieu(): void
+    {
+        $this->getJson('/api/mon-an/tim-kiem?tu_khoa%5B%5D=com')
+            ->assertOk()
+            ->assertJsonPath('success', true);
+    }
 }

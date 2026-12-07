@@ -1,0 +1,111 @@
+/* C4 - Menu responsive và hỗ trợ bàn phím */
+
+.nut-menu-c4 {
+    display: none;
+    padding: 10px 16px;
+    background: #245C43;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.nut-menu-c4:focus-visible {
+    outline: 3px solid #D98B42;
+    outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+    .menu-co-js .nut-menu-c4 {
+        display: inline-block;
+        margin: 8px 0;
+    }
+
+    .menu-co-js ul {
+        display: none;
+    }
+
+    .menu-co-js ul.menu-mo {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+.product-gallery[hidden] {
+    display: none !important;
+}
+
+
+
+.c4-khong-tim-thay {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.c4-khong-tim-thay a {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #245C43;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+
+/* C4 - Bieu mau lien he */
+.c4-loi-truong {
+    color: #a12622;
+    font-size: 0.9rem;
+    margin: 6px 0;
+}
+
+.c4-thong-bao {
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+.contact-form [aria-invalid="true"] {
+    border-color: #a12622;
+}
+
+/* C4 - Thoi tiet */
+.c4-thoi-tiet {
+    padding: 24px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background: #EAF2E8;
+    border-radius: 12px;
+    color: #245C43;
+}
+
+.c4-thoi-tiet small {
+    display: block;
+    margin-top: 10px;
+}
+
+/* C4 - Yeu thich */
+.c4-nut-yeu-thich {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 6px;
+    border: 1px solid #245C43;
+    border-radius: 8px;
+    background: #FFF8E9;
+    color: #245C43;
+    cursor: pointer;
+    font: inherit;
+}
+
+.c4-nut-yeu-thich[aria-pressed="true"] {
+    background: #245C43;
+    color: white;
+}
+
+.c4-dem-yeu-thich {
+    display: inline-block;
+    padding: 10px;
+    font-weight: 600;
+    color: #245C43;
+}

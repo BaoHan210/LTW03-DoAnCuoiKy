@@ -23,3 +23,17 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# C7 - Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always unset X-Powered-By
+</IfModule>
+
+# C7 - Protect sensitive files
+<FilesMatch "(?i)^(\.env.*|\.git.*|composer\.(json|lock)|artisan|phpunit\.xml|.*\.(sql|log|bak|ini))$">
+    Require all denied
+</FilesMatch>

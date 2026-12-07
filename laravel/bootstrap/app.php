@@ -15,8 +15,10 @@ return Application::configure(
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
-    })
+    $middleware->append(
+        \App\Http\Middleware\BaoMatHeaderMiddleware::class
+    );
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(
             function (
