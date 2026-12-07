@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/03-bo-cuc.css">
     <link rel="stylesheet" href="css/04-thanh-phan.css">
     <link rel="stylesheet" href="css/05-tien-ich.css">
+    <link rel="stylesheet" href="/css/06-tuong-tac-c4.css">
 </head>
 
 <body class="contact-page">
@@ -110,7 +111,7 @@
                     để thuận tiện hỗ trợ.
                 </p>
 
-                <form action="#" method="get" class="contact-form">
+                <form action="lien-he.html" method="post" class="contact-form">
 
                     <!-- Thông tin cá nhân -->
                     <fieldset>
@@ -244,7 +245,7 @@
 
                     </div>
 
-                </form>
+                </form><noscript><p id="c4-noscript-lien-he">Vui lòng bật JavaScript để sử dụng chức năng gửi liên hệ thử nghiệm. Chức năng tiếp nhận thực tế chưa được triển khai.</p></noscript>
             </div>
         </section>
 
@@ -254,12 +255,7 @@
 
                 <h2 class="section-title">Lưu ý</h2>
 
-                <p class="contact-note">
-                    Biểu mẫu hiện được xây dựng ở mức HTML tĩnh để minh họa
-                    cấu trúc và khả năng kiểm tra dữ liệu của HTML5.
-                    Chức năng tiếp nhận và lưu thông tin sẽ được triển khai
-                    trong các chương tiếp theo.
-                </p>
+                <p class="contact-note">Biểu mẫu phục vụ kiểm thử JavaScript và Fetch API. Hệ thống gửi dữ liệu minh họa đến API giả lập, không chuyển thông tin cá nhân hoặc tệp đính kèm ra bên ngoài.</p>
 
             </div>
         </section>
@@ -295,5 +291,6 @@
 <script src="js/01-tien-ich.js"></script>
 <script src="js/02-api.js"></script>
 <script src="js/11-dieu-huong-c5.js"></script>
+    <script type="module" src="/js/modules/main.js"></script>
 </body>
 </html>

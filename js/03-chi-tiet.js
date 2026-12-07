@@ -10,17 +10,41 @@ async function khoiTao() {
   const form = document.querySelector(".product-options-form");
   if (!form) return;
 
-  const ketQua = await goiApi("GET", "/api/mon-an/" + form.dataset.monId);
+  const nut = document.getElementById("nut-them-gio");
+  nut.disabled = true;
+  form.addEventListener("submit", e => e.preventDefault());
+  const raw = new URLSearchParams(location.search).get("id") ?? form.dataset.monId;
+  const id = Number(raw);
+  if (!/^\d+$/.test(raw) || !Number.isSafeInteger(id) || id <= 0) { khongTimThay(); return; }
+  form.dataset.monId = String(id);
+  const ketQua = await goiApi("GET", "/api/mon-an/" + id);
   const oLoi = document.getElementById("loi-tuy-chon");
 
   if (!ketQua.success) {
-    document.getElementById("vung-tuy-chon").textContent = "";
+    if (ketQua.message === "Không tìm thấy món.") { khongTimThay(); return; }
+    document.getElementById("vung-tuy-chon").textContent = "Không tải được dữ liệu.";
     hienThiLoi(oLoi, ketQua.message);
+    const retry = document.createElement("button"); retry.type = "button"; retry.textContent = "Thử lại"; retry.addEventListener("click", () => location.reload());
+    oLoi.after(retry);
     return;
   }
 
   monHienTai = ketQua.data;
-  veNhomTuyChon(monHienTai.nhom_tuy_chon);
+  const mon = monHienTai;
+  document.title = mon.ten + " | CampusBite";
+  const gan = (sel, text) => { const el = document.querySelector(sel); if (el) el.textContent = text; };
+  gan(".product-detail h2", mon.ten);
+  gan(".product-code", "Mã món: " + mon.ma_mon);
+  gan(".product-category", typeof mon.danh_muc === "string" ? mon.danh_muc : mon.danh_muc?.ten || "Món ăn");
+  gan(".product-price strong", dinhDangGia(mon.gia));
+  gan(".product-description", mon.mo_ta || "Thông tin món ăn CampusBite.");
+  gan(".product-gallery figcaption", mon.ten);
+  const img = document.querySelector(".product-gallery img");
+  const path = String(mon.hinh_anh || "").replace(/^\//, "");
+  if (/^images\/[a-zA-Z0-9_./%-]+$/.test(path) && !path.includes("..")) { img.src = path; img.alt = mon.ten; } else img.closest(".product-gallery").hidden = true;
+  document.querySelectorAll(".product-specifications, .product-video-section, .related-products-section").forEach(el => el.hidden = true);
+  veNhomTuyChon(mon.nhom_tuy_chon || []);
+  nut.disabled = false;
 
   form.addEventListener("change", xuLyThayDoi);
   document.getElementById("so-luong").addEventListener("input", capNhatTamTinh);
@@ -141,4 +165,12 @@ async function themVaoGio() {
   } else {
     hienThiLoi(oLoi, ketQua.message);
   }
+}
+
+function khongTimThay() {
+  document.title = "Không tìm thấy món ăn | CampusBite";
+  const h = document.createElement("h1"); h.textContent = "Không tìm thấy món ăn";
+  const a = document.createElement("a"); a.href = "danh-sach.html"; a.textContent = "Quay lại thực đơn";
+  const section = document.createElement("section"); section.className = "container c4-static-panel"; section.append(h, a);
+  document.querySelector("main").replaceChildren(section);
 }

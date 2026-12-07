@@ -510,9 +510,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             thongKe.textContent =
                 'Không tải được kết quả.';
 
-            hienThiDongThongBao(
-                'Vui lòng thử lại.'
-            );
+            hienThiDongThongBao('Không tải được thực đơn.');
+            const nut = document.createElement('button');
+            nut.type = 'button';
+            nut.textContent = 'Thử lại';
+            nut.addEventListener('click', () => taiThucDon(trang));
+            tbody.querySelector('td').append(' ', nut);
         }
     }
 
@@ -596,8 +599,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         thongKe.textContent =
             'Không tải được dữ liệu.';
 
-        hienThiDongThongBao(
-            'Vui lòng tải lại trang.'
-        );
+        hienThiDongThongBao('Không tải được danh mục.');
+        const nut = document.createElement('button');
+        nut.type = 'button';
+        nut.textContent = 'Thử lại';
+        nut.addEventListener('click', () => location.reload());
+        tbody.querySelector('td').append(' ', nut);
     }
 });
