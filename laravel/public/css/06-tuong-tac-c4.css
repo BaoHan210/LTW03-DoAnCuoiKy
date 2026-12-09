@@ -109,3 +109,13 @@
     font-weight: 600;
     color: #245C43;
 }
+
+/* Trang dat hang */
+.checkout-page [hidden] {
+    display: none !important;
+}
+
+.checkout-page #nut-xac-nhan-dat-hang:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

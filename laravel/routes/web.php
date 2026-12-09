@@ -12,7 +12,7 @@ use App\Http\Middleware\KhachHangMiddleware;
 use App\Http\Middleware\QuanTriMiddleware;
 
 Route::get('/', function () {
-    return redirect('/index.html');
+    return view('khach-hang.index');
 });
 
 // ===================================
@@ -301,6 +301,7 @@ Route::prefix('api/admin')
 // C7 BO SUNG - BAO VE TRANG QUAN TRI
 // ===================================
 
+
 Route::prefix('quan-tri')
     ->middleware(
         \App\Http\Middleware\QuanTriTrangMiddleware::class
@@ -312,31 +313,84 @@ Route::prefix('quan-tri')
         });
 
         Route::get('/{trang}.html', function ($trang) {
-            return response(
-                file_get_contents(
-                    resource_path('quan-tri/' . $trang . '.html')
-                ),
-                200,
-                ['Content-Type' => 'text/html; charset=UTF-8']
-            );
+            return view('quan-tri.' . $trang, [
+                'trangHienTai' => $trang,
+            ]);
         })->where(
             'trang',
             'index|danh-muc|mon-an|tuy-chon|tai-khoan|khung-gio|don-hang|thanh-toan|thong-ke'
         );
     });
 
-    // ===================================
+ // ===================================
 // C7 - TRANG GIAO DIEN KHACH HANG
 // ===================================
 
 Route::get('/{trang}.html', function ($trang) {
-    return response(
-        file_get_contents(
-            resource_path('khach-hang/' . $trang . '.html')
-        ),
-        200,
-        ['Content-Type' => 'text/html; charset=UTF-8']
-    );
+    if ($trang === 'index') {
+        return view('khach-hang.index', [
+            'trangHienTai' => 'index',
+        ]);
+    }
+
+    if ($trang === 'chi-tiet') {
+        return view('khach-hang.chi-tiet', [
+            'trangHienTai' => 'chi-tiet',
+        ]);
+    }
+
+    if ($trang === 'danh-sach') {
+        return view('khach-hang.danh-sach', [
+            'trangHienTai' => 'danh-sach',
+        ]);
+    }
+
+    if ($trang === 'dang-nhap') {
+        return view('khach-hang.dang-nhap', [
+            'trangHienTai' => 'dang-nhap',
+        ]);
+    }
+
+    if ($trang === 'dang-ky') {
+        return view('khach-hang.dang-ky', [
+            'trangHienTai' => 'dang-ky',
+        ]);
+    }
+
+    if ($trang === 'gioi-thieu') {
+        return view('khach-hang.gioi-thieu', [
+            'trangHienTai' => 'gioi-thieu',
+        ]);
+    }
+
+    if ($trang === 'lien-he') {
+        return view('khach-hang.lien-he', [
+            'trangHienTai' => 'lien-he',
+        ]);
+    }
+
+    if ($trang === 'gio-hang') {
+        return view('khach-hang.gio-hang', [
+            'trangHienTai' => 'gio-hang',
+        ]);
+    }
+
+    if ($trang === 'dat-hang') {
+        return view('khach-hang.dat-hang', [
+            'trangHienTai' => 'dat-hang',
+        ]);
+    }
+
+    if ($trang === 'theo-doi-don') {
+        return view('khach-hang.theo-doi-don', [
+            'trangHienTai' => 'theo-doi-don',
+        ]);
+    }
+
+    return view('khach-hang.' . $trang, [
+        'trangHienTai' => $trang,
+    ]);
+
 })->where(
     'trang',
     'index|danh-sach|chi-tiet|gioi-thieu|lien-he|gio-hang|dat-hang|theo-doi-don|dang-nhap|dang-ky'
@@ -346,16 +400,11 @@ Route::get('/{trang}.html', function ($trang) {
 // C7 - TRANG GIOI THIEU THANH VIEN
 // ===================================
 
-Route::get('/thanhvien/{thanhVien}/gioithieu.html',
+Route::get(
+    '/thanhvien/{thanhVien}/gioithieu.html',
     function ($thanhVien) {
-        return response(
-            file_get_contents(
-                resource_path(
-                    'thanhvien/' . $thanhVien . '/gioithieu.html'
-                )
-            ),
-            200,
-            ['Content-Type' => 'text/html; charset=UTF-8']
+        return view(
+            'thanhvien.' . $thanhVien . '.gioithieu'
         );
     }
 )->where('thanhVien', 'ana|binh|han|trinh');
@@ -368,24 +417,13 @@ Route::middleware(
     \App\Http\Middleware\NhaBepMiddleware::class
 )->group(function () {
 
+
     Route::get('/bep.html', function () {
-        return response(
-            file_get_contents(
-                resource_path('nha-bep/bep.html')
-            ),
-            200,
-            ['Content-Type' => 'text/html; charset=UTF-8']
-        );
+        return view('nha-bep.bep');
     });
 
     Route::get('/chi-tiet-don-bep.html', function () {
-        return response(
-            file_get_contents(
-                resource_path('nha-bep/chi-tiet-don-bep.html')
-            ),
-            200,
-            ['Content-Type' => 'text/html; charset=UTF-8']
-        );
+        return view('nha-bep.chi-tiet-don-bep');
     });
 
     Route::prefix('api/bep')->group(function () {

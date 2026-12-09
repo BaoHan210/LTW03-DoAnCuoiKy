@@ -503,6 +503,38 @@ main > section { padding-block: var(--kc-6); }
 .tracking-page .order-tracking-section h1 { margin-bottom: var(--kc-3); font-size: 2rem; font-weight: 800; }
 .tracking-page .order-search { min-width: 0; padding: var(--kc-4); margin-bottom: var(--kc-6); background-color: var(--mau-trang); border: 1px solid var(--mau-vien); border-radius: var(--bo-goc-lon); box-shadow: var(--bong-nhe); }
 .tracking-page .order-search h2 { margin-bottom: var(--kc-4); font-size: 1.4rem; }
+/* Danh sách đơn hàng của khách hàng */
+.tracking-page .order-list-button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--kc-2);
+    width: 100%;
+    padding: var(--kc-4);
+    margin-top: var(--kc-3);
+    background-color: var(--mau-nen);
+    border: 1px solid var(--mau-vien);
+    border-radius: var(--bo-goc);
+    color: var(--mau-chu);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--chuyen-dong),
+                box-shadow var(--chuyen-dong);
+}
+
+.tracking-page .order-list-button:hover {
+    border-color: var(--mau-chinh);
+    box-shadow: var(--bong-nhe);
+}
+
+.tracking-page .order-list-button strong {
+    color: var(--mau-chinh);
+    font-size: var(--co-chu-lon);
+}
+
+.tracking-page .order-list-button span {
+    font-size: var(--co-chu-nho);
+}
 .tracking-page .tracking-form { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: var(--kc-4); }
 .tracking-page .tracking-form .form-group { min-width: 0; margin: 0; }
 .tracking-page .tracking-form input { min-width: 0; width: 100%; min-height: 46px; background-color: var(--mau-nen); }

@@ -89,6 +89,7 @@ async function khoiTao() {
 
         document.title = monHienTai.ten + " | CampusBite";
 
+        // Cập nhật thông tin cơ bản
         document.querySelector(".product-detail h2")
             .textContent = monHienTai.ten;
 
@@ -99,6 +100,32 @@ async function khoiTao() {
             ".product-detail .product-price strong"
         ).textContent = dinhDangGia(monHienTai.gia);
 
+        // Cập nhật danh mục và mô tả
+        document.getElementById("chi-tiet-danh-muc")
+            .textContent = monHienTai.danh_muc || "Chưa phân loại";
+
+        document.getElementById("chi-tiet-mo-ta")
+            .textContent = monHienTai.mo_ta || "Chưa có mô tả.";
+
+        // Cập nhật bảng thông tin
+        document.getElementById("chi-tiet-ma-mon")
+            .textContent = monHienTai.ma_mon;
+
+        document.getElementById("chi-tiet-danh-muc-bang")
+            .textContent = monHienTai.danh_muc || "Chưa phân loại";
+
+        document.getElementById("chi-tiet-thanh-phan")
+            .textContent = monHienTai.mo_ta || "Chưa có thông tin.";
+
+        document.getElementById("chi-tiet-gia-bang")
+            .textContent = dinhDangGia(monHienTai.gia);
+
+        document.getElementById("chi-tiet-tinh-trang")
+            .textContent = monHienTai.tinh_trang === "dang_kinh_doanh"
+                ? "Đang kinh doanh"
+                : "Ngừng kinh doanh";
+
+        // Cập nhật hình ảnh
         const anh = document.querySelector(".product-gallery img");
         const duongDanAnh = anhC5(monHienTai.hinh_anh);
 

@@ -1,4 +1,3 @@
-
 // Trang theo dõi đơn hàng của khách hàng
 
 let idDonDangTheoDoi = null;
@@ -6,32 +5,132 @@ let khachTheoDoi = null;
 
 document.addEventListener("DOMContentLoaded", khoiTaoTheoDoi);
 
+
 // 1. Khởi tạo trang theo dõi
-
 async function khoiTaoTheoDoi() {
-  const form = document.getElementById("form-tra-cuu");
+  const u = await goiApi("GET", "/api/nguoi-dung");
 
-  form.addEventListener("submit", traCuuDonHang);
+  if (!u.success) {
+    hienThiLoi(
+      document.getElementById("loi-tra-cuu"),
+      "Vui lòng đăng nhập để theo dõi đơn hàng."
+    );
+    return;
+  }
 
-  const u = await goiApi('GET','/api/nguoi-dung');
-  if (!u.success) { hienThiLoi(document.getElementById('loi-tra-cuu'),'Vui lòng đăng nhập để theo dõi đơn.'); return; }
-  khachTheoDoi=u.data;
-  document.getElementById('tracking-phone').value=khachTheoDoi.so_dien_thoai || '';
-  const ma = new URLSearchParams(location.search).get('ma_don');
-  if(ma) document.getElementById('order-code').value=ma;
-  const huy=document.createElement('button');huy.type='button';huy.id='nut-huy-c5';huy.className='button button-secondary';huy.textContent='Hủy đơn';huy.hidden=true;
-  document.getElementById('the-don-hang').appendChild(huy);
-  huy.addEventListener('click',async()=>{ if(idDonDangTheoDoi===null||!confirm('Bạn muốn hủy đơn này?'))return; huy.disabled=true; const k=await goiApi('POST','/api/don-hang/'+idDonDangTheoDoi+'/huy',{}); huy.disabled=false; if(k.success)veThongTinDonHang(chuanHoaDon(k.data));else hienThiLoi(document.getElementById('loi-tra-cuu'),loiC5(k)); });
-  if(ma) form.requestSubmit();
+  khachTheoDoi = u.data;
+
+  const huy = document.createElement("button");
+  huy.type = "button";
+  huy.id = "nut-huy-c5";
+  huy.className = "button button-secondary";
+  huy.textContent = "Hủy đơn";
+  huy.hidden = true;
+
+  document.getElementById("the-don-hang").appendChild(huy);
+
+  huy.addEventListener("click", async () => {
+    if (
+      idDonDangTheoDoi === null ||
+      !confirm("Bạn muốn hủy đơn này?")
+    ) return;
+
+    huy.disabled = true;
+
+    const k = await goiApi(
+      "POST",
+      "/api/don-hang/" + idDonDangTheoDoi + "/huy",
+      {}
+    );
+
+    huy.disabled = false;
+
+    if (k.success) {
+      veThongTinDonHang(chuanHoaDon(k.data));
+      await taiDanhSachDonHang();
+    } else {
+      hienThiLoi(
+        document.getElementById("loi-tra-cuu"),
+        loiC5(k)
+      );
+    }
+  });
+
+  await taiDanhSachDonHang();
+
   // Tự động cập nhật đơn hàng sau mỗi 4 giây
   setInterval(capNhatDonHang, 4000);
 }
 
 
-// 2. Xử lý tra cứu đơn hàng
-async function traCuuDonHang(event) {
-  event.preventDefault();
+// 2. Tải danh sách đơn hàng của khách hàng
+async function taiDanhSachDonHang() {
+  const oLoi = document.getElementById("loi-tra-cuu");
+  const oOk = document.getElementById("thong-bao-tra-cuu");
+  const danhSach = document.getElementById("danh-sach-don-hang");
 
+  anLoi(oLoi);
+  danhSach.replaceChildren();
+
+  const ketQua = await goiApi("GET", "/api/don-hang-cua-toi");
+
+  if (!ketQua.success) {
+    hienThiLoi(oLoi, loiC5(ketQua));
+    return;
+  }
+
+  if (!ketQua.data || ketQua.data.length === 0) {
+    danhSach.textContent = "Bạn chưa có đơn hàng nào.";
+    document.getElementById("the-don-hang").hidden = true;
+    idDonDangTheoDoi = null;
+    return;
+  }
+
+  ketQua.data.forEach((don) => {
+    const nut = document.createElement("button");
+    nut.type = "button";
+    nut.className = "order-list-button";
+
+    const ma = document.createElement("strong");
+    ma.textContent = "Đơn hàng " + don.ma_don;
+
+    const ngay = document.createElement("span");
+    ngay.textContent = "Ngày đặt: " +
+      new Date(don.created_at).toLocaleString("vi-VN");
+
+    const tongTien = document.createElement("span");
+    tongTien.textContent = "Tổng tiền: " +
+      Number(don.tong_tien).toLocaleString("vi-VN") + " đ";
+
+    const trangThai = document.createElement("span");
+    trangThai.textContent = "Trạng thái: " + don.trang_thai;
+
+    nut.append(ma, ngay, tongTien, trangThai);
+
+    nut.addEventListener("click", () => {
+      xemChiTietDonHang(don.id);
+    });
+
+    danhSach.appendChild(nut);
+  });
+
+  // Hỗ trợ mở đơn hàng từ đường dẫn có mã đơn
+  const maDon = new URLSearchParams(location.search).get("ma_don");
+
+  if (maDon) {
+    const donCanMo = ketQua.data.find(
+      (don) => don.ma_don === maDon
+    );
+
+    if (donCanMo) {
+      await xemChiTietDonHang(donCanMo.id);
+    }
+  }
+}
+
+
+// 3. Xem chi tiết một đơn hàng
+async function xemChiTietDonHang(id) {
   const oLoi = document.getElementById("loi-tra-cuu");
   const oOk = document.getElementById("thong-bao-tra-cuu");
   const theDon = document.getElementById("the-don-hang");
@@ -39,68 +138,28 @@ async function traCuuDonHang(event) {
   anLoi(oLoi);
   anLoi(oOk);
 
-  theDon.hidden = true;
-  idDonDangTheoDoi = null;
-
-  const maDon = document.getElementById("order-code")
-    .value.trim().toUpperCase();
-
-  const soDienThoai = document.getElementById("tracking-phone")
-    .value.trim();
-
-  // Kiểm tra dữ liệu nhập
-  if (!khachTheoDoi || !maDon || soDienThoai !== khachTheoDoi.so_dien_thoai) {
-    hienThiLoi(oLoi, "Vui lòng nhập thông tin hợp lệ.");
-    return;
-  }
-
-  const nutTraCuu = event.currentTarget.querySelector(
-    'button[type="submit"]'
-  );
-
-  nutTraCuu.disabled = true;
-
-  // Gọi API lấy danh sách đơn hàng
-  const ketQua = await goiApi(
+  const chiTiet = await goiApi(
     "GET",
-    "/api/don-hang-cua-toi"
+    "/api/don-hang/" + id
   );
 
-  nutTraCuu.disabled = false;
-
-  if (!ketQua.success) {
-    hienThiLoi(oLoi, ketQua.message);
+  if (!chiTiet.success) {
+    hienThiLoi(oLoi, loiC5(chiTiet));
     return;
   }
 
-  // Tìm đơn hàng khớp mã đơn và số điện thoại
-  const don = ketQua.data.find(
-    (d) => d.ma_don === maDon
-  );
-
-  if (!don) {
-    hienThiLoi(
-      oLoi,
-      "Không tìm thấy đơn hàng. Vui lòng kiểm tra lại thông tin."
-    );
-    return;
-  }
-
-  const chiTiet=await goiApi('GET','/api/don-hang/'+don.id);
-  if(!chiTiet.success){hienThiLoi(oLoi,loiC5(chiTiet));return;}
-  idDonDangTheoDoi = don.id;
-
-  oOk.textContent = "Tra cứu đơn hàng thành công.";
-  oOk.hidden = false;
+  idDonDangTheoDoi = id;
 
   document.getElementById("ma-don-hang").textContent =
-    "Đơn hàng " + don.ma_don;
+    "Đơn hàng " + chiTiet.data.ma_don;
 
   veThongTinDonHang(chuanHoaDon(chiTiet.data));
-  
-  theDon.hidden = false;
-}
 
+  theDon.hidden = false;
+
+  oOk.textContent = "Đã tải thông tin đơn hàng.";
+  oOk.hidden = false;
+}
 
 // 3. Hiển thị thông tin chi tiết đơn hàng
 function chuanHoaDon(d) {
