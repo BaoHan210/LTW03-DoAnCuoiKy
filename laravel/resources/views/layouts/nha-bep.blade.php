@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="@yield('description', 'Hệ thống nhà bếp CampusBite.')">
+
+    <title>@yield('title', 'Nhà bếp | CampusBite')</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="{{ asset('images/logo.svg') }}">
+
+    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/07-nha-bep-c4.css') }}">
+
+    @stack('styles')
+</head>
+
+<body class="@yield('body-class', 'kitchen-page')">
+
+    @include('partials.nha-bep.header')
+
+    @include('partials.nha-bep.navigation')
+
+    <main>
+        @yield('content')
+    </main>
+
+    @include('partials.nha-bep.footer')
+
+    <script src="{{ asset('js/01-tien-ich.js') }}"></script>
+    <script src="{{ asset('js/02-api.js') }}"></script>
+
+    @stack('scripts')
+
+    <script src="{{ asset('js/11-dieu-huong-c5.js') }}"></script>
+
+    @stack('after-navigation-scripts')
+
+</body>
+</html>

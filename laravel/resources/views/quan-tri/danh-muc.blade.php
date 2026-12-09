@@ -1,72 +1,13 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Quản lý danh mục và phân loại món ăn trong hệ thống CampusBite.">
-    <title>Quản lý danh mục | CampusBite</title>
+@extends('layouts.quan-tri')
 
-    <!-- CSS dùng chung -->
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
-</head>
+@section('title', 'Quản lý danh mục | CampusBite')
 
-<body class="admin-page admin-category-page">
+@section('description', 'Quản lý danh mục và phân loại món ăn trong hệ thống CampusBite.')
 
-    <!-- Header quản trị -->
-    <header class="admin-header">
-        <div class="container">
+@section('body-class', 'admin-page admin-category-page')
 
-            <a class="logo" href="index.html">
-                <span class="logo-text">Campus<span class="logo-accent">Bite</span> Admin</span>
-            </a>
+@section('content')
 
-            <p class="admin-user">
-                Xin chào, Quản trị viên
-            </p>
-
-        </div>
-    </header>
-
-    <!-- Sidebar quản trị -->
-    <nav class="admin-navigation" aria-label="Điều hướng quản trị">
-        <div class="container">
-            <ul>
-                <li><a href="index.html">Tổng quan</a></li>
-
-                <li>
-                    <a href="danh-muc.html" aria-current="page">
-                        Danh mục
-                    </a>
-                </li>
-
-                <li><a href="mon-an.html">Món ăn</a></li>
-                <li><a href="tuy-chon.html">Tùy chọn món</a></li>
-                <li><a href="tai-khoan.html">Tài khoản</a></li>
-                <li><a href="khung-gio.html">Khung giờ</a></li>
-                <li><a href="don-hang.html">Đơn hàng</a></li>
-                <li><a href="thanh-toan.html">Thanh toán</a></li>
-                <li><a href="thong-ke.html">Thống kê</a></li>
-
-                <li class="admin-nav-separator">
-                    <a href="../index.html">
-                        Về trang khách hàng
-                    </a>
-                </li>
-
-                <li><a href="../danh-sach.html">Thực đơn</a></li>
-                <li><a href="../chi-tiet.html">Chi tiết món ăn</a></li>
-                <li><a href="../gioi-thieu.html">Giới thiệu</a></li>
-                <li><a href="../lien-he.html">Liên hệ</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <main>
 
         <section class="category-management">
             <div class="container">
@@ -447,30 +388,8 @@
             </div>
         </section>
 
-    </main>
+@endsection
 
-    <!-- Footer quản trị -->
-    <footer class="admin-footer">
-        <div class="container">
-
-            <p>
-                <strong>CampusBite Admin</strong> -
-                Hệ thống quản trị.
-            </p>
-
-            <p>
-                &copy; 2026 CampusBite.
-                Sản phẩm phục vụ mục đích học tập.
-            </p>
-
-        </div>
-    </footer>
-
-    <!-- JavaScript quan tri C6 -->
-    <script src="{{ asset('js/01-tien-ich.js') }}"></script>
-    <script src="{{ asset('js/02-api.js') }}"></script>
+@push('scripts')
     <script src="{{ asset('js/12-quan-tri-danh-muc-c6.js') }}"></script>
-
-    <script src="{{ asset('js/15-quan-tri-c7.js') }}"></script>
-</body>
-</html>
+@endpush

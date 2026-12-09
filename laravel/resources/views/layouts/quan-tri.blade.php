@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="@yield('description', 'Hệ thống quản trị CampusBite.')">
+
+    <title>@yield('title', 'Quản trị | CampusBite')</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="{{ asset('images/logo.svg') }}">
+
+    <!-- CSS dùng chung -->
+    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
+
+    @stack('styles')
+</head>
+
+<body class="@yield('body-class', 'admin-page')">
+
+    @include('partials.quan-tri.header')
+
+    @include('partials.quan-tri.navigation')
+
+    <main>
+        @yield('content')
+    </main>
+
+    @include('partials.quan-tri.footer')
+
+    <!-- JavaScript dùng chung -->
+    <script src="{{ asset('js/01-tien-ich.js') }}"></script>
+    <script src="{{ asset('js/02-api.js') }}"></script>
+
+    @stack('scripts')
+
+    <script src="{{ asset('js/15-quan-tri-c7.js') }}"></script>
+
+</body>
+</html>

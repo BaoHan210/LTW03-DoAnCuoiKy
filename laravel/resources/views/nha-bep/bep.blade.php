@@ -1,70 +1,13 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Màn hình nhà bếp CampusBite giúp nhân viên theo dõi và xử lý các đơn hàng.">
-    <title>Màn hình nhà bếp | CampusBite</title>
 
-    <!-- CSS dùng chung -->
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
-<link rel="stylesheet" href="{{ asset('css/07-nha-bep-c4.css') }}">
-</head>
+@extends('layouts.nha-bep')
 
-<body class="kitchen-page">
+@section('title', 'Màn hình nhà bếp | CampusBite')
 
-    <!-- Header nhà bếp -->
-    <header class="site-header kitchen-header">
-        <div class="container">
-            <a class="logo" href="index.html" aria-label="CampusBite - Trang chủ">
-                <span class="logo-text">Campus<span class="logo-accent">Bite</span></span>
-            </a>
+@section('description', 'Màn hình nhà bếp CampusBite giúp nhân viên theo dõi và xử lý các đơn hàng.')
 
-            <p class="site-slogan">
-                Màn hình quản lý đơn hàng nhà bếp
-            </p>
-        </div>
-    </header>
+@section('body-class', 'kitchen-page')
 
-    <!-- Thanh điều hướng -->
-    <nav class="main-navigation kitchen-navigation"
-         aria-label="Điều hướng nhà bếp">
-
-        <div class="container">
-            <ul>
-                <li><a href="index.html">Trang chủ</a></li>
-                <li><a href="danh-sach.html">Thực đơn</a></li>
-                <li><a href="chi-tiet.html">Chi tiết món ăn</a></li>
-                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
-                <li><a href="lien-he.html">Liên hệ</a></li>
-
-                <li>
-                    <a href="bep.html" aria-current="page">
-                        Màn hình nhà bếp
-                    </a>
-                </li>
-
-                <li>
-                    <a href="theo-doi-don.html">
-                        Theo dõi đơn hàng
-                    </a>
-                </li>
-
-                <li>
-                    <a class="nav-login" href="dang-nhap.html">
-                        Đăng xuất
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </nav>
-
-    <main>
+@section('content')
 
         <section class="kitchen-dashboard">
             <div class="container">
@@ -230,30 +173,9 @@
             </div>
         </section>
 
-    </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
+@endsection
 
-            <p>
-                <strong>CampusBite</strong> -
-                Hệ thống quản lý đặt món.
-            </p>
-
-            <p>Giao diện dành cho nhân viên nhà bếp.</p>
-
-            <p>
-                &copy; 2026 CampusBite.
-                Sản phẩm phục vụ mục đích học tập.
-            </p>
-
-        </div>
-    </footer>
-
-<script src="{{ asset('js/01-tien-ich.js') }}"></script>
-<script src="{{ asset('js/02-api.js') }}"></script>
-<script src="{{ asset('js/05-bep.js') }}"></script>
-<script src="{{ asset('js/11-dieu-huong-c5.js') }}"></script>
-</body>
-</html>
+@push('scripts')
+    <script src="{{ asset('js/05-bep.js') }}"></script>
+@endpush
