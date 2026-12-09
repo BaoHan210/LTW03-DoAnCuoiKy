@@ -170,7 +170,7 @@
                         <figure>
 
                             <img
-                                src="images/ThanhVien/thanh-vien-han.jpg"
+                                src="{{ asset('images/ThanhVien/thanh-vien-han.jpg') }}"
                                 alt="Ảnh đại diện thành viên Phan Thị Bảo Hân"
                                 width="250"
                                 height="250"
@@ -203,7 +203,7 @@
                         <figure>
 
                             <img
-                                src="images/ThanhVien/thanh-vien-binh.jpg"
+                                src="{{ asset('images/ThanhVien/thanh-vien-binh.jpg') }}"
                                 alt="Ảnh đại diện thành viên Nguyễn Thị Ngọc Bình"
                                 width="250"
                                 height="250"
@@ -236,7 +236,7 @@
                         <figure>
 
                             <img
-                                src="images/ThanhVien/thanh-vien-ana.jpg"
+                                src="{{ asset('images/ThanhVien/thanh-vien-ana.jpg') }}"
                                 alt="Ảnh đại diện thành viên Lê Thị A Na"
                                 width="250"
                                 height="250"
@@ -269,7 +269,7 @@
                         <figure>
 
                             <img
-                                src="images/ThanhVien/thanh-vien-trinh.jpg"
+                                src="{{ asset('images/ThanhVien/thanh-vien-trinh.jpg') }}"
                                 alt="Ảnh đại diện thành viên Nguyễn Thị Trinh"
                                 width="250"
                                 height="250"

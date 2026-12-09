@@ -22,7 +22,7 @@
         <div class="container">
 
             <a class="logo"
-               href="../../index.html"
+               href="{{ url('/index.html') }}"
                aria-label="CampusBite - Trang chủ">
 
                 <span class="logo-text">Campus<span class="logo-accent">Bite</span></span>
@@ -41,23 +41,23 @@
         <div class="container">
             <ul>
                 <li>
-                    <a href="../../index.html">Trang chủ</a>
+                    <a href="{{ url('/index.html') }}">Trang chủ</a>
                 </li>
 
                 <li>
-                    <a href="../../danh-sach.html">Thực đơn</a>
+                    <a href="{{ url('/danh-sach.html') }}">Thực đơn</a>
                 </li>
 
                 <li>
-                    <a href="../../chi-tiet.html">Chi tiết món ăn</a>
+                    <a href="{{ url('/chi-tiet.html') }}">Chi tiết món ăn</a>
                 </li>
 
                 <li>
-                    <a href="../../gioi-thieu.html">Giới thiệu</a>
+                    <a href="{{ url('/gioi-thieu.html') }}">Giới thiệu</a>
                 </li>
 
                 <li>
-                    <a href="../../lien-he.html">Liên hệ</a>
+                    <a href="{{ url('/lien-he.html') }}">Liên hệ</a>
                 </li>
             </ul>
         </div>
@@ -202,7 +202,7 @@
                 <nav class="member-navigation"
                      aria-label="Điều hướng trang thành viên">
 
-                    <a href="../../gioi-thieu.html"
+                    <a href="{{ url('/gioi-thieu.html') }}"
                        class="button button-secondary">
 
                         Quay lại trang giới thiệu nhóm
