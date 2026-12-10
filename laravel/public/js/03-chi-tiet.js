@@ -1,4 +1,3 @@
-
 // C4 - Trang chi tiết món ăn CampusBite.
 // Tải dữ liệu từ API Laravel, tạo DOM và tính tạm tính.
 // Kiểm tra tùy chọn, số lượng và xử lý thêm vào giỏ.
@@ -15,13 +14,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     form.addEventListener("submit", (suKien) => {
         suKien.preventDefault();
+        themVaoGio();
     });
 
     document.getElementById("so-luong")
         .addEventListener("input", capNhatTamTinh);
 
-    document.getElementById("nut-them-gio")
-        .addEventListener("click", themVaoGio);
 
     const oOk = document.getElementById("thong-bao-ok");
     oOk.setAttribute("aria-live", "polite");

@@ -13,12 +13,6 @@
     <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
     <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
 
-    <style>
-        #nut-dat-hang[aria-disabled="true"] {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-    </style>
 
     <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.css') }}">
 @endpush
@@ -50,7 +44,43 @@
 
                     <!-- Danh sách món ăn được tải bằng JavaScript -->
                     <div id="danh-sach-gio">
-                    <p>Đang tải giỏ hàng...</p>
+                    @forelse($gioHang['items'] as $item)
+        <article class="cart-item">
+            @if($item['hop_le'])
+                @php
+                    $anh = $item['hinh_anh'] ?? '';
+                    $anhHopLe = is_string($anh) && preg_match('~^(?:/?images/|/api/anh-mon/)[a-zA-Z0-9_./%-]+$~D', $anh) && !str_contains($anh, '..');
+                @endphp
+                @if($anhHopLe)
+                    <figure><img src="{{ url('/' . ltrim($anh, '/')) }}" alt="{{ $item['ten'] }}" width="180" height="140"><figcaption>{{ $item['ten'] }}</figcaption></figure>
+                @endif
+                <div class="cart-item-information">
+                    <h3>{{ $item['ten'] }}</h3>
+                    <p class="cart-item-code">Mã món: {{ $item['ma_mon'] }}</p>
+                    <p class="cart-item-price">Đơn giá: {{ number_format($item['don_gia'], 0, ',', '.') }} đ</p>
+                    <p>Tùy chọn: {{ implode(', ', array_column($item['tuy_chon'], 'ten')) ?: 'Không có' }}</p>
+                    <p>Ghi chú: {{ $item['ghi_chu'] ?: 'Không có' }}</p>
+                    <form method="post" action="{{ route('ht04.gio.cap-nhat', ['id' => $item['id']]) }}" class="quantity-control">
+                        @csrf
+                        @method('PUT')
+                        <label>Số lượng <input name="so_luong" type="number" min="1" max="20" step="1" value="{{ $item['so_luong'] }}" required></label>
+                        <button type="submit" class="button button-secondary">Cập nhật</button>
+                    </form>
+                    <p class="cart-item-total">Thành tiền: <strong>{{ number_format($item['thanh_tien'], 0, ',', '.') }} đ</strong></p>
+                </div>
+            @else
+                <div class="cart-item-information"><h3>{{ $item['ten'] }}</h3>
+                    @foreach($item['errors'] as $dsLoi)
+                        @foreach($dsLoi as $loi)<p>{{ $loi }}</p>@endforeach
+                    @endforeach
+                </div>
+            @endif
+            <a class="button button-secondary cart-remove" href="{{ route('ht04.gio.xac-nhan-xoa', ['id' => $item['id']]) }}">Xóa món</a>
+        </article>
+    @empty
+        <p>Giỏ hàng của bạn đang trống.</p>
+    @endforelse
+    @if(!$gioHang['hop_le'])<p role="alert">Có món không còn hợp lệ. Vui lòng xóa và chọn lại.</p>@endif
                     </div>
 
                     <!-- Thông báo lỗi -->
@@ -71,7 +101,7 @@
 
                             <div class="summary-row">
                                 <dt>Tạm tính</dt>
-                                <dd id="tam-tinh-gio">0 đồng</dd>
+                                <dd id="tam-tinh-gio">{{ number_format($gioHang['tong_tien'], 0, ',', '.') }} đ</dd>
                             </div>
 
                             <div class="summary-row">
@@ -87,7 +117,7 @@
                             <div class="summary-total">
                                 <dt>Tổng cộng</dt>
                                 <dd>
-                                    <strong id="tong-cong" aria-live="polite">0 đồng</strong>
+                                    <strong id="tong-cong" aria-live="polite">{{ number_format($gioHang['tong_tien'], 0, ',', '.') }} đ</strong>
                                 </dd>
                             </div>
 
@@ -98,7 +128,7 @@
                              Giá chính thức sẽ được máy chủ kiểm tra khi đặt hàng.
                         </p>
 
-                        <a href="dat-hang.html"
+                        <a @if($gioHang['hop_le'] && count($gioHang['items'])) href="{{ route('ht04.dat-hang') }}" @else aria-disabled="true" @endif
    class="button button-primary"
    id="nut-dat-hang">
     Tiến hành đặt hàng
@@ -138,8 +168,7 @@
                     </li>
 
                     <li>
-                        Giỏ hàng được dự kiến lưu trong Session
-                        khi triển khai chức năng phía máy chủ.
+                        Giỏ hàng được lưu trong Session của bạn.
                     </li>
                 </ul>
 

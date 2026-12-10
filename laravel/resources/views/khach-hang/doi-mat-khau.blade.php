@@ -52,7 +52,7 @@
 
             <form
                 id="change-password-form"
-                action="{{ url('/api/doi-mat-khau') }}"
+                action="{{ route('ht04.auth.doi-mat-khau') }}"
                 method="post"
                 class="password-change-form">
 

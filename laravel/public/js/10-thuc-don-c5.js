@@ -571,39 +571,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
     }
 
-    window.addEventListener('popstate', () => {
-
-        const trang = khoiPhucBoLoc();
-
-        taiThucDon(trang, false);
-    });
-
-    // =========================================
-    // 10. KHOI TAO TRANG
-    // =========================================
-
-    try {
-
-        await taiDanhMuc();
-
-        const trang = khoiPhucBoLoc();
-
-        await taiThucDon(trang);
-
-    } catch (error) {
-
-        hienThiLoi(
-            'Không thể khởi tạo thực đơn.'
-        );
-
-        thongKe.textContent =
-            'Không tải được dữ liệu.';
-
-        hienThiDongThongBao('Không tải được danh mục.');
-        const nut = document.createElement('button');
-        nut.type = 'button';
-        nut.textContent = 'Thử lại';
-        nut.addEventListener('click', () => location.reload());
-        tbody.querySelector('td').append(' ', nut);
-    }
+    window.addEventListener('popstate', () => location.reload());
+    // HT04: Blade da render du lieu ban dau. Chi fetch khi nguoi dung thay doi bo loc.
 });

@@ -37,12 +37,17 @@
             </li>
 
             <li>
-                <a class="nav-login"
-                   href="{{ url('/dang-nhap.html') }}"
-                   @if(($trangHienTai ?? '') === 'dang-nhap') aria-current="page" @endif>
-                    Đăng nhập
-                </a>
+                @auth
+                    <form method="post" action="{{ route('ht04.auth.dang-xuat') }}">
+                        @csrf
+                        <button type="submit" class="button button-secondary">Đăng xuất</button>
+                    </form>
+                @else
+                    <a href="{{ url('/dang-nhap.html') }}">Đăng nhập</a>
+                @endauth
             </li>
+        <li><a href="{{ url('/gio-hang.html') }}">Giỏ hàng</a></li>
+            <li><a href="{{ url('/theo-doi-don.html') }}">Đơn của tôi</a></li>
         </ul>
     </div>
 </nav>

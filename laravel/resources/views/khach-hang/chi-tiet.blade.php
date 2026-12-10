@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Chi tiết món ăn | CampusBite')
+@section('title', ($mon['ten'] ?? 'Không tìm thấy món ăn').' | CampusBite')
 
-@section('description', 'Xem thông tin chi tiết món cơm gà tại CampusBite, thành phần, giá tham khảo và các tùy chọn khi đặt món.')
+@section('description', 'Xem thông tin và tùy chọn món ăn tại CampusBite.')
 
 @section('body-class', 'detail-page')
 
@@ -23,6 +23,9 @@
 @endsection
 
 @section('content')
+@if(!$mon)
+    <section class="container"><h1>Không tìm thấy món ăn</h1><p>Món ăn không tồn tại hoặc không còn khả dụng.</p><a href="{{ route('ht04.thuc-don') }}">Quay lại thực đơn</a></section>
+@else
 <!-- Điều hướng phân cấp -->
         <nav class="breadcrumb" aria-label="Điều hướng phân cấp">
             <div class="container">
@@ -46,13 +49,13 @@
                     <div class="product-gallery">
                         <figure>
                             <img
-                                src="{{ asset('images/MonAn/com-ga.jpg') }}"
-                                alt="Phần cơm gà gồm cơm trắng, thịt gà và rau ăn kèm"
+                                @if($anhMon) src="{{ $anhMon }}" @endif
+                                alt="{{ $mon['ten'] }}"
                                 width="600"
                                 height="450"
                             >
                             <figcaption>
-                                Cơm gà - Món ăn minh họa tại CampusBite
+                                {{ $mon['ten'] }}
                             </figcaption>
                         </figure>
                     </div>
@@ -60,24 +63,22 @@
                     <div class="product-information">
 
                         <p class="product-category" id="chi-tiet-danh-muc">
-                            Cơm và món chính
+                            {{ $mon['danh_muc'] }}
                         </p>
 
-                        <h2>Cơm gà</h2>
+                        <h2>{{ $mon['ten'] }}</h2>
 
                         <p class="product-code">
-                            Mã món: MA001
+                            Mã món: {{ $mon['ma_mon'] }}
                         </p>
 
                         <p class="product-price">
                             Giá tham khảo:
-                            <strong>35.000 đồng</strong>
+                            <strong>{{ number_format($mon['gia'], 0, ',', '.') }} đồng</strong>
                         </p>
 
                         <p class="product-description" id="chi-tiet-mo-ta">
-                            Cơm gà là món ăn gồm cơm trắng dùng kèm thịt gà
-                            được chế biến vừa ăn và rau ăn kèm. Đây là lựa chọn
-                            phù hợp cho bữa trưa hoặc bữa tối của sinh viên.
+                            {{ $mon['mo_ta'] ?? 'Chưa có mô tả.' }}
                         </p>
 
                         <h3>Thông tin món ăn</h3>
@@ -95,28 +96,28 @@
                             <tbody>
                                 <tr>
                                     <th scope="row">Mã món</th>
-                                    <td id="chi-tiet-ma-mon">MA001</td>
+                                    <td id="chi-tiet-ma-mon">{{ $mon['ma_mon'] }}</td>
                                 </tr>
 
                                 <tr>
                                     <th scope="row">Danh mục</th>
-                                    <td id="chi-tiet-danh-muc-bang">Cơm và món chính</td>
+                                    <td id="chi-tiet-danh-muc-bang">{{ $mon['danh_muc'] }}</td>
                                 </tr>
 
                                 <tr>
                                     <th scope="row">Thành phần</th>
-                                    <td id="chi-tiet-thanh-phan">Cơm, thịt gà, rau ăn kèm</td>
+                                    <td id="chi-tiet-thanh-phan">{{ $mon['mo_ta'] ?? 'Chưa có thông tin.' }}</td>
                                 </tr>
 
                                 <tr>
                                     <th scope="row">Giá tham khảo</th>
-                                    <td id="chi-tiet-gia-bang">35.000 đồng</td>
+                                    <td id="chi-tiet-gia-bang">{{ number_format($mon['gia'], 0, ',', '.') }} đồng</td>
                                 </tr>
 
                                 <tr>
                                     <th scope="row">Tình trạng</th>
                                     <td class="product-availability" id="chi-tiet-tinh-trang">
-                                        Đang kinh doanh (dữ liệu minh họa)
+                                        Đang kinh doanh
                                     </td>
                                 </tr>
                             </tbody>
@@ -140,10 +141,27 @@
                     được tự động cập nhật theo các tùy chọn đã chọn.
                 </p>
 
-                <form action="#" method="get" class="product-options-form" data-mon-id="12">
+                @if(session('ht04_thanh_cong'))
+                    <p role="status">{{ session('ht04_thanh_cong') }} <a href="{{ url('/gio-hang.html') }}">Xem giỏ hàng</a></p>
+                @endif
+                @if($errors->any())
+                    <ul role="alert">@foreach($errors->all() as $loi)<li>{{ $loi }}</li>@endforeach</ul>
+                @endif
+                <form action="{{ route('ht04.gio.them') }}" method="post" class="product-options-form" data-mon-id="{{ $mon['id'] }}">
+                    @csrf
+                    <input type="hidden" name="mon_id" value="{{ $mon['id'] }}">
 
                     <div id="vung-tuy-chon">
-                       <p>Đang tải tùy chọn...</p>
+                       @forelse($mon['nhom_tuy_chon'] as $nhom)
+                            <fieldset data-nhom-id="{{ $nhom['id'] }}">
+                                <legend>{{ $nhom['ten'] }} (chọn từ {{ max((int)$nhom['so_luong_toi_thieu'], $nhom['bat_buoc'] ? 1 : 0) }} đến {{ $nhom['so_luong_toi_da'] }})</legend>
+                                @foreach($nhom['lua_chon'] as $lc)
+                                    <p><label><input type="checkbox" name="tuy_chon[]" value="{{ $lc['id'] }}" data-gia="{{ $lc['gia_cong_them'] }}" @checked(in_array((string)$lc['id'], array_map('strval', (array) old('tuy_chon', []))))> {{ $lc['ten'] }} (+{{ number_format($lc['gia_cong_them'], 0, ',', '.') }} đồng)</label></p>
+                                @endforeach
+                            </fieldset>
+                        @empty
+                            <p>Món ăn không có tùy chọn bổ sung.</p>
+                        @endforelse
                     </div>
 
                     <fieldset class="product-note">
@@ -153,11 +171,11 @@
 
                         <textarea
                             id="order-note"
-                            name="order-note"
+                            name="ghi_chu"
                             rows="4"
                             maxlength="300"
                             placeholder="Ví dụ: Không lấy hành, ít cay..."
-                        ></textarea>
+                        >{{ old('ghi_chu') }}</textarea>
                     </fieldset>
 
 
@@ -170,20 +188,20 @@
             <input
               type="number"
               id="so-luong"
-              name="so-luong"
+              name="so_luong"
               min="1"
               max="20"
               step="1"
-              value="1"
+              value="{{ old('so_luong', 1) }}"
               required
         >
          </fieldset>
 
          <!-- Giá tạm tính -->
          <p class="product-price">
-             Tạm tính:
+             Tạm tính (giá cơ bản khi tắt JavaScript):
              <strong id="tam-tinh" aria-live="polite">
-                 35.000 đồng
+                 {{ number_format($mon['gia'], 0, ',', '.') }} đồng
              </strong>
          </p>
 
@@ -196,7 +214,7 @@
          <!-- Nút thêm vào giỏ hàng -->
          <div class="product-actions">
              <button
-                 type="button"
+                 type="submit"
                  id="nut-them-gio"
                  class="button button-primary">
                 Thêm vào giỏ hàng
@@ -262,7 +280,7 @@
                     </figure>
 
                     <p class="food-price">
-                        Giá tham khảo: 35.000 đồng
+                        Xem giá hiện tại trong thực đơn.
                     </p>
 
                     <a class="button button-primary" href="{{ url('/danh-sach.html') }}">
@@ -298,6 +316,7 @@
 
             </div>
         </section>
+@endif
 @endsection
 
 @push('scripts')

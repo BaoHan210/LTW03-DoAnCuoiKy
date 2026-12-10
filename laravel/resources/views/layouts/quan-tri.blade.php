@@ -30,6 +30,7 @@
 
     <main>
         @include('partials.doi-mat-khau-link')
+        @include('partials.ht04-auth-message')
 
         @yield('content')
     </main>

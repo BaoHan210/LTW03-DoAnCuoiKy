@@ -35,9 +35,10 @@
                     </p>
 
                     <!-- Biểu mẫu đăng ký -->
-                    <form action="#"
+                    <form action="{{ route('ht04.auth.dang-ky') }}"
                           method="post"
                           class="authentication-form">
+                        @csrf
 
                         <!-- Thông tin cá nhân -->
                         <fieldset class="register-personal">
@@ -54,6 +55,7 @@
                                     type="text"
                                     id="full-name"
                                     name="full_name"
+                                    value="{{ is_string(old('full_name')) ? old('full_name') : '' }}"
                                     placeholder="Nhập họ và tên"
                                     minlength="2"
                                     maxlength="100"
@@ -75,6 +77,7 @@
                                     type="email"
                                     id="email"
                                     name="email"
+                                    value="{{ is_string(old('email')) ? old('email') : '' }}"
                                     placeholder="example@email.com"
                                     maxlength="150"
                                     autocomplete="email"
@@ -93,6 +96,7 @@
                                     type="tel"
                                     id="phone"
                                     name="phone"
+                                    value="{{ is_string(old('phone')) ? old('phone') : '' }}"
                                     placeholder="Nhập số điện thoại"
                                     pattern="0[0-9]{9}"
                                     title="Số điện thoại gồm 10 chữ số và bắt đầu bằng số 0."
@@ -162,6 +166,7 @@
                                     id="terms"
                                     name="terms"
                                     value="agree"
+                                    @checked(in_array(old('terms'), [true, 1, '1', 'agree', 'on'], true))
                                     required
                                 >
 

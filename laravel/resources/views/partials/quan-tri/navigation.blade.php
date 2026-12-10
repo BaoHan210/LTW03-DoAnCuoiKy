@@ -44,6 +44,16 @@
             <li>
                 <a href="{{ url('/lien-he.html') }}">Liên hệ</a>
             </li>
+        <li>
+                @auth
+                    <form method="post" action="{{ route('ht04.auth.dang-xuat') }}">
+                        @csrf
+                        <button type="submit" class="button button-secondary">Đăng xuất</button>
+                    </form>
+                @else
+                    <a href="{{ url('/dang-nhap.html') }}">Đăng nhập</a>
+                @endauth
+            </li>
         </ul>
 
     </div>

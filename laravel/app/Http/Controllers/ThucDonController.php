@@ -48,6 +48,23 @@ class ThucDonController extends Controller
         Request $request
     ): JsonResponse
     {
+        $boLoc = $this->boLoc($request);
+        if ($this->saiKhoangGia($boLoc)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Khoảng giá không hợp lệ.',
+                'errors' => ['gia_max' => ['Giá tối đa phải lớn hơn hoặc bằng giá tối thiểu.']]
+            ], 422);
+        }
+        return response()->json([
+            'success' => true,
+            'message' => 'Tìm kiếm món ăn thành công.',
+            'data' => $this->thucDonService->timKiem($boLoc)
+        ]);
+    }
+
+    private function boLoc(Request $request): array
+    {
         $duLieu = $request->query();
 
         // 3.1. Chuan hoa so nguyen khong am
@@ -113,25 +130,8 @@ class ThucDonController extends Controller
             $duLieu['gia_max'] ?? null
         );
 
-        // Kiem tra khoang gia hop le
-        if (
-            $giaMin !== null &&
-            $giaMax !== null &&
-            $giaMin > $giaMax
-        ) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Khoảng giá không hợp lệ.',
-                'errors' => [
-                    'gia_max' => [
-                        'Giá tối đa phải lớn hơn hoặc bằng giá tối thiểu.'
-                    ]
-                ]
-            ], 422);
-        }
-
         // 3.5. Xay dung bo loc
-        $boLoc = [
+        return [
             'tu_khoa' => $tuKhoa,
 
             'danh_muc_id' => $docSo(
@@ -162,15 +162,48 @@ class ThucDonController extends Controller
             )
         ];
 
-        // 3.6. Goi Service truy van CSDL
-        $ketQua = $this->thucDonService
-            ->timKiem($boLoc);
+    }
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Tìm kiếm món ăn thành công.',
-            'data' => $ketQua
-        ]);
+    private function saiKhoangGia(array $boLoc): bool
+    {
+        return $boLoc['gia_min'] !== null && $boLoc['gia_max'] !== null
+            && $boLoc['gia_min'] > $boLoc['gia_max'];
+    }
+
+    public function trangThucDon(Request $request)
+    {
+        $boLoc = $this->boLoc($request);
+        $loi = $this->saiKhoangGia($boLoc)
+            ? 'Giá tối đa phải lớn hơn hoặc bằng giá tối thiểu.' : null;
+        $ketQua = $loi ? ['danh_sach' => [], 'tong_so' => 0,
+            'trang_hien_tai' => 1, 'tong_trang' => 1, 'so_dong' => $boLoc['so_dong']]
+            : $this->thucDonService->timKiem($boLoc);
+        return response()->view('khach-hang.danh-sach', [
+            'trangHienTai' => 'danh-sach', 'boLoc' => $boLoc,
+            'ketQua' => $ketQua, 'loiBoLoc' => $loi,
+            'danhMuc' => $this->thucDonService->danhMuc(),
+        ], $loi ? 422 : 200);
+    }
+
+    public function trangChiTiet(Request $request)
+    {
+        $id = $request->query('id', 12);
+        $id = is_scalar($id) ? filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) : false;
+        $mon = $id ? $this->thucDonService->chiTiet($id) : null;
+        $anh = $mon['hinh_anh'] ?? '';
+        $anh = is_string($anh) && preg_match('~^(?:/?images/|/api/anh-mon/)[a-zA-Z0-9_./%-]+$~D', $anh)
+            && !str_contains($anh, '..') ? url('/'.ltrim($anh, '/')) : null;
+        return response()->view('khach-hang.chi-tiet', [
+            'trangHienTai' => 'chi-tiet', 'mon' => $mon, 'anhMon' => $anh,
+        ], $mon ? 200 : 404);
+    }
+
+    public function themGioHtml(\App\Http\Requests\ThemGioHangRequest $request,
+        \App\Services\GioHangService $gioHang)
+    {
+        $gioHang->them($request, $request->validated());
+        return redirect()->route('ht04.chi-tiet', ['id' => $request->validated()['mon_id']], 303)
+            ->with('ht04_thanh_cong', 'Thêm món vào giỏ hàng thành công.');
     }
 
     // =========================================

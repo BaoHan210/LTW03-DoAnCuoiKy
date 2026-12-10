@@ -1,4 +1,3 @@
-
 // Trang giỏ hàng
 
 document.addEventListener("DOMContentLoaded", taiGioHang);
@@ -13,17 +12,14 @@ async function taiGioHang() {
   const ketQua = await goiApi("GET", "/api/gio-hang");
 
   if (!ketQua.success) {
-    vung.textContent = "";
-    capNhatNutDatHang(0);
-    document.getElementById("tam-tinh-gio").textContent = "—";
-    document.getElementById("tong-cong").textContent = "—";
+    // Giu HTML da render neu API loi.
     hienThiLoi(oLoi, ketQua.message);
     return;
   }
 
-  veGioHang(ketQua.data.danh_sach);
+  veGioHang(ketQua.data.items);
 
-  capNhatNutDatHang(ketQua.data.hop_le ? ketQua.data.danh_sach.length : 0);
+  capNhatNutDatHang(ketQua.data.hop_le ? ketQua.data.items.length : 0);
   if (!ketQua.data.hop_le) hienThiLoi(oLoi, "Có món không còn hợp lệ, vui lòng xóa hoặc chọn lại.");
 
   document.getElementById("tam-tinh-gio").textContent =
@@ -84,7 +80,7 @@ function veGioHang(danhSach) {
 
         <div class="cart-item-options">
           <p>Tùy chọn:
-            ${thoatHtml(item.ten_tuy_chon.join(", "))}
+            ${thoatHtml((item.tuy_chon || []).map(tc => tc.ten).join(", "))}
           </p>
 
           <p>Ghi chú:
@@ -112,8 +108,8 @@ function veGioHang(danhSach) {
     `;
 
     const anh = article.querySelector("img");
-    if (anhC5(item.hinh_anh)) anh.src = anhC5(item.hinh_anh);
-    anh.alt = item.ten;
+    if (anhC5(item.hinh_anh)) { anh.src = anhC5(item.hinh_anh); anh.alt = item.ten; }
+    else anh.closest("figure").remove();
 // Xử lý khi thay đổi số lượng
 const oSoLuong = article.querySelector('input[type="number"]');
 

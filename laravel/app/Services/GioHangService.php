@@ -197,71 +197,241 @@ class GioHangService
         ];
     }
 
-    // Thêm món vào giỏ hàng
-    public function them(
-        Request $request,
-        array $duLieu
-    ): array
-    {
-        $gioHang = $this->layGioHang($request);
+    // HT04 - Chuan hoa thu tu tuy chon
+    private function chuanHoaTuyChon(
+        array $tuyChon
+    ): array {
+        $ids = array_map('intval', $tuyChon);
 
-        if (count($gioHang) >= 50) {
+        sort($ids, SORT_NUMERIC);
+
+        return $ids;
+    }
+
+    // Tim dong co cung mon va cung tap tuy chon
+    private function timDongTrung(
+        array $gioHang,
+        array $dong,
+        ?string $boQuaId = null
+    ): ?string {
+        $ids = $this->chuanHoaTuyChon(
+            $dong['tuy_chon'] ?? []
+        );
+
+        foreach ($gioHang as $id => $item) {
+
+            if ($id === $boQuaId) {
+                continue;
+            }
+
+            if (
+                (int) $item['mon_id']
+                    === (int) $dong['mon_id']
+
+                && $this->chuanHoaTuyChon(
+                    $item['tuy_chon'] ?? []
+                ) === $ids
+            ) {
+                return (string) $id;
+            }
+        }
+
+        return null;
+    }
+
+    // Gop dong nhung khong lam mat ghi chu
+    private function gopDong(
+        array $dongCu,
+        array $dongMoi
+    ): array {
+        $ghiChuCu = trim(
+            $dongCu['ghi_chu'] ?? ''
+        );
+
+        $ghiChuMoi = trim(
+            $dongMoi['ghi_chu'] ?? ''
+        );
+
+        if (
+            $ghiChuCu !== ''
+            && $ghiChuMoi !== ''
+            && $ghiChuCu !== $ghiChuMoi
+        ) {
             throw ValidationException::withMessages([
-                'gio_hang' => [
-                    'Giỏ hàng chỉ chứa tối đa 50 dòng món.'
+                'ghi_chu' => [
+                    'Món này đã có ghi chú khác trong giỏ hàng. Vui lòng thống nhất ghi chú trước khi thêm.'
                 ]
             ]);
         }
+
+        $soLuong =
+            (int) $dongCu['so_luong']
+            + (int) $dongMoi['so_luong'];
+
+        if ($soLuong > 20) {
+            throw ValidationException::withMessages([
+                'so_luong' => [
+                    'Tổng số lượng của cùng món và tùy chọn không được vượt quá 20.'
+                ]
+            ]);
+        }
+
+        $dongCu['so_luong'] = $soLuong;
+
+        $dongCu['tuy_chon'] =
+            $this->chuanHoaTuyChon(
+                $dongCu['tuy_chon'] ?? []
+            );
+
+        $dongCu['ghi_chu'] =
+            $ghiChuCu !== ''
+                ? $ghiChuCu
+                : $ghiChuMoi;
+
+        // Kiem tra lai gia va tuy chon tu CSDL
+        $this->tinhDong($dongCu);
+
+        return $dongCu;
+    }
+
+    // Them mon vao gio hang
+    public function them(
+        Request $request,
+        array $duLieu
+    ): array {
+        $gioHang = $this->layGioHang($request);
 
         $id = (string) Str::uuid();
 
         $dong = [
             'id' => $id,
-            'mon_id' => (int) $duLieu['mon_id'],
-            'so_luong' => (int) $duLieu['so_luong'],
-            'tuy_chon' => $duLieu['tuy_chon'] ?? [],
-            'ghi_chu' => $duLieu['ghi_chu'] ?? ''
+
+            'mon_id' =>
+                (int) $duLieu['mon_id'],
+
+            'so_luong' =>
+                (int) $duLieu['so_luong'],
+
+            'tuy_chon' =>
+                $this->chuanHoaTuyChon(
+                    $duLieu['tuy_chon'] ?? []
+                ),
+
+            'ghi_chu' =>
+                $duLieu['ghi_chu'] ?? ''
         ];
 
-        // Kiểm tra hợp lệ trước khi lưu
+        // Kiem tra du lieu truoc khi gop
         $this->tinhDong($dong);
 
-        $gioHang[$id] = $dong;
+        $idTrung = $this->timDongTrung(
+            $gioHang,
+            $dong
+        );
 
-        $this->luuGioHang($request, $gioHang);
+        if ($idTrung !== null) {
+
+            // Gop so luong vao dong da ton tai
+            $gioHang[$idTrung] =
+                $this->gopDong(
+                    $gioHang[$idTrung],
+                    $dong
+                );
+
+        } else {
+
+            // Chi kiem tra 50 dong khi tao dong moi
+            if (count($gioHang) >= 50) {
+                throw ValidationException::withMessages([
+                    'gio_hang' => [
+                        'Giỏ hàng chỉ chứa tối đa 50 dòng món.'
+                    ]
+                ]);
+            }
+
+            $gioHang[$id] = $dong;
+        }
+
+        $this->luuGioHang(
+            $request,
+            $gioHang
+        );
 
         return $this->xem($request);
     }
 
-    // Cập nhật món trong giỏ
+    // Cap nhat mon trong gio
     public function capNhat(
         Request $request,
         string $id,
         array $duLieu
-    ): array
-    {
+    ): array {
         $gioHang = $this->layGioHang($request);
 
-        $this->kiemTraTonTai($gioHang, $id);
+        $this->kiemTraTonTai(
+            $gioHang,
+            $id
+        );
 
         $dong = $gioHang[$id];
 
         $dong['so_luong'] =
             (int) $duLieu['so_luong'];
 
-        if (array_key_exists('tuy_chon', $duLieu)) {
-            $dong['tuy_chon'] = $duLieu['tuy_chon'];
+        if (
+            array_key_exists(
+                'tuy_chon',
+                $duLieu
+            )
+        ) {
+            $dong['tuy_chon'] =
+                $duLieu['tuy_chon'];
         }
 
-        if (array_key_exists('ghi_chu', $duLieu)) {
-            $dong['ghi_chu'] = $duLieu['ghi_chu'] ?? '';
+        $dong['tuy_chon'] =
+            $this->chuanHoaTuyChon(
+                $dong['tuy_chon'] ?? []
+            );
+
+        if (
+            array_key_exists(
+                'ghi_chu',
+                $duLieu
+            )
+        ) {
+            $dong['ghi_chu'] =
+                $duLieu['ghi_chu'] ?? '';
         }
 
+        // Kiem tra du lieu cap nhat
         $this->tinhDong($dong);
 
-        $gioHang[$id] = $dong;
+        // Neu sua tuy chon thanh trung dong khac
+        $idTrung = $this->timDongTrung(
+            $gioHang,
+            $dong,
+            $id
+        );
 
-        $this->luuGioHang($request, $gioHang);
+        if ($idTrung !== null) {
+
+            $gioHang[$idTrung] =
+                $this->gopDong(
+                    $gioHang[$idTrung],
+                    $dong
+                );
+
+            unset($gioHang[$id]);
+
+        } else {
+
+            $gioHang[$id] = $dong;
+        }
+
+        $this->luuGioHang(
+            $request,
+            $gioHang
+        );
 
         return $this->xem($request);
     }

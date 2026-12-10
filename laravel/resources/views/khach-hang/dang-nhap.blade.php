@@ -35,9 +35,10 @@
                     </p>
 
                     <!-- Biểu mẫu đăng nhập -->
-                    <form action="#"
+                    <form action="{{ route('ht04.auth.dang-nhap') }}"
                           method="post"
                           class="authentication-form">
+                        @csrf
 
                         <fieldset>
 
@@ -54,6 +55,7 @@
                                     type="email"
                                     id="login-email"
                                     name="email"
+                                    value="{{ is_string(old('email')) ? old('email') : '' }}"
                                     placeholder="Nhập email của bạn"
                                     autocomplete="email"
                                     required

@@ -41,6 +41,9 @@
 
                 <ul class="category-list"
                     id="c6-danh-muc-nhanh">
+                    @foreach($danhMuc as $dm)
+                        <li><a class="c6-category-button" href="{{ route('ht04.thuc-don', array_merge($boLoc, ['danh_muc_id' => $dm['id'], 'trang' => 1])) }}">{{ $dm['ten'] }}</a></li>
+                    @endforeach
                 </ul>
             </div>
         </section>
@@ -55,7 +58,7 @@
 
                 <form id="c6-form-tim-kiem"
                       class="c6-filter-form"
-                      method="get">
+                      method="get" action="{{ route('ht04.thuc-don') }}">
 
                     <div class="c6-filter-field c6-filter-keyword">
                         <label for="c6-tu-khoa">
@@ -64,7 +67,7 @@
 
                         <input type="search"
                                id="c6-tu-khoa"
-                               name="tu_khoa"
+                               name="tu_khoa" value="{{ $boLoc['tu_khoa'] }}"
                                maxlength="150"
                                placeholder="Nhập tên món, mã món...">
                     </div>
@@ -79,6 +82,9 @@
                             <option value="">
                                 Tất cả danh mục
                             </option>
+                            @foreach($danhMuc as $dm)
+                                <option value="{{ $dm['id'] }}" @selected((int) $boLoc['danh_muc_id'] === (int) $dm['id'])>{{ $dm['ten'] }}</option>
+                            @endforeach
                         </select>
                     </div>
 
@@ -89,19 +95,19 @@
 
                         <select id="c6-sap-xep"
                                 name="sap_xep">
-                            <option value="mac_dinh">
+                            <option value="mac_dinh" @selected($boLoc['sap_xep'] === 'mac_dinh')>
                                 Mặc định
                             </option>
-                            <option value="gia_tang">
+                            <option value="gia_tang" @selected($boLoc['sap_xep'] === 'gia_tang')>
                                 Giá tăng dần
                             </option>
-                            <option value="gia_giam">
+                            <option value="gia_giam" @selected($boLoc['sap_xep'] === 'gia_giam')>
                                 Giá giảm dần
                             </option>
-                            <option value="ten_az">
+                            <option value="ten_az" @selected($boLoc['sap_xep'] === 'ten_az')>
                                 Tên A - Z
                             </option>
-                            <option value="moi_nhat">
+                            <option value="moi_nhat" @selected($boLoc['sap_xep'] === 'moi_nhat')>
                                 Mới nhất
                             </option>
                         </select>
@@ -114,7 +120,7 @@
 
                         <input type="number"
                                id="c6-gia-min"
-                               name="gia_min"
+                               name="gia_min" value="{{ $boLoc['gia_min'] }}"
                                min="0"
                                step="1"
                                placeholder="Không giới hạn">
@@ -127,7 +133,7 @@
 
                         <input type="number"
                                id="c6-gia-max"
-                               name="gia_max"
+                               name="gia_max" value="{{ $boLoc['gia_max'] }}"
                                min="0"
                                step="1"
                                placeholder="Không giới hạn">
@@ -140,12 +146,15 @@
 
                         <select id="c6-so-dong"
                                 name="so_dong">
-                            <option value="5">5 món</option>
-                            <option value="10" selected>
+                            @if(!in_array($boLoc['so_dong'], [5, 10, 20, 30], true))
+                                <option value="{{ $boLoc['so_dong'] }}" selected>{{ $boLoc['so_dong'] }} món</option>
+                            @endif
+                            <option value="5" @selected($boLoc['so_dong'] === 5)>5 món</option>
+                            <option value="10" @selected($boLoc['so_dong'] === 10)>
                                 10 món
                             </option>
-                            <option value="20">20 món</option>
-                            <option value="30">30 món</option>
+                            <option value="20" @selected($boLoc['so_dong'] === 20)>20 món</option>
+                            <option value="30" @selected($boLoc['so_dong'] === 30)>30 món</option>
                         </select>
                     </div>
 
@@ -155,18 +164,15 @@
                             Tìm kiếm
                         </button>
 
-                        <button type="reset"
-                                class="c6-reset-button">
-                            Đặt lại
-                        </button>
+                        <a href="{{ route('ht04.thuc-don') }}" class="c6-reset-button">Đặt lại</a>
                     </div>
 
                 </form>
 
                 <p id="c6-loi-tim-kiem"
                    class="c6-filter-error"
-                   role="alert"
-                   hidden>
+                   role="alert" @if(!$loiBoLoc) hidden @endif>
+                    {{ $loiBoLoc }}
                 </p>
 
             </div>
@@ -183,15 +189,8 @@
                 <p id="c6-thong-ke"
                    class="c6-result-summary"
                    aria-live="polite">
-                    Đang tải thực đơn...
+                    {{ $loiBoLoc ? 'Vui lòng kiểm tra lại bộ lọc.' : 'Tìm thấy '.$ketQua['tong_so'].' món ăn. Trang '.$ketQua['trang_hien_tai'].'/'.$ketQua['tong_trang'].'.' }}
                 </p>
-
-                <noscript>
-                    <p>
-                        Vui lòng bật JavaScript để tải dữ liệu
-                        thực đơn từ hệ thống.
-                    </p>
-                </noscript>
 
                 <div class="menu-table-scroll"
                      tabindex="0"
@@ -215,6 +214,16 @@
                         </thead>
 
                         <tbody id="c6-bang-mon-an">
+                            @forelse($ketQua['danh_sach'] as $mon)
+                                <tr>
+                                    <td>{{ $mon['ma_mon'] }}</td><td>{{ $mon['ten'] }}</td>
+                                    <td>{{ $mon['danh_muc'] }}</td><td>{{ number_format($mon['gia'], 0, ',', '.') }} đồng</td>
+                                    <td><span class="status status-ready">Đang kinh doanh</span></td>
+                                    <td><a href="{{ route('ht04.chi-tiet', ['id' => $mon['id']]) }}" aria-label="Xem chi tiết {{ $mon['ten'] }}">Xem món</a></td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="6" class="c6-empty-message">{{ $loiBoLoc ?? 'Không tìm thấy món ăn phù hợp.' }}</td></tr>
+                            @endforelse
                         </tbody>
                     </table>
 
@@ -224,6 +233,18 @@
                 <nav id="c6-phan-trang"
                      class="c6-pagination"
                      aria-label="Phân trang thực đơn">
+                    @if($ketQua['tong_trang'] > 1)
+                        @php($hienTai = $ketQua['trang_hien_tai'])
+                        @if($hienTai > 1)
+                            <a class="c6-page-button" href="{{ route('ht04.thuc-don', array_merge($boLoc, ['trang' => $hienTai - 1])) }}">Trước</a>
+                        @endif
+                        @for($i = max(1, $hienTai - 2); $i <= min($ketQua['tong_trang'], $hienTai + 2); $i++)
+                            <a class="c6-page-button{{ $i === $hienTai ? ' is-active' : '' }}" @if($i === $hienTai) aria-current="page" @endif href="{{ route('ht04.thuc-don', array_merge($boLoc, ['trang' => $i])) }}">{{ $i }}</a>
+                        @endfor
+                        @if($hienTai < $ketQua['tong_trang'])
+                            <a class="c6-page-button" href="{{ route('ht04.thuc-don', array_merge($boLoc, ['trang' => $hienTai + 1])) }}">Sau</a>
+                        @endif
+                    @endif
                 </nav>
 
             </div>

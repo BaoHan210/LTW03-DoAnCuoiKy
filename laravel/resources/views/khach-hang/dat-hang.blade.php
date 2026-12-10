@@ -30,8 +30,9 @@
                     nhận món và khung giờ phù hợp.
                 </p>
 
-                <form action="#" method="post"
+                <form action="{{ route('ht04.dat-hang.tao') }}" method="post"
       class="checkout-form" id="form-dat-hang">
+                    @csrf
 
                     <!-- 1. Thông tin người đặt hàng -->
                     <fieldset class="checkout-customer">
@@ -45,7 +46,7 @@
                             <input
                                 type="text"
                                 id="customer-name"
-                                name="customer_name"
+                                value="{{ $khach->ho_ten }}" readonly
                                 placeholder="Nhập họ và tên"
                                 autocomplete="name"
                                 required
@@ -60,7 +61,7 @@
                             <input
                                 type="tel"
                                 id="customer-phone"
-                                name="customer_phone"
+                                value="{{ $khach->so_dien_thoai }}" readonly
                                 placeholder="Nhập số điện thoại"
                                 pattern="0[0-9]{9}"
                                 title="Số điện thoại gồm 10 chữ số và bắt đầu bằng số 0."
@@ -76,7 +77,7 @@
                             <input
                                 type="email"
                                 id="customer-email"
-                                name="customer_email"
+                                value="{{ $khach->email }}" readonly
                                 placeholder="example@email.com"
                                 autocomplete="email"
                             >
@@ -93,8 +94,8 @@
                             <input
                                 type="radio"
                                 id="pickup"
-                                name="receiving_method"
-                                value="pickup"
+                                name="hinh_thuc_nhan"
+                                value="tai_quay" @checked(old('hinh_thuc_nhan', 'tai_quay') === 'tai_quay')
                                 required
                             >
 
@@ -109,8 +110,8 @@
                             <input
                                 type="radio"
                                 id="delivery"
-                                name="receiving_method"
-                                value="delivery"
+                                name="hinh_thuc_nhan"
+                                value="giao_tan_noi" @checked(old('hinh_thuc_nhan') === 'giao_tan_noi')
                             >
 
                             <label for="delivery">
@@ -121,21 +122,13 @@
 
                         <div class="form-group">
                             <label for="receiving-location">
-                                Địa điểm nhận món *
+                                Địa điểm giao món (nếu giao tận nơi)
                             </label>
 
-                            <select
-                                id="receiving-location"
-                                name="receiving_location"
-                                required
-                            >
-                                <option value="">-- Chọn địa điểm --</option>
-                                <option value="counter">Quầy nhận món</option>
-                                <option value="building-a">Tòa nhà A</option>
-                                <option value="building-b">Tòa nhà B</option>
-                                <option value="library">Thư viện</option>
-                                <option value="other">Địa điểm khác trong trường</option>
-                            </select>
+                            <input type="text" id="receiving-location" name="vi_tri_giao" maxlength="255"
+                                   value="{{ is_string(old('vi_tri_giao')) ? old('vi_tri_giao') : '' }}"
+                                   placeholder="Ví dụ: Tòa A, phòng 101">
+                            <p class="form-note">Bắt buộc nếu chọn giao tận nơi; bỏ trống nếu nhận tại quầy.</p>
 
                         </div>
 
@@ -151,30 +144,21 @@
                         <legend>3. Ngày và khung giờ nhận món</legend>
 
                         <div class="form-group">
-                            <label for="receiving-date">
-                                Ngày nhận món *
-                            </label>
-
-                            <input
-                                type="date"
-                                id="receiving-date"
-                                name="receiving_date"
-                                required
-                            >
+                            <label for="receiving-time">Ngày và khung giờ nhận món *</label>
+                            <select id="receiving-time" name="suat_nhan_id" required>
+                                <option value="">-- Chọn khung giờ --</option>
+                                @foreach(collect($dsSuat)->groupBy('ngay_nhan') as $ngay => $ds)
+                                    <optgroup label="{{ $ngay }}">
+                                        @foreach($ds as $suat)
+                                            <option value="{{ $suat['id'] }}" @selected(is_scalar(old('suat_nhan_id')) && (string) old('suat_nhan_id') === (string) $suat['id'])>
+                                                {{ $ngay }} | {{ substr($suat['gio_bat_dau'], 0, 5) }} – {{ substr($suat['gio_ket_thuc'], 0, 5) }} ({{ $suat['so_cho_con_lai'] }} chỗ)
+                                            </option>
+                                        @endforeach
+                                    </optgroup>
+                                @endforeach
+                            </select>
                         </div>
-
-                        <div class="form-group">
-                            <label for="receiving-time">
-                                Khung giờ nhận món *
-                            </label>
-
-                            <select
-                                id="receiving-time"
-                                name="receiving_time"
-                                required
-                            ><option value="">-- Chọn khung giờ --</option></select>
-
-                        </div>
+                        @if(!count($dsSuat))<p role="alert">Hiện không còn khung giờ khả dụng.</p>@endif
 
                         <p class="form-note">
                             Các khung giờ được chia thành từng khoảng 15 phút.
@@ -196,17 +180,17 @@
 
                             <textarea
                                 id="order-note"
-                                name="order_note"
+                                name="ghi_chu"
                                 rows="4"
                                 maxlength="500"
                                 placeholder="Ví dụ: Ít cay, không lấy hành..."
-                            ></textarea>
+                            >{{ is_string(old('ghi_chu')) ? old('ghi_chu') : '' }}</textarea>
 
                         </div>
 
                     </fieldset>
 
-                    <fieldset><legend>5. Thanh toán</legend><p>Tiền mặt khi nhận món. MoMo chưa được kích hoạt.</p></fieldset>
+                    <fieldset><legend>5. Thanh toán</legend><input type="hidden" name="phuong_thuc_thanh_toan" value="tien_mat"><p>Tiền mặt khi nhận món. MoMo chưa được kích hoạt.</p></fieldset>
 <!-- 6. Tóm tắt đơn hàng -->
                     <section class="checkout-summary">
 
@@ -233,9 +217,13 @@
                                 </thead>
 
                                 <tbody id="ds-mon-dat-hang">
-    <tr>
-        <td colspan="4">Đang tải giỏ hàng...</td>
-    </tr>
+    @forelse($gioHang['items'] as $item)
+        <tr><td>{{ $item['ten'] }}
+            @if($item['hop_le'])<p>{{ implode(', ', array_column($item['tuy_chon'], 'ten')) }}</p>@else<p>Món không còn hợp lệ</p>@endif
+            </td><td>{{ $item['so_luong'] }}</td>
+            <td>{{ $item['hop_le'] ? number_format($item['don_gia'], 0, ',', '.') . ' đ' : '—' }}</td>
+            <td>{{ $item['hop_le'] ? number_format($item['thanh_tien'], 0, ',', '.') . ' đ' : '—' }}</td></tr>
+    @empty<tr><td colspan="4">Giỏ hàng đang trống.</td></tr>@endforelse
 </tbody>
 
                                 <tfoot>
@@ -245,7 +233,7 @@
                                         </th>
 
                                         <td>
-                                            <strong id="tong-tien-dat-hang">0 đồng</strong>
+                                            <strong id="tong-tien-dat-hang">{{ $gioHang['hop_le'] ? number_format($gioHang['tong_tien'], 0, ',', '.') . ' đ' : '—' }}</strong>
                                         </td>
                                     </tr>
                                 </tfoot>
@@ -265,13 +253,14 @@
 
                     </section>
 
+                    @if(!$gioHang['hop_le'] || !count($gioHang['items']))<p role="alert">Vui lòng kiểm tra lại giỏ hàng trước khi đặt món.</p>@endif
                     <!-- Nút thao tác -->
                     <div class="form-actions checkout-actions">
 
                         <button type="submit"
         class="button button-primary"
         id="nut-xac-nhan-dat-hang"
-        disabled>
+        @disabled(!$gioHang['hop_le'] || !count($gioHang['items']) || !count($dsSuat))>
     Xác nhận đặt hàng
 </button>
 

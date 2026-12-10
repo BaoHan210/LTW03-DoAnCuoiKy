@@ -40,10 +40,14 @@
             </li>
 
             <li>
-                <a class="nav-login"
-                   href="{{ url('/dang-nhap.html') }}">
-                    Đăng xuất
-                </a>
+                @auth
+                    <form method="post" action="{{ route('ht04.auth.dang-xuat') }}">
+                        @csrf
+                        <button type="submit" class="button button-secondary">Đăng xuất</button>
+                    </form>
+                @else
+                    <a href="{{ url('/dang-nhap.html') }}">Đăng nhập</a>
+                @endauth
             </li>
 
         </ul>

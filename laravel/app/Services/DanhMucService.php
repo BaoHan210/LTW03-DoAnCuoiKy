@@ -16,17 +16,35 @@ class DanhMucService
     {
         $query = DanhMuc::withCount('mon');
 
+
         // Tim kiem theo ten hoac mo ta
         $tuKhoa = trim($boLoc['tu_khoa'] ?? '');
 
         if ($tuKhoa !== '') {
-            $query->where(function ($q) use ($tuKhoa) {
-                $q->where('ten', 'like', '%' . $tuKhoa . '%')
-                    ->orWhere(
-                        'mo_ta',
-                        'like',
-                        '%' . $tuKhoa . '%'
-                    );
+
+            $tuKhoa = str_replace(
+                ['đ', 'Đ'],
+                ['d', 'D'],
+                $tuKhoa
+            );
+
+            $mau = '%' . str_replace(
+                ['!', '%', '_'],
+                ['!!', '!%', '!_'],
+                $tuKhoa
+            ) . '%';
+
+            $query->where(function ($q) use ($mau) {
+                $q->whereRaw(
+                    "REPLACE(REPLACE(ten, 'đ', 'd'), 'Đ', 'D')
+                    COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'",
+                    [$mau]
+                )
+                ->orWhereRaw(
+                    "REPLACE(REPLACE(mo_ta, 'đ', 'd'), 'Đ', 'D')
+                    COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'",
+                    [$mau]
+                );
             });
         }
 

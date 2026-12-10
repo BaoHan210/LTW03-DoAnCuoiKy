@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ThucDonController;
 use App\Http\Controllers\GioHangController;
@@ -343,6 +344,8 @@ Route::prefix('api/admin')
 // ===================================
 
 
+require __DIR__ . '/ht04-crud.php';
+
 Route::prefix('quan-tri')
     ->middleware(
         \App\Http\Middleware\QuanTriTrangMiddleware::class
@@ -359,7 +362,7 @@ Route::prefix('quan-tri')
             ]);
         })->where(
             'trang',
-            'index|danh-muc|mon-an|tuy-chon|tai-khoan|khung-gio|don-hang|thanh-toan|thong-ke'
+            'index|tuy-chon|tai-khoan|khung-gio|don-hang|thanh-toan|thong-ke'
         );
     });
 
@@ -367,22 +370,18 @@ Route::prefix('quan-tri')
 // C7 - TRANG GIAO DIEN KHACH HANG
 // ===================================
 
+// HT04-C - HTML server-side, giu nguyen cac API JSON
+Route::get('/danh-sach.html', [ThucDonController::class, 'trangThucDon'])->name('ht04.thuc-don');
+Route::get('/chi-tiet.html', [ThucDonController::class, 'trangChiTiet'])->name('ht04.chi-tiet');
+Route::post('/web/gio-hang/them', [ThucDonController::class, 'themGioHtml'])->block(30, 10)->name('ht04.gio.them');
+
+require __DIR__ . '/ht04-checkout.php';
+require __DIR__ . '/ht04-tracking.php';
+
 Route::get('/{trang}.html', function ($trang) {
     if ($trang === 'index') {
         return view('khach-hang.index', [
             'trangHienTai' => 'index',
-        ]);
-    }
-
-    if ($trang === 'chi-tiet') {
-        return view('khach-hang.chi-tiet', [
-            'trangHienTai' => 'chi-tiet',
-        ]);
-    }
-
-    if ($trang === 'danh-sach') {
-        return view('khach-hang.danh-sach', [
-            'trangHienTai' => 'danh-sach',
         ]);
     }
 
@@ -410,31 +409,13 @@ Route::get('/{trang}.html', function ($trang) {
         ]);
     }
 
-    if ($trang === 'gio-hang') {
-        return view('khach-hang.gio-hang', [
-            'trangHienTai' => 'gio-hang',
-        ]);
-    }
-
-    if ($trang === 'dat-hang') {
-        return view('khach-hang.dat-hang', [
-            'trangHienTai' => 'dat-hang',
-        ]);
-    }
-
-    if ($trang === 'theo-doi-don') {
-        return view('khach-hang.theo-doi-don', [
-            'trangHienTai' => 'theo-doi-don',
-        ]);
-    }
-
     return view('khach-hang.' . $trang, [
         'trangHienTai' => $trang,
     ]);
 
 })->where(
     'trang',
-    'index|danh-sach|chi-tiet|gioi-thieu|lien-he|gio-hang|dat-hang|theo-doi-don|dang-nhap|dang-ky'
+    'index|gioi-thieu|lien-he|dang-nhap|dang-ky'
 );
 
 // ===================================
@@ -654,3 +635,5 @@ Route::prefix('api/admin')
         ]);
 
     });
+// HT04-D - Form HTML va PRG cho tai khoan
+require __DIR__ . '/ht04-auth.php';

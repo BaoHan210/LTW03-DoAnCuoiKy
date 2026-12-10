@@ -54,12 +54,20 @@ class ThucDonService
                 'dang_kinh_doanh'
             );
 
+
         // 3.1. Tim kiem theo tu khoa
         $tuKhoa = trim(
             $boLoc['tu_khoa'] ?? ''
         );
 
         if ($tuKhoa !== '') {
+
+            // Chuan hoa ky tu d tieng Viet
+            $tuKhoa = str_replace(
+                ['đ', 'Đ'],
+                ['d', 'D'],
+                $tuKhoa
+            );
 
             // Xu ly ky tu dac biet trong LIKE
             $tuKhoaAnToan = str_replace(
@@ -74,15 +82,18 @@ class ThucDonService
                 $mauTimKiem
             ) {
                 $q->whereRaw(
-                    "ten COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'",
+                    "REPLACE(REPLACE(ten, 'đ', 'd'), 'Đ', 'D')
+                    COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'",
                     [$mauTimKiem]
                 )
                 ->orWhereRaw(
-                    "ma_mon LIKE ? ESCAPE '!'",
+                    "REPLACE(REPLACE(ma_mon, 'đ', 'd'), 'Đ', 'D')
+                    COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'",
                     [$mauTimKiem]
                 )
                 ->orWhereRaw(
-                    "mo_ta COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'",
+                    "REPLACE(REPLACE(mo_ta, 'đ', 'd'), 'Đ', 'D')
+                    COLLATE utf8mb4_unicode_ci LIKE ? ESCAPE '!'",
                     [$mauTimKiem]
                 );
             });
