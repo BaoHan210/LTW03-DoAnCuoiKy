@@ -52,9 +52,10 @@ return [
 
     'channels' => [
         'bao_mat' => [
-    'driver' => 'single',
+    'driver' => 'daily',
     'path' => storage_path('logs/bao-mat.log'),
-    'level' => 'warning',
+    'level' => 'info',
+    'days' => 14,
     'permission' => 0600,
     'replace_placeholders' => true,
     ],

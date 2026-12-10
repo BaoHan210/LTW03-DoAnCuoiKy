@@ -14,7 +14,8 @@ class NguoiDung extends Authenticatable
     protected $hidden = [
         'mat_khau',
         'password',
-        'remember_token'
+        'remember_token',
+        'phien_ban_phien'
     ];
 
     public function getAuthPasswordName()

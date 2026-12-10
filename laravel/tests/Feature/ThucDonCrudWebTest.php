@@ -24,7 +24,7 @@ class ThucDonCrudWebTest extends TestCase
     public function test_guest():void{$this->get('/quan-tri/danh-muc.html')->assertRedirect('/dang-nhap.html');$this->post('/quan-tri/mon-an')->assertRedirect('/dang-nhap.html');}
     public function test_customer():void{$this->actingAs($this->user('customer'))->get('/quan-tri/mon-an.html')->assertForbidden();$this->delete('/quan-tri/danh-muc/1')->assertForbidden();}
     public function test_kitchen():void{$this->actingAs($this->user('kitchen'))->post('/quan-tri/danh-muc')->assertForbidden();}
-    public function test_locked_admin():void{$this->actingAs($this->user('admin','bi_khoa'))->get('/quan-tri/danh-muc.html')->assertForbidden();}
+    public function test_locked_admin():void{$this->actingAs($this->user('admin','bi_khoa'))->get('/quan-tri/danh-muc.html')->assertStatus(303)->assertRedirect('/dang-nhap.html');}
     public function test_list():void{$d=$this->dm();$m=$this->mon($d);$this->actingAs($this->user())->get('/quan-tri/danh-muc.html?tu_khoa='.urlencode($d->ten))->assertOk()->assertSee($d->ten);$this->get('/quan-tri/mon-an.html?tu_khoa='.$m->ma_mon)->assertOk()->assertSee($m->ma_mon);}
     public function test_form():void{$this->actingAs($this->user())->get('/quan-tri/danh-muc/them')->assertOk()->assertSee('name="_token"',false);$this->get('/quan-tri/mon-an/them')->assertOk()->assertSee('name="ma_mon"',false);}
     public function test_create_category():void{$p=$this->dmData();$this->actingAs($this->user())->post('/quan-tri/danh-muc',$p)->assertStatus(303)->assertSessionHas('thong_bao');$this->assertDatabaseHas('danh_muc',['ten'=>$p['ten']]);$this->get('/quan-tri/danh-muc.html')->assertOk();$this->assertSame(1,DanhMuc::where('ten',$p['ten'])->count());}

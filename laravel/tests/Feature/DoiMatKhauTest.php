@@ -272,7 +272,9 @@ class DoiMatKhauTest extends TestCase
         $this->postJson(
             self::API,
             $this->payload()
-        )->assertForbidden();
+        )->assertUnauthorized();
+
+        $this->assertGuest('web');
 
         $this->kiemTraMatKhauCu($user);
     }
@@ -403,6 +405,9 @@ class DoiMatKhauTest extends TestCase
         $this->actingAs($user, 'web');
 
         $this->get('/doi-mat-khau.html')
-            ->assertForbidden();
+            ->assertStatus(303)
+            ->assertRedirect('/dang-nhap.html');
+
+        $this->assertGuest('web');
     }
 }

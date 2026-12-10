@@ -111,6 +111,11 @@ class AuthService
         // Tạo lại mã phiên đăng nhập
         $request->session()->regenerate();
 
+        $request->session()->put(
+            'phien_ban_phien',
+            (string) Auth::user()->phien_ban_phien
+        );
+
         return Auth::user();
     }
 
@@ -176,6 +181,9 @@ class AuthService
                 $nguoiDung->mat_khau = Hash::make(
                     $duLieu['password']
                 );
+
+                $nguoiDung->phien_ban_phien =
+                    (string) \Illuminate\Support\Str::uuid();
 
                 $nguoiDung->save();
 

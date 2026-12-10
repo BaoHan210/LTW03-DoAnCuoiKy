@@ -189,6 +189,15 @@ class TaiKhoanService
             $taiKhoan->mat_khau = Hash::make($duLieu['mat_khau']);
         }
 
+        if ($taiKhoan->isDirty([
+            'mat_khau',
+            'vai_tro_id',
+            'trang_thai'
+        ])) {
+            $taiKhoan->phien_ban_phien =
+                (string) \Illuminate\Support\Str::uuid();
+        }
+
         try {
             $taiKhoan->save();
         } catch (UniqueConstraintViolationException $e) {
@@ -220,6 +229,12 @@ class TaiKhoanService
         $taiKhoan = $this->timTaiKhoan($id);
 
         $taiKhoan->trang_thai = $trangThai;
+
+        if ($taiKhoan->isDirty('trang_thai')) {
+            $taiKhoan->phien_ban_phien =
+                (string) \Illuminate\Support\Str::uuid();
+        }
+
         $taiKhoan->save();
 
         return $this->duLieu(

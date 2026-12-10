@@ -15,6 +15,10 @@ return Application::configure(
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+    $middleware->web(append: [
+        \App\Http\Middleware\KiemTraPhienMiddleware::class,
+    ]);
+
     $middleware->append(
         \App\Http\Middleware\BaoMatHeaderMiddleware::class
     );

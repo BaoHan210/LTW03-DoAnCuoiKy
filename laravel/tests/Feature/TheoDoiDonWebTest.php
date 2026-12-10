@@ -107,8 +107,8 @@ class TheoDoiDonWebTest extends TestCase
     }
     public function test_tai_khoan_khoa(): void
     {
-        $this->actingAs($this->khach('customer','bi_khoa'))->get('/theo-doi-don.html')->assertForbidden();
-        $this->post('/web/don-hang/1/huy')->assertForbidden();
+        $this->actingAs($this->khach('customer','bi_khoa'))->get('/theo-doi-don.html')->assertStatus(303)->assertRedirect('/dang-nhap.html');
+        $this->post('/web/don-hang/1/huy')->assertStatus(303)->assertRedirect('/dang-nhap.html');
     }
     public function test_danh_sach_trong(): void
     {
