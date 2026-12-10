@@ -29,27 +29,27 @@
 
                         <article class="statistic-card statistic-total">
                             <h3>Tổng đơn hàng</h3>
-                            <p class="statistic-number">120</p>
+                            <p class="statistic-number" id="order-stat-total">—</p>
                         </article>
 
                         <article class="statistic-card statistic-orders">
                             <h3>Đơn mới</h3>
-                            <p class="statistic-number">15</p>
+                            <p class="statistic-number" id="order-stat-new">—</p>
                         </article>
 
                         <article class="statistic-card statistic-processing">
                             <h3>Đang thực hiện</h3>
-                            <p class="statistic-number">20</p>
+                            <p class="statistic-number" id="order-stat-processing">—</p>
                         </article>
 
                         <article class="statistic-card statistic-products">
                             <h3>Đã hoàn thành</h3>
-                            <p class="statistic-number">75</p>
+                            <p class="statistic-number" id="order-stat-completed">—</p>
                         </article>
 
                         <article class="statistic-card statistic-cancelled">
                             <h3>Đã hủy</h3>
-                            <p class="statistic-number">10</p>
+                            <p class="statistic-number" id="order-stat-cancelled">—</p>
                         </article>
 
                     </div>
@@ -101,10 +101,10 @@
 
                             <select id="payment-status" name="payment_status">
                                 <option value="">Tất cả trạng thái</option>
-                                <option value="pending">Chờ thanh toán</option>
-                                <option value="paid">Đã thanh toán</option>
-                                <option value="failed">Thanh toán thất bại</option>
-                                <option value="refunded">Đã hoàn tiền</option>
+                                <option value="chua_thanh_toan">Chưa thanh toán</option>
+                                <option value="da_thanh_toan">Đã thanh toán</option>
+
+
                             </select>
                         </div>
 
@@ -117,8 +117,8 @@
                                     name="fulfillment_type">
 
                                 <option value="">Tất cả hình thức</option>
-                                <option value="pickup">Nhận tại quầy</option>
-                                <option value="delivery">Giao trong khuôn viên</option>
+                                <option value="tai_quay">Nhận tại quầy</option>
+                                <option value="giao_tan_noi">Giao trong khuôn viên</option>
                             </select>
                         </div>
 
@@ -145,6 +145,8 @@
                 <!-- Danh sách đơn hàng -->
                 <section class="order-list-section admin-panel">
 
+        <p id="order-message" role="status"></p>
+
                     <h2 class="section-title">
                         Danh sách đơn hàng
                     </h2>
@@ -156,7 +158,7 @@
 
                         <table class="admin-table order-list-table">
 
-                            <caption>Danh sách đơn hàng minh họa</caption>
+                            <caption>Danh sách đơn hàng</caption>
 
                             <thead>
                                 <tr>
@@ -171,326 +173,32 @@
                                 </tr>
                             </thead>
 
-                            <tbody>
-
-                                <tr>
-                                    <td class="admin-order-code">UM001</td>
-                                    <td>Nguyễn Văn A</td>
-                                    <td class="admin-order-time">07:30 - 07:45</td>
-                                    <td>Nhận tại quầy</td>
-                                    <td class="admin-price">53.000đ</td>
-
-                                    <td>
-                                        <span class="status status-new">
-                                            Mới
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-preparing">
-                                            Chờ thanh toán
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#order-detail-1"
-                                           class="button button-secondary admin-small-button">
-                                            Xem chi tiết
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="admin-order-code">UM002</td>
-                                    <td>Trần Thị B</td>
-                                    <td class="admin-order-time">08:00 - 08:15</td>
-                                    <td>Giao trong khuôn viên</td>
-                                    <td class="admin-price">75.000đ</td>
-
-                                    <td>
-                                        <span class="status status-preparing">
-                                            Đang làm
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đã thanh toán
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#order-detail-2"
-                                           class="button button-secondary admin-small-button">
-                                            Xem chi tiết
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="admin-order-code">UM003</td>
-                                    <td>Lê Văn C</td>
-                                    <td class="admin-order-time">08:15 - 08:30</td>
-                                    <td>Nhận tại quầy</td>
-                                    <td class="admin-price">45.000đ</td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Sẵn sàng
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đã thanh toán
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#order-detail-3"
-                                           class="button button-secondary admin-small-button">
-                                            Xem chi tiết
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="admin-order-code">UM004</td>
-                                    <td>Phạm Thị D</td>
-                                    <td class="admin-order-time">09:00 - 09:15</td>
-                                    <td>Giao trong khuôn viên</td>
-                                    <td class="admin-price">62.000đ</td>
-
-                                    <td>
-                                        <span class="status status-cancelled">
-                                            Đã hủy
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-completed">
-                                            Đã hoàn tiền
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#order-detail-4"
-                                           class="button button-secondary admin-small-button">
-                                            Xem chi tiết
-                                        </a>
-                                    </td>
-                                </tr>
-
-                            </tbody>
+                            <tbody id="order-table-body">
+        <tr>
+            <td colspan="8">Đang tải dữ liệu...</td>
+        </tr>
+    </tbody>
                         </table>
+    <div id="order-pagination" class="form-actions"></div>
                     </div>
                 </section>
 
                 <!-- Chi tiết đơn hàng -->
-                <section class="order-detail-section">
+                <section class="order-detail-section"
+             id="order-detail-section">
 
-                    <h2 class="section-title">
-                        Thông tin chi tiết đơn hàng minh họa
-                    </h2>
+        <h2 class="section-title">
+            Thông tin chi tiết đơn hàng
+        </h2>
 
-                    <div class="admin-order-detail-grid">
+        <div id="order-detail-content"
+             class="admin-order-detail-grid"
+             aria-live="polite">
 
-                        <!-- Đơn hàng 01 -->
-                        <article class="order-detail-card detail-new"
-                                 id="order-detail-1">
+            <p>Chọn một đơn hàng để xem chi tiết.</p>
 
-                            <header class="admin-order-detail-header">
-                                <h3>Đơn hàng UM001</h3>
-
-                                <span class="status status-new">
-                                    Mới
-                                </span>
-                            </header>
-
-                            <dl class="admin-order-information">
-
-                                <div>
-                                    <dt>Khách hàng</dt>
-                                    <dd>Nguyễn Văn A</dd>
-                                </div>
-
-                                <div>
-                                    <dt>Số điện thoại</dt>
-                                    <dd>0900000001</dd>
-                                </div>
-
-                                <div>
-                                    <dt>Hình thức nhận</dt>
-                                    <dd>Nhận tại quầy</dd>
-                                </div>
-
-                                <div>
-                                    <dt>Khung giờ nhận</dt>
-                                    <dd>07:30 - 07:45</dd>
-                                </div>
-
-                                <div>
-                                    <dt>Trạng thái đơn hàng</dt>
-                                    <dd>
-                                        <span class="status status-new">
-                                            Mới
-                                        </span>
-                                    </dd>
-                                </div>
-
-                                <div>
-                                    <dt>Trạng thái thanh toán</dt>
-                                    <dd>
-                                        <span class="status status-preparing">
-                                            Chờ thanh toán
-                                        </span>
-                                    </dd>
-                                </div>
-
-                            </dl>
-
-                            <h4>Món ăn trong đơn</h4>
-
-                            <div class="admin-table-scroll"
-                                 role="region"
-                                 aria-label="Chi tiết món ăn đơn UM001"
-                                 tabindex="0">
-
-                                <table class="admin-table order-items-table">
-
-                                    <caption>
-                                        Chi tiết món ăn của đơn UM001
-                                    </caption>
-
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Tên món</th>
-                                            <th scope="col">Số lượng</th>
-                                            <th scope="col">Đơn giá</th>
-                                            <th scope="col">Thành tiền</th>
-                                        </tr>
-                                    </thead>
-
-                                    <tbody>
-                                        <tr>
-                                            <td>Cơm gà</td>
-                                            <td>1</td>
-                                            <td>45.000đ</td>
-                                            <td class="admin-price">45.000đ</td>
-                                        </tr>
-
-                                        <tr>
-                                            <td>Trà đào</td>
-                                            <td>1</td>
-                                            <td>8.000đ</td>
-                                            <td class="admin-price">8.000đ</td>
-                                        </tr>
-                                    </tbody>
-
-                                </table>
-
-                            </div>
-
-                            <p class="admin-order-total">
-                                <span>Tổng thanh toán:</span>
-                                <strong>53.000đ</strong>
-                            </p>
-
-                        </article>
-
-                        <!-- Đơn hàng 02 -->
-                        <article class="order-detail-card detail-preparing"
-                                 id="order-detail-2">
-
-                            <header class="admin-order-detail-header">
-                                <h3>Đơn hàng UM002</h3>
-
-                                <span class="status status-preparing">
-                                    Đang làm
-                                </span>
-                            </header>
-
-                            <p>
-                                Khách hàng: Trần Thị B. Đơn hàng đang được
-                                nhân viên nhà bếp chuẩn bị.
-                            </p>
-
-                            <p>
-                                <strong>Hình thức nhận:</strong>
-                                Giao trong khuôn viên.
-                            </p>
-
-                            <p class="admin-payment-information">
-                                <strong>Trạng thái thanh toán:</strong>
-
-                                <span class="status status-ready">
-                                    Đã thanh toán
-                                </span>
-                            </p>
-
-                        </article>
-
-                        <!-- Đơn hàng 03 -->
-                        <article class="order-detail-card detail-ready"
-                                 id="order-detail-3">
-
-                            <header class="admin-order-detail-header">
-                                <h3>Đơn hàng UM003</h3>
-
-                                <span class="status status-ready">
-                                    Sẵn sàng
-                                </span>
-                            </header>
-
-                            <p>
-                                Khách hàng: Lê Văn C. Đơn hàng đã sẵn sàng
-                                để khách hàng đến nhận.
-                            </p>
-
-                            <p>
-                                <strong>Hình thức nhận:</strong>
-                                Nhận tại quầy.
-                            </p>
-
-                            <p class="admin-payment-information">
-                                <strong>Trạng thái thanh toán:</strong>
-
-                                <span class="status status-ready">
-                                    Đã thanh toán
-                                </span>
-                            </p>
-
-                        </article>
-
-                        <!-- Đơn hàng 04 -->
-                        <article class="order-detail-card detail-cancelled"
-                                 id="order-detail-4">
-
-                            <header class="admin-order-detail-header">
-                                <h3>Đơn hàng UM004</h3>
-
-                                <span class="status status-cancelled">
-                                    Đã hủy
-                                </span>
-                            </header>
-
-                            <p>
-                                Khách hàng: Phạm Thị D. Đơn hàng đã bị hủy
-                                và giao dịch đã được hoàn tiền.
-                            </p>
-
-                            <p class="admin-payment-information">
-                                <strong>Trạng thái thanh toán:</strong>
-
-                                <span class="status status-completed">
-                                    Đã hoàn tiền
-                                </span>
-                            </p>
-
-                        </article>
-
-                    </div>
-                </section>
+        </div>
+    </section>
 
                 <!-- Quy trình xử lý đơn hàng -->
                 <section class="order-status-rules admin-panel">
@@ -567,3 +275,8 @@
         </section>
 
 @endsection
+
+
+@push('scripts')
+<script src="{{ asset('js/19-quan-tri-don-hang.js') }}" defer></script>
+@endpush

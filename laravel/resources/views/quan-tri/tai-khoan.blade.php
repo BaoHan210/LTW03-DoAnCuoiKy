@@ -31,22 +31,22 @@
 
                         <article class="statistic-card statistic-orders">
                             <h3>Tổng tài khoản</h3>
-                            <p class="statistic-number">250</p>
+                            <p class="statistic-number" id="stat-total">—</p>
                         </article>
 
                         <article class="statistic-card statistic-products">
                             <h3>Khách hàng</h3>
-                            <p class="statistic-number">230</p>
+                            <p class="statistic-number" id="stat-customer">—</p>
                         </article>
 
                         <article class="statistic-card statistic-processing">
                             <h3>Nhân viên nhà bếp</h3>
-                            <p class="statistic-number">18</p>
+                            <p class="statistic-number" id="stat-kitchen">—</p>
                         </article>
 
                         <article class="statistic-card statistic-admin">
                             <h3>Quản trị viên</h3>
-                            <p class="statistic-number">2</p>
+                            <p class="statistic-number" id="stat-admin">—</p>
                         </article>
 
                     </div>
@@ -57,9 +57,9 @@
                 <section class="account-form-section admin-panel"
                          id="account-form">
 
-                    <h2 class="section-title">Tạo tài khoản mới</h2>
+                    <h2 class="section-title" id="account-form-title">Tạo tài khoản mới</h2>
 
-                    <form action="#" method="post" class="admin-form">
+                    <form action="#" method="post" class="admin-form" id="account-create-form">
 
                         <fieldset>
 
@@ -77,7 +77,7 @@
                                         id="account-name"
                                         name="full_name"
                                         placeholder="Nhập họ và tên"
-                                        maxlength="150"
+                                        maxlength="100"
                                         autocomplete="name"
                                         required
                                     >
@@ -110,6 +110,7 @@
                                         placeholder="Nhập số điện thoại"
                                         pattern="0[0-9]{9}"
                                         maxlength="10"
+                                        required
                                         autocomplete="tel"
                                     >
                                 </div>
@@ -179,9 +180,11 @@
 
                             </div>
 
-                            <div class="form-actions">
+                            <div id="account-message" role="status"></div>
+    <div class="form-actions">
 
                                 <button type="submit"
+                                        id="account-submit"
                                         class="button button-primary">
 
                                     Tạo tài khoản
@@ -190,7 +193,11 @@
 
                             </div>
 
-                        </fieldset>
+                        <button type="button"
+        id="account-cancel"
+        class="button button-secondary"
+        hidden>Hủy chỉnh sửa</button>
+    </fieldset>
 
                     </form>
 
@@ -272,7 +279,7 @@
                         <table class="admin-table">
 
                             <caption>
-                                Danh sách tài khoản minh họa
+                                Danh sách tài khoản
                             </caption>
 
                             <thead>
@@ -287,155 +294,14 @@
                                 </tr>
                             </thead>
 
-                            <tbody>
-
-                                <!-- Tài khoản 01 -->
-                                <tr>
-                                    <td>TK001</td>
-
-                                    <td class="account-name">
-                                        Nguyễn Văn A
-                                    </td>
-
-                                    <td class="account-email">
-                                        nguyenvana@example.com
-                                    </td>
-
-                                    <td>0900000001</td>
-
-                                    <td>
-                                        <span class="role-label role-customer">
-                                            Khách hàng
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đang hoạt động
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#account-form"
-                                           class="button button-primary admin-small-button">
-
-                                            Chỉnh sửa
-
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <!-- Tài khoản 02 -->
-                                <tr>
-                                    <td>TK002</td>
-
-                                    <td class="account-name">
-                                        Trần Thị B
-                                    </td>
-
-                                    <td class="account-email">
-                                        tranthib@example.com
-                                    </td>
-
-                                    <td>0900000002</td>
-
-                                    <td>
-                                        <span class="role-label role-kitchen">
-                                            Nhân viên nhà bếp
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đang hoạt động
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#account-form"
-                                           class="button button-primary admin-small-button">
-
-                                            Chỉnh sửa
-
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <!-- Tài khoản 03 -->
-                                <tr>
-                                    <td>TK003</td>
-
-                                    <td class="account-name">
-                                        Lê Văn C
-                                    </td>
-
-                                    <td class="account-email">
-                                        levanc@example.com
-                                    </td>
-
-                                    <td>0900000003</td>
-
-                                    <td>
-                                        <span class="role-label role-admin">
-                                            Quản trị viên
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đang hoạt động
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#account-form"
-                                           class="button button-primary admin-small-button">
-
-                                            Chỉnh sửa
-
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                <!-- Tài khoản 04 -->
-                                <tr>
-                                    <td>TK004</td>
-
-                                    <td class="account-name">
-                                        Phạm Thị D
-                                    </td>
-
-                                    <td class="account-email">
-                                        phamthid@example.com
-                                    </td>
-
-                                    <td>0900000004</td>
-
-                                    <td>
-                                        <span class="role-label role-customer">
-                                            Khách hàng
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-cancelled">
-                                            Bị khóa
-                                        </span>
-                                    </td>
-
-                                    <td>
-                                        <a href="#account-form"
-                                           class="button button-primary admin-small-button">
-
-                                            Chỉnh sửa
-
-                                        </a>
-                                    </td>
-                                </tr>
-
-                            </tbody>
+                            <tbody id="account-table-body">
+        <tr>
+            <td colspan="7">Đang tải dữ liệu...</td>
+        </tr>
+    </tbody>
 
                         </table>
+    <div id="account-pagination" class="form-actions"></div>
 
                     </div>
 
@@ -573,3 +439,8 @@
         </section>
 
 @endsection
+
+
+@push('scripts')
+<script src="{{ asset('js/17-quan-tri-tai-khoan.js') }}" defer></script>
+@endpush

@@ -455,3 +455,155 @@ Route::post('/api/bep/don-hang/{id}/xac-nhan-thanh-toan', [
     \App\Http\Middleware\NhaBepMiddleware::class,
     'throttle:30,1'
 ]);
+
+
+// ===================================
+// C7 - API QUAN TRI TAI KHOAN
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        Route::get('/tai-khoan', [
+            \App\Http\Controllers\QuanTri\TaiKhoanController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/tai-khoan/thong-ke', [
+            \App\Http\Controllers\QuanTri\TaiKhoanController::class,
+            'thongKe'
+        ]);
+
+        Route::get('/tai-khoan/{id}', [
+            \App\Http\Controllers\QuanTri\TaiKhoanController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::post('/tai-khoan', [
+            \App\Http\Controllers\QuanTri\TaiKhoanController::class,
+            'them'
+        ])->middleware('throttle:30,1');
+
+        Route::put('/tai-khoan/{id}', [
+            \App\Http\Controllers\QuanTri\TaiKhoanController::class,
+            'capNhat'
+        ])->whereNumber('id')
+          ->middleware('throttle:30,1');
+
+        Route::patch('/tai-khoan/{id}/trang-thai', [
+            \App\Http\Controllers\QuanTri\TaiKhoanController::class,
+            'capNhatTrangThai'
+        ])->whereNumber('id')
+          ->middleware('throttle:30,1');
+    });
+
+// ===================================
+// C7 - API QUAN TRI KHUNG GIO
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        Route::get('/suat-nhan', [
+            \App\Http\Controllers\QuanTri\SuatNhanController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/suat-nhan/thong-ke', [
+            \App\Http\Controllers\QuanTri\SuatNhanController::class,
+            'thongKe'
+        ]);
+
+        Route::get('/suat-nhan/{id}', [
+            \App\Http\Controllers\QuanTri\SuatNhanController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+        Route::post('/suat-nhan', [
+            \App\Http\Controllers\QuanTri\SuatNhanController::class,
+            'them'
+        ])->middleware('throttle:30,1');
+
+        Route::put('/suat-nhan/{id}', [
+            \App\Http\Controllers\QuanTri\SuatNhanController::class,
+            'capNhat'
+        ])->whereNumber('id')
+          ->middleware('throttle:30,1');
+
+        Route::patch('/suat-nhan/{id}/trang-thai', [
+            \App\Http\Controllers\QuanTri\SuatNhanController::class,
+            'capNhatTrangThai'
+        ])->whereNumber('id')
+          ->middleware('throttle:30,1');
+    });
+
+// ===================================
+// C7 - API QUAN TRI DON HANG
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        Route::get('/don-hang', [
+            \App\Http\Controllers\QuanTri\DonHangController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/don-hang/thong-ke', [
+            \App\Http\Controllers\QuanTri\DonHangController::class,
+            'thongKe'
+        ]);
+
+        Route::get('/don-hang/{id}', [
+            \App\Http\Controllers\QuanTri\DonHangController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+    });
+
+// ===================================
+// C7 - API QUAN TRI THANH TOAN
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        Route::get('/thanh-toan', [
+            \App\Http\Controllers\QuanTri\ThanhToanController::class,
+            'danhSach'
+        ]);
+
+        Route::get('/thanh-toan/thong-ke', [
+            \App\Http\Controllers\QuanTri\ThanhToanController::class,
+            'thongKe'
+        ]);
+
+        Route::get('/thanh-toan/{id}', [
+            \App\Http\Controllers\QuanTri\ThanhToanController::class,
+            'chiTiet'
+        ])->whereNumber('id');
+
+    });
+// ===================================
+// C7 - API DASHBOARD VA THONG KE
+// ===================================
+
+Route::prefix('api/admin')
+    ->middleware(QuanTriMiddleware::class)
+    ->group(function () {
+
+        Route::get('/dashboard', [
+            \App\Http\Controllers\QuanTri\ThongKeController::class,
+            'dashboard'
+        ]);
+
+        Route::get('/thong-ke', [
+            \App\Http\Controllers\QuanTri\ThongKeController::class,
+            'baoCao'
+        ]);
+
+    });

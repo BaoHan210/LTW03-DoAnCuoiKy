@@ -39,7 +39,7 @@
 
                             <input
                                 type="date"
-                                id="report-from"
+                                id="report-from" required
                                 name="from_date"
                             >
 
@@ -51,7 +51,7 @@
 
                             <input
                                 type="date"
-                                id="report-to"
+                                id="report-to" required
                                 name="to_date"
                             >
 
@@ -81,6 +81,8 @@
                         </button>
 
                     </form>
+        <p id="report-period"></p>
+        <p id="report-message" role="status"></p>
                 </section>
 
                 <!-- Các chỉ số tổng quan -->
@@ -89,621 +91,186 @@
                     <h2 class="section-title">Các chỉ số tổng quan</h2>
 
                     <div class="statistics-grid">
+    <article class="statistic-card statistic-revenue">
+        <h3>Tổng doanh thu</h3>
+        <p class="statistic-number" id="report-revenue">—</p>
+        <p>Giao dịch thành công trong kỳ</p>
+    </article>
 
-                        <article class="statistic-card statistic-revenue">
+    <article class="statistic-card statistic-orders">
+        <h3>Tổng đơn hàng</h3>
+        <p class="statistic-number" id="report-orders">—</p>
+        <p>Đơn được tạo trong kỳ</p>
+    </article>
 
-                            <h3>Tổng doanh thu</h3>
+    <article class="statistic-card statistic-products">
+        <h3>Đơn hoàn thành</h3>
+        <p class="statistic-number" id="report-completed">—</p>
+        <p>Đơn đã nhận</p>
+    </article>
 
-                            <p class="statistic-number">25.500.000đ</p>
+    <article class="statistic-card statistic-cancelled">
+        <h3>Đơn đã hủy</h3>
+        <p class="statistic-number" id="report-cancelled">—</p>
+        <p>Đơn bị hủy</p>
+    </article>
 
-                            <p>Giá trị minh họa</p>
-
-                        </article>
-
-                        <article class="statistic-card statistic-orders">
-
-                            <h3>Tổng đơn hàng</h3>
-
-                            <p class="statistic-number">520</p>
-
-                            <p>Giá trị minh họa</p>
-
-                        </article>
-
-                        <article class="statistic-card statistic-products">
-
-                            <h3>Đơn hoàn thành</h3>
-
-                            <p class="statistic-number">450</p>
-
-                            <p>Giá trị minh họa</p>
-
-                        </article>
-
-                        <article class="statistic-card statistic-cancelled">
-
-                            <h3>Đơn đã hủy</h3>
-
-                            <p class="statistic-number">35</p>
-
-                            <p>Giá trị minh họa</p>
-
-                        </article>
-
-                        <article class="statistic-card statistic-average">
-
-                            <h3>Giá trị đơn trung bình</h3>
-
-                            <p class="statistic-number">56.667đ</p>
-
-                            <p>Giá trị minh họa</p>
-
-                        </article>
-
-                    </div>
+    <article class="statistic-card statistic-average">
+        <h3>Giá trị đơn trung bình</h3>
+        <p class="statistic-number" id="report-average">—</p>
+        <p>Theo đơn hoàn thành</p>
+    </article>
+    </div>
 
                 </section>
 
                 <!-- Thống kê doanh thu -->
-                <section class="revenue-report admin-panel">
 
-                    <h2 class="section-title">Thống kê doanh thu</h2>
+<section class="revenue-report admin-panel" id="report-section-revenue">
+    <h2 class="section-title">Thống kê doanh thu</h2>
+    <p>Doanh thu theo ngày thanh toán thành công,
+       sử dụng giờ Việt Nam.</p>
+    <div id="report-revenue-chart"></div>
 
-                    <p class="report-description">
-                        Bảng doanh thu minh họa theo từng ngày.
-                        Doanh thu thực tế cần được tổng hợp từ các giao dịch
-                        đã xác nhận thành công theo quy tắc của hệ thống.
-                    </p>
-
-                    <!-- Biểu đồ doanh thu bằng CSS -->
-                    <figure class="revenue-chart">
-
-                        <figcaption>
-                            Biểu đồ doanh thu từ 24/11 đến 28/11/2026
-                        </figcaption>
-
-                        <p class="chart-unit">
-                            Đơn vị: triệu đồng
-                        </p>
-
-                        <div class="revenue-chart-layout">
-
-                            <div class="chart-axis" aria-hidden="true">
-                                <span>6</span>
-                                <span>4</span>
-                                <span>2</span>
-                                <span>0</span>
-                            </div>
-
-                            <div class="chart-main">
-
-                                <div class="revenue-chart-bars">
-
-                                    <div class="chart-column">
-                                        <div class="chart-bar revenue-day-1">
-                                            <span>4,20</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="chart-column">
-                                        <div class="chart-bar revenue-day-2">
-                                            <span>5,10</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="chart-column">
-                                        <div class="chart-bar revenue-day-3">
-                                            <span>4,65</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="chart-column">
-                                        <div class="chart-bar revenue-day-4">
-                                            <span>5,00</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="chart-column">
-                                        <div class="chart-bar revenue-day-5">
-                                            <span>5,25</span>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div class="chart-dates">
-                                    <span>24/11</span>
-                                    <span>25/11</span>
-                                    <span>26/11</span>
-                                    <span>27/11</span>
-                                    <span>28/11</span>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </figure>
-
-                    <!-- Bảng doanh thu -->
-                    <div class="admin-table-scroll"
-                         role="region"
-                         aria-label="Bảng thống kê doanh thu"
-                         tabindex="0">
-
-                        <table class="admin-table revenue-table">
-
-                            <caption>
-                                Doanh thu minh họa từ ngày
-                                24/11 đến 28/11/2026
-                            </caption>
-
-                            <thead>
-                                <tr>
-                                    <th scope="col">Ngày</th>
-                                    <th scope="col">Số đơn hoàn thành</th>
-                                    <th scope="col">Doanh thu</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr>
-                                    <td>24/11/2026</td>
-                                    <td>80</td>
-                                    <td class="admin-price">4.200.000đ</td>
-                                </tr>
-
-                                <tr>
-                                    <td>25/11/2026</td>
-                                    <td>95</td>
-                                    <td class="admin-price">5.100.000đ</td>
-                                </tr>
-
-                                <tr>
-                                    <td>26/11/2026</td>
-                                    <td>88</td>
-                                    <td class="admin-price">4.650.000đ</td>
-                                </tr>
-
-                                <tr>
-                                    <td>27/11/2026</td>
-                                    <td>92</td>
-                                    <td class="admin-price">5.000.000đ</td>
-                                </tr>
-
-                                <tr>
-                                    <td>28/11/2026</td>
-                                    <td>95</td>
-                                    <td class="admin-price">5.250.000đ</td>
-                                </tr>
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </section>
+    <div class="admin-table-scroll" tabindex="0"
+         role="region" aria-label="Doanh thu theo ngày">
+        <table class="admin-table">
+            <caption>Doanh thu theo ngày</caption>
+            <thead><tr><th scope="col">Ngày</th><th scope="col">Giao dịch thành công</th><th scope="col">Doanh thu</th></tr></thead>
+            <tbody id="report-revenue-body">
+                <tr>
+                    <td colspan="3">Đang tải...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </section>
 
                 <!-- Thống kê đơn hàng và thanh toán -->
                 <div class="reports-grid">
 
                     <!-- Trạng thái đơn hàng -->
-                    <section class="order-report admin-panel">
 
-                        <h2 class="section-title">
-                            Thống kê trạng thái đơn hàng
-                        </h2>
+<section class="order-report admin-panel" id="report-section-orders">
+    <h2 class="section-title">Trạng thái đơn hàng</h2>
+    <div id="report-order-chart"></div>
 
-                        <!-- Biểu đồ thanh ngang -->
-                        <div class="order-status-chart">
-
-                            <div class="report-progress-row">
-
-                                <div class="report-progress-label">
-                                    <span>Mới</span>
-                                    <strong>15 đơn - 2,88%</strong>
-                                </div>
-
-                                <progress
-                                    class="report-progress progress-new"
-                                    value="15"
-                                    max="520"
-                                    aria-label="Đơn mới: 15 trên 520 đơn"
-                                >2,88%</progress>
-
-                            </div>
-
-                            <div class="report-progress-row">
-
-                                <div class="report-progress-label">
-                                    <span>Đang làm</span>
-                                    <strong>20 đơn - 3,85%</strong>
-                                </div>
-
-                                <progress
-                                    class="report-progress progress-preparing"
-                                    value="20"
-                                    max="520"
-                                    aria-label="Đang làm: 20 trên 520 đơn"
-                                >3,85%</progress>
-
-                            </div>
-
-                            <div class="report-progress-row">
-
-                                <div class="report-progress-label">
-                                    <span>Sẵn sàng</span>
-                                    <strong>25 đơn - 4,81%</strong>
-                                </div>
-
-                                <progress
-                                    class="report-progress progress-ready"
-                                    value="25"
-                                    max="520"
-                                    aria-label="Sẵn sàng: 25 trên 520 đơn"
-                                >4,81%</progress>
-
-                            </div>
-
-                            <div class="report-progress-row">
-
-                                <div class="report-progress-label">
-                                    <span>Đã nhận</span>
-                                    <strong>450 đơn - 86,54%</strong>
-                                </div>
-
-                                <progress
-                                    class="report-progress progress-completed"
-                                    value="450"
-                                    max="520"
-                                    aria-label="Đã nhận: 450 trên 520 đơn"
-                                >86,54%</progress>
-
-                            </div>
-
-                            <div class="report-progress-row">
-
-                                <div class="report-progress-label">
-                                    <span>Đã hủy</span>
-                                    <strong>10 đơn - 1,92%</strong>
-                                </div>
-
-                                <progress
-                                    class="report-progress progress-cancelled"
-                                    value="10"
-                                    max="520"
-                                    aria-label="Đã hủy: 10 trên 520 đơn"
-                                >1,92%</progress>
-
-                            </div>
-
-                        </div>
-
-                        <!-- Bảng trạng thái đơn hàng -->
-                        <div class="admin-table-scroll"
-                             role="region"
-                             aria-label="Bảng trạng thái đơn hàng"
-                             tabindex="0">
-
-                            <table class="admin-table order-report-table">
-
-                                <caption>
-                                    Số lượng đơn hàng theo trạng thái minh họa
-                                </caption>
-
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Trạng thái</th>
-                                        <th scope="col">Số lượng</th>
-                                        <th scope="col">Tỷ lệ</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-
-                                    <tr>
-                                        <td>
-                                            <span class="status status-new">
-                                                Mới
-                                            </span>
-                                        </td>
-                                        <td>15</td>
-                                        <td>2,88%</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>
-                                            <span class="status status-preparing">
-                                                Đang làm
-                                            </span>
-                                        </td>
-                                        <td>20</td>
-                                        <td>3,85%</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>
-                                            <span class="status status-ready">
-                                                Sẵn sàng
-                                            </span>
-                                        </td>
-                                        <td>25</td>
-                                        <td>4,81%</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>
-                                            <span class="status status-completed">
-                                                Đã nhận
-                                            </span>
-                                        </td>
-                                        <td>450</td>
-                                        <td>86,54%</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>
-                                            <span class="status status-cancelled">
-                                                Đã hủy
-                                            </span>
-                                        </td>
-                                        <td>10</td>
-                                        <td>1,92%</td>
-                                    </tr>
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </section>
+    <div class="admin-table-scroll" tabindex="0"
+         role="region" aria-label="Đơn hàng theo trạng thái">
+        <table class="admin-table">
+            <caption>Đơn hàng theo trạng thái</caption>
+            <thead><tr><th scope="col">Trạng thái</th><th scope="col">Số lượng</th><th scope="col">Tỷ lệ</th></tr></thead>
+            <tbody id="report-order-body">
+                <tr>
+                    <td colspan="3">Đang tải...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </section>
 
                     <!-- Phương thức thanh toán -->
-                    <section class="payment-report admin-panel">
 
-                        <h2 class="section-title">
-                            Thống kê phương thức thanh toán
-                        </h2>
+<section class="payment-report admin-panel" id="report-section-payments">
+    <h2 class="section-title">Phương thức thanh toán</h2>
 
-                        <!-- Biểu đồ tròn bằng CSS -->
-                        <figure class="payment-chart">
+    <figure class="payment-chart">
+        <div class="payment-donut" id="report-payment-donut"
+             role="img" aria-label="Đang tải dữ liệu">
+            <div class="payment-donut-center">
+                <strong id="report-payment-total">—</strong>
+                <span>Giao dịch</span>
+            </div>
+        </div>
 
-                            <div class="payment-donut"
-                                 role="img"
-                                 aria-label="Tiền mặt 60 phần trăm, MoMo Sandbox 40 phần trăm">
+        <figcaption class="payment-chart-legend">
+            <div class="payment-legend-item">
+                <span class="legend-dot legend-cash"></span>
+                <span>Tiền mặt</span>
+                <strong id="report-cash-percent">—</strong>
+            </div>
+            <div class="payment-legend-item">
+                <span class="legend-dot legend-momo"></span>
+                <span>MoMo</span>
+                <strong id="report-momo-percent">—</strong>
+            </div>
+        </figcaption>
+    </figure>
 
-                                <div class="payment-donut-center">
-                                    <strong>500</strong>
-                                    <span>Giao dịch</span>
-                                </div>
-
-                            </div>
-
-                            <figcaption class="payment-chart-legend">
-
-                                <div class="payment-legend-item">
-
-                                    <span class="legend-dot legend-cash"
-                                          aria-hidden="true"></span>
-
-                                    <span>Tiền mặt</span>
-
-                                    <strong>60%</strong>
-
-                                </div>
-
-                                <div class="payment-legend-item">
-
-                                    <span class="legend-dot legend-momo"
-                                          aria-hidden="true"></span>
-
-                                    <span>MoMo Sandbox</span>
-
-                                    <strong>40%</strong>
-
-                                </div>
-
-                            </figcaption>
-
-                        </figure>
-
-                        <!-- Bảng phương thức thanh toán -->
-                        <div class="admin-table-scroll"
-                             role="region"
-                             aria-label="Bảng phương thức thanh toán"
-                             tabindex="0">
-
-                            <table class="admin-table payment-report-table">
-
-                                <caption>
-                                    Số lượng giao dịch theo phương thức minh họa
-                                </caption>
-
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Phương thức</th>
-                                        <th scope="col">Số giao dịch</th>
-                                        <th scope="col">Tỷ lệ</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    <tr>
-                                        <td class="report-cash">Tiền mặt</td>
-                                        <td>300</td>
-                                        <td>60%</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td class="report-momo">MoMo Sandbox</td>
-                                        <td>200</td>
-                                        <td>40%</td>
-                                    </tr>
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </section>
+    <div class="admin-table-scroll" tabindex="0"
+         role="region" aria-label="Giao dịch thành công theo phương thức">
+        <table class="admin-table">
+            <caption>Giao dịch thành công theo phương thức</caption>
+            <thead><tr><th scope="col">Phương thức</th><th scope="col">Số giao dịch</th><th scope="col">Tỷ lệ</th><th scope="col">Số tiền</th></tr></thead>
+            <tbody id="report-payment-body">
+                <tr>
+                    <td colspan="4">Đang tải...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </section>
 
                 </div>
 
                 <!-- Thống kê món ăn -->
-                <section class="dish-report admin-panel">
 
-                    <h2 class="section-title">
-                        Thống kê món ăn được đặt nhiều
-                    </h2>
+<section class="dish-report admin-panel" id="report-section-dishes">
+    <h2 class="section-title">Món ăn bán chạy</h2>
+    <p>Số lượng món trong các đơn hoàn thành được tạo trong kỳ.</p>
+    <div class="dish-report-grid" id="report-dish-cards"></div>
 
-                    <div class="dish-report-grid">
+    <div class="admin-table-scroll" tabindex="0"
+         role="region" aria-label="Danh sách món ăn bán chạy">
+        <table class="admin-table">
+            <caption>Danh sách món ăn bán chạy</caption>
+            <thead><tr><th scope="col">Thứ hạng</th><th scope="col">Tên món</th><th scope="col">Số lượng</th><th scope="col">Giá trị món</th></tr></thead>
+            <tbody id="report-dish-body">
+                <tr>
+                    <td colspan="4">Đang tải...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </section>
 
-                        <article class="dish-ranking-card">
 
-                            <span class="dish-rank rank-first">01</span>
+<section class="admin-panel" id="report-section-fulfillment">
+    <h2 class="section-title">Hình thức nhận món</h2>
+    <div id="report-fulfillment-chart"></div>
 
-                            <h3>Cơm gà</h3>
-
-                            <p class="dish-order-number">180 lượt đặt</p>
-
-                            <p class="admin-price">8.100.000đ</p>
-
-                        </article>
-
-                        <article class="dish-ranking-card">
-
-                            <span class="dish-rank">02</span>
-
-                            <h3>Bún bò</h3>
-
-                            <p class="dish-order-number">145 lượt đặt</p>
-
-                            <p class="admin-price">7.250.000đ</p>
-
-                        </article>
-
-                        <article class="dish-ranking-card">
-
-                            <span class="dish-rank">03</span>
-
-                            <h3>Cơm sườn</h3>
-
-                            <p class="dish-order-number">120 lượt đặt</p>
-
-                            <p class="admin-price">6.000.000đ</p>
-
-                        </article>
-
-                        <article class="dish-ranking-card">
-
-                            <span class="dish-rank">04</span>
-
-                            <h3>Mì xào</h3>
-
-                            <p class="dish-order-number">75 lượt đặt</p>
-
-                            <p class="admin-price">3.000.000đ</p>
-
-                        </article>
-
-                    </div>
-
-                    <div class="admin-table-scroll"
-                         role="region"
-                         aria-label="Bảng thống kê món ăn được đặt nhiều"
-                         tabindex="0">
-
-                        <table class="admin-table dish-report-table">
-
-                            <caption>
-                                Danh sách món ăn minh họa theo số lượt đặt
-                            </caption>
-
-                            <thead>
-                                <tr>
-                                    <th scope="col">Thứ hạng</th>
-                                    <th scope="col">Tên món</th>
-                                    <th scope="col">Số lượt đặt</th>
-                                    <th scope="col">Doanh thu</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Cơm gà</td>
-                                    <td>180</td>
-                                    <td class="admin-price">8.100.000đ</td>
-                                </tr>
-
-                                <tr>
-                                    <td>2</td>
-                                    <td>Bún bò</td>
-                                    <td>145</td>
-                                    <td class="admin-price">7.250.000đ</td>
-                                </tr>
-
-                                <tr>
-                                    <td>3</td>
-                                    <td>Cơm sườn</td>
-                                    <td>120</td>
-                                    <td class="admin-price">6.000.000đ</td>
-                                </tr>
-
-                                <tr>
-                                    <td>4</td>
-                                    <td>Mì xào</td>
-                                    <td>75</td>
-                                    <td class="admin-price">3.000.000đ</td>
-                                </tr>
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </section>
-
-                <!-- Nguyên tắc tổng hợp báo cáo -->
+    <div class="admin-table-scroll" tabindex="0"
+         role="region" aria-label="Đơn hàng theo hình thức nhận">
+        <table class="admin-table">
+            <caption>Đơn hàng theo hình thức nhận</caption>
+            <thead><tr><th scope="col">Hình thức</th><th scope="col">Số đơn</th><th scope="col">Tỷ lệ</th></tr></thead>
+            <tbody id="report-fulfillment-body">
+                <tr>
+                    <td colspan="3">Đang tải...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </section><!-- Nguyên tắc tổng hợp báo cáo -->
                 <section class="statistics-notes admin-notice">
-
-                    <h2>Nguyên tắc tổng hợp báo cáo</h2>
-
-                    <ul>
-                        <li>
-                            Doanh thu cần được tính dựa trên các giao dịch
-                            đã xác nhận thành công.
-                        </li>
-
-                        <li>
-                            Không tính đơn hàng đã hủy vào số đơn hoàn thành.
-                        </li>
-
-                        <li>
-                            Giao dịch hoàn tiền cần được ghi nhận riêng
-                            và xử lý trong báo cáo doanh thu.
-                        </li>
-
-                        <li>
-                            Thống kê món ăn dựa trên số lượng thực tế
-                            được đặt trong các đơn hàng.
-                        </li>
-
-                        <li>
-                            Các bộ lọc thời gian phải áp dụng thống nhất
-                            cho những dữ liệu thuộc cùng báo cáo.
-                        </li>
-
-                        <li>
-                            Chỉ quản trị viên được phép truy cập chức năng
-                            thống kê và báo cáo.
-                        </li>
-                    </ul>
-
-                </section>
+        <h2>Nguyên tắc tổng hợp báo cáo</h2>
+        <ul>
+            <li>Doanh thu tính theo ngày thanh toán thành công.</li>
+            <li>Đơn hàng tính theo ngày tạo và trạng thái hiện tại.</li>
+            <li>Giá trị đơn trung bình tính theo đơn hoàn thành.</li>
+            <li>Món bán chạy tính theo số lượng trong đơn hoàn thành.</li>
+            <li>Báo cáo sử dụng múi giờ Việt Nam.</li>
+            <li>MoMo và hoàn tiền chưa được triển khai.</li>
+            <li>Chỉ quản trị viên được truy cập báo cáo.</li>
+        </ul>
+    </section>
 
             </div>
         </section>
 
 @endsection
+
+
+@push('scripts')
+<script src="{{ asset('js/22-quan-tri-thong-ke.js') }}" defer></script>
+@endpush

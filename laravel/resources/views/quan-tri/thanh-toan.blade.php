@@ -1,7 +1,7 @@
 @extends('layouts.quan-tri')
 
 @section('title', 'Quản lý thanh toán | CampusBite')
-@section('description', 'Quản lý giao dịch thanh toán tiền mặt và MoMo Sandbox trong hệ thống CampusBite.')
+@section('description', 'Theo dõi và đối chiếu giao dịch thanh toán trong hệ thống CampusBite.')
 @section('body-class', 'admin-page admin-payment-page')
 
 @section('content')
@@ -31,27 +31,27 @@
 
                         <article class="statistic-card statistic-total">
                             <h3>Tổng giao dịch</h3>
-                            <p class="statistic-number">120</p>
+                            <p class="statistic-number" id="payment-stat-total">—</p>
                         </article>
 
                         <article class="statistic-card statistic-products">
-                            <h3>Đã thanh toán</h3>
-                            <p class="statistic-number">85</p>
+                            <h3>Giao dịch thành công</h3>
+                            <p class="statistic-number" id="payment-stat-success">—</p>
                         </article>
 
                         <article class="statistic-card statistic-processing">
-                            <h3>Đang chờ</h3>
-                            <p class="statistic-number">15</p>
+                            <h3>Giao dịch đang chờ</h3>
+                            <p class="statistic-number" id="payment-stat-pending">—</p>
                         </article>
 
                         <article class="statistic-card statistic-failed">
-                            <h3>Thất bại</h3>
-                            <p class="statistic-number">12</p>
+                            <h3>Đơn chưa thanh toán</h3>
+                            <p class="statistic-number" id="payment-stat-unpaid">—</p>
                         </article>
 
-                        <article class="statistic-card statistic-refunded">
-                            <h3>Đã hoàn tiền</h3>
-                            <p class="statistic-number">8</p>
+                        <article class="statistic-card statistic-products">
+                            <h3>Tổng tiền đã thu</h3>
+                            <p class="statistic-number" id="payment-stat-amount">—</p>
                         </article>
 
                     </div>
@@ -88,13 +88,11 @@
                                 MoMo Sandbox
                             </p>
 
-                            <h3>Ví điện tử MoMo Sandbox</h3>
-
-                            <p>
-                                Khách hàng thực hiện thanh toán thông qua môi trường
-                                thử nghiệm của MoMo. Hệ thống kiểm tra kết quả giao dịch
-                                trước khi ghi nhận thanh toán thành công.
-                            </p>
+                            <h3>MoMo Sandbox - Chưa kích hoạt</h3>
+    <p>
+        Phương thức thanh toán trực tuyến dự kiến.
+        Hiện hệ thống chỉ hỗ trợ thanh toán tiền mặt.
+    </p>
 
                         </div>
 
@@ -137,7 +135,7 @@
                             <select id="payment-method" name="method">
 
                                 <option value="">Tất cả phương thức</option>
-                                <option value="cash">Tiền mặt</option>
+                                <option value="tien_mat">Tiền mặt</option>
                                 <option value="momo">MoMo Sandbox</option>
 
                             </select>
@@ -153,10 +151,10 @@
                             <select id="transaction-status" name="status">
 
                                 <option value="">Tất cả trạng thái</option>
-                                <option value="pending">Đang chờ</option>
-                                <option value="success">Thành công</option>
-                                <option value="failed">Thất bại</option>
-                                <option value="refunded">Đã hoàn tiền</option>
+                                <option value="cho_thanh_toan">Đang chờ</option>
+                                <option value="thanh_cong">Thành công</option>
+
+
 
                             </select>
 
@@ -189,6 +187,7 @@
 
                 <!-- Danh sách giao dịch -->
                 <section class="payment-list-section admin-panel">
+        <p id="payment-message" role="status"></p>
 
                     <h2 class="section-title">
                         Danh sách giao dịch
@@ -202,7 +201,7 @@
                         <table class="admin-table payment-list-table">
 
                             <caption>
-                                Danh sách giao dịch thanh toán minh họa
+                                Danh sách giao dịch thanh toán
                             </caption>
 
                             <thead>
@@ -214,120 +213,40 @@
                                     <th scope="col">Số tiền</th>
                                     <th scope="col">Trạng thái</th>
                                     <th scope="col">Thời gian</th>
+    <th scope="col">Chi tiết</th>
                                 </tr>
                             </thead>
 
-                            <tbody>
-
-                                <!-- Giao dịch 01 -->
-                                <tr>
-                                    <td class="transaction-code">GD001</td>
-                                    <td>UM001</td>
-                                    <td>Nguyễn Văn A</td>
-
-                                    <td>
-                                        <span class="payment-method-tag tag-cash">
-                                            Tiền mặt
-                                        </span>
-                                    </td>
-
-                                    <td class="admin-price">53.000đ</td>
-
-                                    <td>
-                                        <span class="status status-preparing">
-                                            Đang chờ
-                                        </span>
-                                    </td>
-
-                                    <td class="transaction-time">
-                                        30/11/2026 07:00
-                                    </td>
-                                </tr>
-
-                                <!-- Giao dịch 02 -->
-                                <tr>
-                                    <td class="transaction-code">GD002</td>
-                                    <td>UM002</td>
-                                    <td>Trần Thị B</td>
-
-                                    <td>
-                                        <span class="payment-method-tag tag-momo">
-                                            MoMo Sandbox
-                                        </span>
-                                    </td>
-
-                                    <td class="admin-price">75.000đ</td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Thành công
-                                        </span>
-                                    </td>
-
-                                    <td class="transaction-time">
-                                        30/11/2026 07:10
-                                    </td>
-                                </tr>
-
-                                <!-- Giao dịch 03 -->
-                                <tr>
-                                    <td class="transaction-code">GD003</td>
-                                    <td>UM003</td>
-                                    <td>Lê Văn C</td>
-
-                                    <td>
-                                        <span class="payment-method-tag tag-momo">
-                                            MoMo Sandbox
-                                        </span>
-                                    </td>
-
-                                    <td class="admin-price">45.000đ</td>
-
-                                    <td>
-                                        <span class="status status-cancelled">
-                                            Thất bại
-                                        </span>
-                                    </td>
-
-                                    <td class="transaction-time">
-                                        30/11/2026 07:15
-                                    </td>
-                                </tr>
-
-                                <!-- Giao dịch 04 -->
-                                <tr>
-                                    <td class="transaction-code">GD004</td>
-                                    <td>UM004</td>
-                                    <td>Phạm Thị D</td>
-
-                                    <td>
-                                        <span class="payment-method-tag tag-momo">
-                                            MoMo Sandbox
-                                        </span>
-                                    </td>
-
-                                    <td class="admin-price">62.000đ</td>
-
-                                    <td>
-                                        <span class="status status-completed">
-                                            Đã hoàn tiền
-                                        </span>
-                                    </td>
-
-                                    <td class="transaction-time">
-                                        30/11/2026 07:20
-                                    </td>
-                                </tr>
-
-                            </tbody>
+                            <tbody id="payment-table-body">
+        <tr>
+            <td colspan="8">Đang tải dữ liệu...</td>
+        </tr>
+    </tbody>
 
                         </table>
+    <div id="payment-pagination"
+         class="form-actions"></div>
 
                     </div>
 
                 </section>
 
-                <!-- Quy trình xử lý thanh toán -->
+                <!-- Chi tiet giao dich -->
+    <section class="admin-panel"
+             id="payment-detail-section">
+
+        <h2 class="section-title">
+            Chi tiết giao dịch và đối chiếu
+        </h2>
+
+        <div id="payment-detail-content"
+             aria-live="polite">
+            <p>Chọn một giao dịch để xem chi tiết.</p>
+        </div>
+
+    </section>
+
+    <!-- Quy trình xử lý thanh toán -->
                 <section class="payment-detail-section">
 
                     <h2 class="section-title">
@@ -369,7 +288,8 @@
                         <!-- Quy trình MoMo -->
                         <article class="payment-process-card process-momo">
 
-                            <h3>2. Thanh toán bằng MoMo Sandbox</h3>
+                            <h3>2. MoMo Sandbox - Quy trình dự kiến</h3>
+    <p>Chưa triển khai trong phiên bản hiện tại.</p>
 
                             <ol class="payment-process-list">
 
@@ -409,6 +329,11 @@
                 <section class="payment-business-rules admin-notice">
 
                     <h2>Quy tắc nghiệp vụ thanh toán</h2>
+    <p>
+        Các quy tắc thanh toán trực tuyến và hoàn tiền
+        dưới đây thuộc thiết kế dự kiến,
+        chưa được kích hoạt.
+    </p>
 
                     <ul>
 
@@ -466,3 +391,8 @@
         </section>
 
 @endsection
+
+
+@push('scripts')
+<script src="{{ asset('js/20-quan-tri-thanh-toan.js') }}" defer></script>
+@endpush

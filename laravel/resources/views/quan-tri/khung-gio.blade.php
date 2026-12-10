@@ -37,7 +37,7 @@
 
                             <h3>Tổng khung giờ</h3>
 
-                            <p class="statistic-number">40</p>
+                            <p class="statistic-number" id="slot-stat-total">—</p>
 
                         </article>
 
@@ -45,7 +45,7 @@
 
                             <h3>Khung giờ đang mở</h3>
 
-                            <p class="statistic-number">32</p>
+                            <p class="statistic-number" id="slot-stat-open">—</p>
 
                         </article>
 
@@ -53,7 +53,7 @@
 
                             <h3>Khung giờ đã đầy</h3>
 
-                            <p class="statistic-number">5</p>
+                            <p class="statistic-number" id="slot-stat-full">—</p>
 
                         </article>
 
@@ -61,9 +61,14 @@
 
                             <h3>Khung giờ tạm đóng</h3>
 
-                            <p class="statistic-number">3</p>
+                            <p class="statistic-number" id="slot-stat-closed">—</p>
 
                         </article>
+
+    <article class="statistic-card statistic-closed">
+        <h3>Khung giờ đã qua</h3>
+        <p class="statistic-number" id="slot-stat-past">—</p>
+    </article>
 
                     </div>
 
@@ -72,11 +77,9 @@
                 <!-- Biểu mẫu tạo khung giờ -->
                 <section class="slot-form-section admin-panel">
 
-                    <h2 class="section-title">
-                        Tạo khung giờ mới
-                    </h2>
+                    <h2 class="section-title" id="slot-form-title">Tạo khung giờ mới</h2>
 
-                    <form action="#" method="post" class="admin-form">
+                    <form action="#" method="post" class="admin-form" id="slot-create-form">
 
                         <fieldset>
 
@@ -175,21 +178,7 @@
 
                                 </div>
 
-                                <div class="form-group slot-note-group">
 
-                                    <label for="slot-note">
-                                        Ghi chú
-                                    </label>
-
-                                    <textarea
-                                        id="slot-note"
-                                        name="note"
-                                        rows="3"
-                                        maxlength="500"
-                                        placeholder="Nhập ghi chú nếu có"
-                                    ></textarea>
-
-                                </div>
 
                             </div>
 
@@ -199,10 +188,10 @@
                                 chung một sức chứa.
                             </p>
 
-                            <div class="form-actions">
+                            <div id="slot-message" role="status"></div>
+    <div class="form-actions">
 
-                                <button type="submit"
-                                        class="button button-primary">
+                                <button type="submit" id="slot-submit" class="button button-primary">
 
                                     Tạo khung giờ
 
@@ -210,7 +199,11 @@
 
                             </div>
 
-                        </fieldset>
+                        <button type="button"
+        id="slot-cancel"
+        class="button button-secondary"
+        hidden>Hủy chỉnh sửa</button>
+    </fieldset>
 
                     </form>
 
@@ -258,7 +251,8 @@
                                     Đang mở
                                 </option>
 
-                                <option value="full">
+                                <option value="past">Đã qua</option>
+    <option value="full">
                                     Đã đầy
                                 </option>
 
@@ -288,7 +282,7 @@
                         <table class="admin-table">
 
                             <caption>
-                                Khung giờ phục vụ minh họa ngày 30/11/2026
+                                Danh sách khung giờ nhận món
                             </caption>
 
                             <thead>
@@ -299,198 +293,18 @@
                                     <th scope="col">Đã đặt</th>
                                     <th scope="col">Còn lại</th>
                                     <th scope="col">Trạng thái</th>
+    <th scope="col">Thao tác</th>
                                 </tr>
                             </thead>
 
-                            <tbody>
-
-                                <!-- Khung giờ 01 -->
-                                <tr>
-                                    <td>KG001</td>
-
-                                    <td class="slot-time">
-                                        07:00 - 07:15
-                                    </td>
-
-                                    <td class="slot-count">20</td>
-
-                                    <td>
-                                        <div class="slot-usage">
-
-                                            <span>12/20</span>
-
-                                            <progress
-                                                class="capacity-progress capacity-open"
-                                                value="12"
-                                                max="20"
-                                                aria-label="Đã đặt 12 trên 20 chỗ"
-                                            >
-                                                12/20
-                                            </progress>
-
-                                        </div>
-                                    </td>
-
-                                    <td class="slot-remaining">8</td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đang mở
-                                        </span>
-                                    </td>
-                                </tr>
-
-                                <!-- Khung giờ 02 -->
-                                <tr>
-                                    <td>KG002</td>
-
-                                    <td class="slot-time">
-                                        07:15 - 07:30
-                                    </td>
-
-                                    <td class="slot-count">20</td>
-
-                                    <td>
-                                        <div class="slot-usage">
-
-                                            <span>20/20</span>
-
-                                            <progress
-                                                class="capacity-progress capacity-full"
-                                                value="20"
-                                                max="20"
-                                                aria-label="Đã đặt 20 trên 20 chỗ"
-                                            >
-                                                20/20
-                                            </progress>
-
-                                        </div>
-                                    </td>
-
-                                    <td class="slot-remaining slot-zero">
-                                        0
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-preparing">
-                                            Đã đầy
-                                        </span>
-                                    </td>
-                                </tr>
-
-                                <!-- Khung giờ 03 -->
-                                <tr>
-                                    <td>KG003</td>
-
-                                    <td class="slot-time">
-                                        07:30 - 07:45
-                                    </td>
-
-                                    <td class="slot-count">25</td>
-
-                                    <td>
-                                        <div class="slot-usage">
-
-                                            <span>15/25</span>
-
-                                            <progress
-                                                class="capacity-progress capacity-open"
-                                                value="15"
-                                                max="25"
-                                                aria-label="Đã đặt 15 trên 25 chỗ"
-                                            >
-                                                15/25
-                                            </progress>
-
-                                        </div>
-                                    </td>
-
-                                    <td class="slot-remaining">10</td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đang mở
-                                        </span>
-                                    </td>
-                                </tr>
-
-                                <!-- Khung giờ 04 -->
-                                <tr>
-                                    <td>KG004</td>
-
-                                    <td class="slot-time">
-                                        07:45 - 08:00
-                                    </td>
-
-                                    <td class="slot-count">20</td>
-
-                                    <td>
-                                        <div class="slot-usage">
-
-                                            <span>0/20</span>
-
-                                            <progress
-                                                class="capacity-progress capacity-open"
-                                                value="0"
-                                                max="20"
-                                                aria-label="Đã đặt 0 trên 20 chỗ"
-                                            >
-                                                0/20
-                                            </progress>
-
-                                        </div>
-                                    </td>
-
-                                    <td class="slot-remaining">20</td>
-
-                                    <td>
-                                        <span class="status status-ready">
-                                            Đang mở
-                                        </span>
-                                    </td>
-                                </tr>
-
-                                <!-- Khung giờ 05 -->
-                                <tr>
-                                    <td>KG005</td>
-
-                                    <td class="slot-time">
-                                        08:00 - 08:15
-                                    </td>
-
-                                    <td class="slot-count">20</td>
-
-                                    <td>
-                                        <div class="slot-usage">
-
-                                            <span>0/20</span>
-
-                                            <progress
-                                                class="capacity-progress capacity-closed"
-                                                value="0"
-                                                max="20"
-                                                aria-label="Đã đặt 0 trên 20 chỗ"
-                                            >
-                                                0/20
-                                            </progress>
-
-                                        </div>
-                                    </td>
-
-                                    <td class="slot-remaining slot-zero">
-                                        0
-                                    </td>
-
-                                    <td>
-                                        <span class="status status-cancelled">
-                                            Tạm đóng
-                                        </span>
-                                    </td>
-                                </tr>
-
-                            </tbody>
+                            <tbody id="slot-table-body">
+        <tr>
+            <td colspan="7">Đang tải dữ liệu...</td>
+        </tr>
+    </tbody>
 
                         </table>
+    <div id="slot-pagination" class="form-actions"></div>
 
                     </div>
 
@@ -612,3 +426,8 @@
         </section>
 
 @endsection
+
+
+@push('scripts')
+<script src="{{ asset('js/18-quan-tri-khung-gio.js') }}" defer></script>
+@endpush
