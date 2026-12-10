@@ -340,6 +340,201 @@ class QuanTriSuatNhanService
         }
     }
 
+
+        // HT03 - Tao khung gio hang loat trong 7 ngay
+        public function taoHangLoat(array $duLieu): array
+        {
+            $muiGio = 'Asia/Ho_Chi_Minh';
+
+            // Chuyen gio thanh so phut trong ngay
+            $doiPhut = function (string $gio): int {
+                [$h, $m] = array_map(
+                    'intval',
+                    explode(':', $gio)
+                );
+
+                return $h * 60 + $m;
+            };
+
+            $phutBatDau = $doiPhut(
+                $duLieu['gio_bat_dau']
+            );
+
+            $phutKetThuc = $doiPhut(
+                $duLieu['gio_ket_thuc']
+            );
+
+            $thoiLuong = $phutKetThuc - $phutBatDau;
+
+            if (
+                $thoiLuong < 15
+                || $thoiLuong % 15 !== 0
+                || $phutBatDau % 15 !== 0
+                || $phutKetThuc % 15 !== 0
+            ) {
+                throw ValidationException::withMessages([
+                    'gio_ket_thuc' => [
+                        'Khoảng giờ phải chia được thành các khung 15 phút và nằm đúng mốc 15 phút.'
+                    ]
+                ]);
+            }
+
+            $soNgay = 7;
+
+            $soKhungMoiNgay = intdiv(
+                $thoiLuong,
+                15
+            );
+
+            $tongDuKien =
+                $soNgay * $soKhungMoiNgay;
+
+            try {
+                return DB::transaction(function () use (
+                    $duLieu,
+                    $muiGio,
+                    $soNgay,
+                    $soKhungMoiNgay,
+                    $tongDuKien
+                ) {
+                    // Dung chung co che khoa cua quan tri
+                    $this->khoaQuanTri();
+
+                    $ngayBatDau = now($muiGio)
+                        ->addDay()
+                        ->startOfDay();
+
+                    $ngayKetThuc = $ngayBatDau
+                        ->copy()
+                        ->addDays($soNgay - 1);
+
+                    $soDaTao = 0;
+                    $soBoQua = 0;
+
+                    $chiTiet = [];
+
+                    for ($i = 0; $i < $soNgay; $i++) {
+                        $ngay = $ngayBatDau
+                            ->copy()
+                            ->addDays($i)
+                            ->toDateString();
+
+                        $batDauNgay = Carbon::parse(
+                            $ngay . ' '
+                            . $duLieu['gio_bat_dau'],
+                            $muiGio
+                        );
+
+                        $daTaoTrongNgay = 0;
+                        $boQuaTrongNgay = 0;
+
+                        for (
+                            $j = 0;
+                            $j < $soKhungMoiNgay;
+                            $j++
+                        ) {
+                            $batDau = $batDauNgay
+                                ->copy()
+                                ->addMinutes($j * 15);
+
+                            $ketThuc = $batDau
+                                ->copy()
+                                ->addMinutes(15);
+
+                            $gioBatDau =
+                                $batDau->format('H:i:s');
+
+                            $gioKetThuc =
+                                $ketThuc->format('H:i:s');
+
+                            // Kiem tra khung gio trung hoac chong lan
+                            $trung = SuatNhan::where(
+                                'ngay_nhan',
+                                $ngay
+                            )->where(
+                                'gio_bat_dau',
+                                '<',
+                                $gioKetThuc
+                            )->where(
+                                'gio_ket_thuc',
+                                '>',
+                                $gioBatDau
+                            )->lockForUpdate()->first();
+
+                            if ($trung) {
+                                $soBoQua++;
+                                $boQuaTrongNgay++;
+
+                                continue;
+                            }
+
+                            SuatNhan::create([
+                                'ngay_nhan' => $ngay,
+
+                                'gio_bat_dau' =>
+                                    $gioBatDau,
+
+                                'gio_ket_thuc' =>
+                                    $gioKetThuc,
+
+                                'so_don_toi_da' =>
+                                    (int) $duLieu[
+                                        'so_don_toi_da'
+                                    ],
+
+                                'so_don_da_dat' => 0,
+
+                                'trang_thai' =>
+                                    $duLieu['trang_thai']
+                            ]);
+
+                            $soDaTao++;
+                            $daTaoTrongNgay++;
+                        }
+
+                        $chiTiet[] = [
+                            'ngay_nhan' => $ngay,
+
+                            'so_da_tao' =>
+                                $daTaoTrongNgay,
+
+                            'so_bo_qua' =>
+                                $boQuaTrongNgay
+                        ];
+                    }
+
+                    return [
+                        'tu_ngay' =>
+                            $ngayBatDau->toDateString(),
+
+                        'den_ngay' =>
+                            $ngayKetThuc->toDateString(),
+
+                        'so_ngay' => $soNgay,
+
+                        'so_khung_moi_ngay' =>
+                            $soKhungMoiNgay,
+
+                        'tong_du_kien' =>
+                            $tongDuKien,
+
+                        'so_da_tao' => $soDaTao,
+
+                        'so_bo_qua' => $soBoQua,
+
+                        'chi_tiet' => $chiTiet
+                    ];
+                }, 3);
+
+            } catch (UniqueConstraintViolationException $e) {
+                throw ValidationException::withMessages([
+                    'gio_bat_dau' => [
+                        'Dữ liệu khung giờ vừa thay đổi. Vui lòng tải lại và thử lại.'
+                    ]
+                ]);
+            }
+        }
+
     // 12. Cap nhat khung gio
     public function capNhat(
         int $id,

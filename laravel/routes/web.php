@@ -39,6 +39,47 @@ Route::get('/api/nguoi-dung', [
     'nguoiDung'
 ]);
 
+
+// HT03 - API doi mat khau ca nhan
+Route::post('/api/doi-mat-khau', [
+    AuthController::class,
+    'doiMatKhau'
+])->middleware('throttle:5,15')
+  ->block(30, 10);
+
+// HT03 - Trang doi mat khau
+Route::get('/doi-mat-khau.html', function (
+    \Illuminate\Http\Request $request
+) {
+    $user = $request->user();
+
+    if (!$user) {
+        return redirect('/dang-nhap.html')
+            ->header('Cache-Control', 'no-store');
+    }
+
+    $vaiTro = $user->vaiTro?->ma_vai_tro;
+
+    if (
+        $user->trang_thai !== 'hoat_dong'
+        || !in_array(
+            $vaiTro,
+            ['customer', 'kitchen', 'admin'],
+            true
+        )
+    ) {
+        abort(403);
+    }
+
+    return response()
+        ->view('khach-hang.doi-mat-khau', [
+            'vaiTro' => $vaiTro,
+            'trangHienTai' => 'doi-mat-khau'
+        ])
+        ->header('Cache-Control', 'no-store, private');
+
+})->name('doi-mat-khau');
+
 // ===================================
 // API THỰC ĐƠN
 // ===================================
@@ -525,6 +566,12 @@ Route::prefix('api/admin')
             \App\Http\Controllers\QuanTri\SuatNhanController::class,
             'them'
         ])->middleware('throttle:30,1');
+
+        // HT03 - Tao khung gio hang loat
+        Route::post('/suat-nhan/tao-hang-loat', [
+            \App\Http\Controllers\QuanTri\SuatNhanController::class,
+            'taoHangLoat'
+        ])->middleware('throttle:5,1');
 
         Route::put('/suat-nhan/{id}', [
             \App\Http\Controllers\QuanTri\SuatNhanController::class,

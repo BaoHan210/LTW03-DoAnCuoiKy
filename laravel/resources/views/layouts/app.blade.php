@@ -26,6 +26,8 @@
     @endif
 
     <main>
+        @include('partials.doi-mat-khau-link')
+
         @yield('content')
     </main>
 

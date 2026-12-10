@@ -653,6 +653,236 @@ document.addEventListener('DOMContentLoaded', () => {
         thongBao('');
     });
 
+
+        // HT03 - Tao khung gio hang loat
+        const bulkForm = el('slot-bulk-form');
+
+        if (bulkForm) {
+
+            const bulkNut = el('bulk-submit');
+
+            const bulkMessage = el('bulk-message');
+
+            let dangTaoHangLoat = false;
+
+            function thongBaoBulk(text, success = true) {
+                bulkMessage.textContent = text;
+
+                bulkMessage.style.color = success
+                    ? '#15803d'
+                    : '#b91c1c';
+            }
+
+            function gioSangPhut(value) {
+                if (!value) return NaN;
+
+                const [h, m] = value
+                    .split(':')
+                    .map(Number);
+
+                return h * 60 + m;
+            }
+
+            function tinhSoKhung() {
+                const tu = gioSangPhut(
+                    el('bulk-start').value
+                );
+
+                const den = gioSangPhut(
+                    el('bulk-end').value
+                );
+
+                const chenhLech = den - tu;
+
+                if (
+                    !Number.isFinite(chenhLech)
+                    || chenhLech < 15
+                    || chenhLech % 15 !== 0
+                    || tu % 15 !== 0
+                    || den % 15 !== 0
+                ) {
+                    return 0;
+                }
+
+                return chenhLech / 15;
+            }
+
+            function capNhatDuKien() {
+                const soKhung = tinhSoKhung();
+
+                el('bulk-per-day').textContent =
+                    soKhung;
+
+                el('bulk-total').textContent =
+                    soKhung * 7;
+            }
+
+            [
+                'bulk-start',
+                'bulk-end'
+            ].forEach(id => {
+                el(id).addEventListener(
+                    'input',
+                    capNhatDuKien
+                );
+            });
+
+            bulkForm.addEventListener(
+                'submit',
+                async e => {
+                    e.preventDefault();
+
+                    if (
+                        dangTaoHangLoat
+                        || dangLuu
+                    ) return;
+
+                    const soKhung = tinhSoKhung();
+
+                    if (soKhung === 0) {
+                        thongBaoBulk(
+                            'Khoảng giờ phải chia được thành các khung 15 phút.',
+                            false
+                        );
+
+                        return;
+                    }
+
+                    const sucChua = Number(
+                        el('bulk-capacity').value
+                    );
+
+                    if (
+                        !Number.isInteger(sucChua)
+                        || sucChua < 1
+                        || sucChua > 500
+                    ) {
+                        thongBaoBulk(
+                            'Sức chứa phải là số nguyên từ 1 đến 500.',
+                            false
+                        );
+
+                        return;
+                    }
+
+                    if (!confirm(
+                        'Bạn có muốn tạo tối đa '
+                        + (soKhung * 7)
+                        + ' khung giờ cho 7 ngày tới không?'
+                        + '\nCác khung giờ hiện có sẽ không bị ghi đè.'
+                    )) return;
+
+                    const payload = {
+                        gio_bat_dau:
+                            el('bulk-start').value,
+
+                        gio_ket_thuc:
+                            el('bulk-end').value,
+
+                        so_don_toi_da: sucChua,
+
+                        trang_thai:
+                            el('bulk-status').value
+                    };
+
+                    dangTaoHangLoat = true;
+                    dangLuu = true;
+
+                    bulkNut.disabled = true;
+                    el('slot-submit').disabled = true;
+
+                    bulkNut.textContent =
+                        'Đang tạo khung giờ...';
+
+                    el('bulk-result').hidden = true;
+
+                    thongBaoBulk('Đang xử lý...');
+
+                    try {
+                        const k = await goiApi(
+                            'POST',
+                            API + '/tao-hang-loat',
+                            payload
+                        );
+
+                        if (!k.success) {
+                            throw new Error(layLoi(k));
+                        }
+
+                        const d = k.data;
+
+                        thongBaoBulk(k.message);
+
+                        el('bulk-period').textContent =
+                            'Từ '
+                            + dinhDangNgay(d.tu_ngay)
+                            + ' đến '
+                            + dinhDangNgay(d.den_ngay)
+                            + ' | Đã tạo: '
+                            + d.so_da_tao
+                            + ' | Bỏ qua: '
+                            + d.so_bo_qua;
+
+                        const body =
+                            el('bulk-result-body');
+
+                        body.replaceChildren();
+
+                        (d.chi_tiet || []).forEach(item => {
+                            const tr =
+                                document.createElement('tr');
+
+                            taoO(
+                                tr,
+                                dinhDangNgay(item.ngay_nhan)
+                            );
+
+                            taoO(
+                                tr,
+                                item.so_da_tao
+                            );
+
+                            taoO(
+                                tr,
+                                item.so_bo_qua
+                            );
+
+                            body.appendChild(tr);
+                        });
+
+                        el('bulk-result').hidden = false;
+
+                        el('filter-date').value = '';
+                        el('filter-status').value = '';
+
+                        await Promise.all([
+                            taiThongKe(),
+                            taiDanhSach(1)
+                        ]);
+
+                    } catch (err) {
+                        thongBaoBulk(
+                            err.message,
+                            false
+                        );
+
+                    } finally {
+                        dangTaoHangLoat = false;
+                        dangLuu = false;
+
+                        bulkNut.disabled = false;
+
+                        el('slot-submit').disabled = false;
+
+                        bulkNut.textContent =
+                            'Tạo khung giờ 7 ngày';
+                    }
+                }
+            );
+
+            capNhatDuKien();
+        }
+
     // 13. Khoi tao
     resetForm();
 

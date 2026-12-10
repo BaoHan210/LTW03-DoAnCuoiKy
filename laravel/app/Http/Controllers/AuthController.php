@@ -8,6 +8,7 @@ use App\Http\Requests\DangKyRequest;
 use App\Http\Requests\DangNhapRequest;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use App\Http\Requests\DoiMatKhauRequest;
 
 class AuthController extends Controller
 {
@@ -59,6 +60,26 @@ class AuthController extends Controller
             'data' => $this->duLieuNguoiDung($nguoiDung)
         ], 200);
     }
+
+
+        // HT03 - Doi mat khau ca nhan
+        public function doiMatKhau(
+            DoiMatKhauRequest $request
+        ): JsonResponse {
+            $this->authService->doiMatKhau(
+                $request->validated(),
+                $request
+            );
+
+            return response()->json([
+                'success' => true,
+
+                'message' =>
+                    'Đổi mật khẩu thành công. Vui lòng đăng nhập lại.',
+
+                'data' => (object) []
+            ], 200);
+        }
 
     // Đăng xuất
     public function dangXuat(

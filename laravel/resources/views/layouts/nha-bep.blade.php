@@ -29,6 +29,8 @@
     @include('partials.nha-bep.navigation')
 
     <main>
+        @include('partials.doi-mat-khau-link')
+
         @yield('content')
     </main>
 

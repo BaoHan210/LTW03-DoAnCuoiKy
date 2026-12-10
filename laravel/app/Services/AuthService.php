@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class AuthService
 {
@@ -111,6 +113,86 @@ class AuthService
 
         return Auth::user();
     }
+
+
+        // HT03 - Doi mat khau ca nhan
+        public function doiMatKhau(
+            array $duLieu,
+            Request $request
+        ): void {
+            $userId = $request->user()->getAuthIdentifier();
+
+            DB::transaction(function () use (
+                $userId,
+                $duLieu
+            ) {
+                $nguoiDung = NguoiDung::whereKey($userId)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (
+                    !$nguoiDung
+                    || $nguoiDung->trang_thai !== 'hoat_dong'
+                    || !in_array(
+                        $nguoiDung->vaiTro?->ma_vai_tro,
+                        ['customer', 'kitchen', 'admin'],
+                        true
+                    )
+                ) {
+                    throw new HttpResponseException(
+                        response()->json([
+                            'success' => false,
+                            'message' => 'Tài khoản không hoạt động.',
+                            'errors' => (object) []
+                        ], 403)
+                    );
+                }
+
+                // Kiem tra mat khau hien tai
+                if (!Hash::check(
+                    $duLieu['current_password'],
+                    $nguoiDung->getAuthPassword()
+                )) {
+                    throw ValidationException::withMessages([
+                        'current_password' => [
+                            'Mật khẩu hiện tại không chính xác.'
+                        ]
+                    ]);
+                }
+
+                // Khong cho su dung lai mat khau hien tai
+                if (Hash::check(
+                    $duLieu['password'],
+                    $nguoiDung->getAuthPassword()
+                )) {
+                    throw ValidationException::withMessages([
+                        'password' => [
+                            'Mật khẩu mới phải khác mật khẩu hiện tại.'
+                        ]
+                    ]);
+                }
+
+                // Bam mat khau moi truoc khi luu
+                $nguoiDung->mat_khau = Hash::make(
+                    $duLieu['password']
+                );
+
+                $nguoiDung->save();
+
+            }, 3);
+
+            // Huy phien hien tai va yeu cau dang nhap lai
+            $this->dangXuat($request);
+
+            // Ghi log bao mat, khong ghi mat khau
+            Log::channel('bao_mat')->info(
+                'doi_mat_khau_thanh_cong',
+                [
+                    'nguoi_dung_id' => $userId,
+                    'ip' => $request->ip()
+                ]
+            );
+        }
 
     // Đăng xuất tài khoản
     public function dangXuat(Request $request): void

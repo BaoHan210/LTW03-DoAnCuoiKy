@@ -29,6 +29,8 @@
     @include('partials.quan-tri.navigation')
 
     <main>
+        @include('partials.doi-mat-khau-link')
+
         @yield('content')
     </main>
 

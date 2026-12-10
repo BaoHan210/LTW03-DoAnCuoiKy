@@ -7,6 +7,7 @@ use App\Http\Requests\LuuSuatNhanRequest;
 use App\Services\QuanTriSuatNhanService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use App\Http\Requests\TaoSuatNhanHangLoatRequest;
 
 class SuatNhanController extends Controller
 {
@@ -92,6 +93,28 @@ class SuatNhanController extends Controller
                 ->them($request->validated())
         ], 201);
     }
+
+
+        // HT03 - POST Tao khung gio hang loat
+        public function taoHangLoat(
+            TaoSuatNhanHangLoatRequest $request
+        ): JsonResponse {
+            $ketQua = $this->suatNhanService
+                ->taoHangLoat($request->validated());
+
+            return response()->json([
+                'success' => true,
+
+                'message' =>
+                    'Tạo thành công '
+                    . $ketQua['so_da_tao']
+                    . ' khung giờ, bỏ qua '
+                    . $ketQua['so_bo_qua']
+                    . ' khung giờ đã tồn tại hoặc chồng lấn.',
+
+                'data' => $ketQua
+            ], $ketQua['so_da_tao'] > 0 ? 201 : 200);
+        }
 
     // PUT - Cap nhat khung gio
     public function capNhat(

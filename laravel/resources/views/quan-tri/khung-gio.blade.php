@@ -209,6 +209,190 @@
 
                 </section>
 
+
+                <!-- HT03 - Tao khung gio hang loat -->
+                <section class="slot-form-section admin-panel">
+
+                    <h2 class="section-title">
+                        Tạo khung giờ cho 7 ngày tới
+                    </h2>
+
+                    <p>
+                        Tự động tạo các khung giờ 15 phút,
+                        bắt đầu từ ngày mai theo giờ Việt Nam.
+                        Các khung giờ đã tồn tại hoặc chồng lấn
+                        sẽ được giữ nguyên.
+                    </p>
+
+                    <form
+                        action="{{ url('/api/admin/suat-nhan/tao-hang-loat') }}"
+                        method="post"
+                        class="admin-form"
+                        id="slot-bulk-form">
+
+                        @csrf
+
+                        <fieldset>
+
+                            <legend>Cấu hình khung giờ hàng loạt</legend>
+
+                            <div class="slot-fields-grid">
+
+                                <div class="form-group">
+
+                                    <label for="bulk-start">
+                                        Giờ bắt đầu *
+                                    </label>
+
+                                    <input
+                                        type="time"
+                                        id="bulk-start"
+                                        name="gio_bat_dau"
+                                        value="10:00"
+                                        step="900"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="bulk-end">
+                                        Giờ kết thúc *
+                                    </label>
+
+                                    <input
+                                        type="time"
+                                        id="bulk-end"
+                                        name="gio_ket_thuc"
+                                        value="14:00"
+                                        step="900"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="bulk-capacity">
+                                        Sức chứa mỗi khung *
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="bulk-capacity"
+                                        name="so_don_toi_da"
+                                        min="1"
+                                        max="500"
+                                        value="10"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="bulk-status">
+                                        Trạng thái *
+                                    </label>
+
+                                    <select
+                                        id="bulk-status"
+                                        name="trang_thai"
+                                        required>
+
+                                        <option value="mo">
+                                            Đang mở
+                                        </option>
+
+                                        <option value="dong">
+                                            Tạm đóng
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="statistics-grid">
+
+                                <article class="statistic-card">
+                                    <h3>Số ngày</h3>
+                                    <p class="statistic-number">7</p>
+                                </article>
+
+                                <article class="statistic-card">
+                                    <h3>Số khung mỗi ngày</h3>
+                                    <p class="statistic-number"
+                                    id="bulk-per-day">16</p>
+                                </article>
+
+                                <article class="statistic-card">
+                                    <h3>Tổng khung dự kiến</h3>
+                                    <p class="statistic-number"
+                                    id="bulk-total">112</p>
+                                </article>
+
+                            </div>
+
+                            <p class="form-note">
+                                Số khung được tạo thực tế có thể ít hơn
+                                nếu đã có khung giờ trùng hoặc chồng lấn.
+                            </p>
+
+                            <p id="bulk-message"
+                            role="status"
+                            aria-live="polite"></p>
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="submit"
+                                    id="bulk-submit"
+                                    class="button button-primary">
+
+                                    Tạo khung giờ 7 ngày
+
+                                </button>
+
+                            </div>
+
+                        </fieldset>
+
+                    </form>
+
+                    <div id="bulk-result" hidden>
+
+                        <h3>Kết quả tạo khung giờ</h3>
+
+                        <p id="bulk-period"></p>
+
+                        <div class="admin-table-scroll"
+                            role="region"
+                            tabindex="0"
+                            aria-label="Kết quả tạo khung giờ hàng loạt">
+
+                            <table class="admin-table">
+
+                                <caption>
+                                    Kết quả theo từng ngày
+                                </caption>
+
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Ngày</th>
+                                        <th scope="col">Đã tạo</th>
+                                        <th scope="col">Bỏ qua</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="bulk-result-body"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
                 <!-- Danh sách khung giờ -->
                 <section class="slot-list-section admin-panel">
 
