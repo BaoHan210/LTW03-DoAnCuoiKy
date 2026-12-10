@@ -28,7 +28,13 @@ class DonHangService
         $nguoiDung = $request->user();
 
         // Chưa kích hoạt MoMo
-        if ($duLieu['phuong_thuc_thanh_toan'] === 'momo') {
+        if (
+            $duLieu['phuong_thuc_thanh_toan'] === 'momo'
+            && (
+                !config('services.momo.enabled')
+                || !app()->environment('testing')
+            )
+        ) {
             throw ValidationException::withMessages([
                 'phuong_thuc_thanh_toan' => [
                     'Thanh toán MoMo chưa được kích hoạt.'
@@ -72,6 +78,24 @@ class DonHangService
                 $tongTien += $chiTiet['thanh_tien'];
             }
 
+            // HT08 - Tinh han thanh toan noi bo
+            $hanThanhToan = null;
+
+            if ($duLieu['phuong_thuc_thanh_toan'] === 'momo') {
+                $gioNhan = \Carbon\CarbonImmutable::parse(
+                    $suatNhan->ngay_nhan->format('Y-m-d')
+                    . ' ' . $suatNhan->gio_bat_dau,
+                    'Asia/Ho_Chi_Minh'
+                );
+
+                $hanThanhToan = app(
+                    ChinhSachThanhToanService::class
+                )->hanThanhToan(
+                    now()->toImmutable(),
+                    $gioNhan
+                )->setTimezone(config('app.timezone'));
+            }
+
             // Tạo mã đơn hàng
             $maDon = 'CB-'
                 . now('Asia/Ho_Chi_Minh')->format('Ymd')
@@ -104,7 +128,7 @@ class DonHangService
                 'trang_thai_thanh_toan' =>
                     'chua_thanh_toan',
 
-                'han_thanh_toan' => null,
+                'han_thanh_toan' => $hanThanhToan,
 
                 'trang_thai' => 'moi'
             ]);
@@ -162,6 +186,12 @@ class DonHangService
 
             // Giữ một suất trong khung giờ
             $suatNhan->increment('so_don_da_dat');
+
+            // HT08 - Tao ban ghi thanh toan trong Transaction
+            if ($don->phuong_thuc_thanh_toan === 'momo') {
+                app(ThanhToanSandboxService::class)
+                    ->taoYeuCauNoiBo($don->id);
+            }
 
             // Trả thông tin đơn hàng
             return $don->load([

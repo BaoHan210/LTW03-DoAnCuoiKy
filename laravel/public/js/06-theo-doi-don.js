@@ -26,6 +26,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       const d = k.data;
+
+      const sandboxPending = document.getElementById(
+        'cho-thanh-toan-sandbox'
+      );
+
+      if (sandboxPending) {
+        sandboxPending.hidden = !(
+          d.phuong_thuc_thanh_toan === 'momo'
+          && d.trang_thai_thanh_toan === 'chua_thanh_toan'
+          && d.trang_thai !== 'da_huy'
+        );
+      }
       error.hidden = true;
       if (card.dataset.trangThai !== d.trang_thai) {
         card.dataset.trangThai = d.trang_thai;

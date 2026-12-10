@@ -78,6 +78,28 @@
             </section>
             <section class="payment-information">
                 <h3>Thông tin thanh toán</h3>
+
+                @if($don['phuong_thuc_thanh_toan'] === 'momo')
+                    <div id="khu-vuc-thanh-toan-sandbox">
+                        <p><strong>MoMo Sandbox</strong></p>
+
+                        <p>Hạn thanh toán:
+                            {{ $ngay($don['han_thanh_toan']) }}
+                        </p>
+
+                        <p id="ghi-chu-sandbox">
+                            Đây là giao dịch thử nghiệm.
+                            Không sử dụng tiền thật.
+                        </p>
+
+                        <p id="cho-thanh-toan-sandbox"
+                           role="status"
+                           @if($don['trang_thai_thanh_toan'] !== 'chua_thanh_toan' || $don['trang_thai'] === 'da_huy') hidden @endif>
+                            Đơn đang chờ xác nhận thanh toán.
+                            Cổng thanh toán chưa được kết nối.
+                        </p>
+                    </div>
+                @endif
                 <dl>
                     <div><dt>Phương thức</dt><dd>{{ $don['phuong_thuc_thanh_toan']==='tien_mat' ? 'Tiền mặt' : 'MoMo' }}</dd></div>
                     <div><dt>Trạng thái thanh toán</dt><dd><span class="status {{ $don['trang_thai_thanh_toan']==='da_thanh_toan' ? 'status-ready' : 'status-new' }}" id="trang-thai-thanh-toan" data-value="{{ $don['trang_thai_thanh_toan'] }}">{{ ['da_thanh_toan'=>'Đã thanh toán','chua_thanh_toan'=>'Chưa thanh toán'][$don['trang_thai_thanh_toan']] ?? $don['trang_thai_thanh_toan'] }}</span></dd></div>

@@ -215,4 +215,285 @@ class GioHangDatHangWebTest extends TestCase
         $this->assertSame(1,$s->fresh()->so_don_da_dat);
         $this->assertDatabaseMissing('don_hang',['nguoi_dung_id'=>$u2->id]);
     }
+
+    public function test_ht08_tao_don_momo_noi_bo(): void
+    {
+        config(['services.momo.enabled' => true]);
+
+        $u = $this->khach();
+        $s = $this->suat();
+        $d = $this->gio();
+
+        $item = app(GioHangService::class)->tinhDong($d);
+
+        $data = $this->payload($s);
+        $data['phuong_thuc_thanh_toan'] = 'momo';
+        $data['tong_tien'] = 1;
+
+        $this->actingAs($u)
+            ->postJson('/api/don-hang', $data)
+            ->assertCreated();
+
+        $don = DonHang::where(
+            'nguoi_dung_id', $u->id
+        )->sole();
+
+        $this->assertSame(
+            'momo',
+            $don->phuong_thuc_thanh_toan
+        );
+
+        $this->assertSame(
+            'chua_thanh_toan',
+            $don->trang_thai_thanh_toan
+        );
+
+        $this->assertSame(
+            (int) $item['thanh_tien'],
+            $don->tong_tien
+        );
+
+        $this->assertNotNull($don->han_thanh_toan);
+
+        $this->assertSame(
+            1,
+            $s->fresh()->so_don_da_dat
+        );
+
+        $gd = $don->thanhToan()->sole();
+
+        $this->assertSame(
+            $don->tong_tien,
+            $gd->so_tien
+        );
+
+        $this->assertSame(
+            'cho_thanh_toan',
+            $gd->trang_thai
+        );
+
+        $this->assertSame(
+            1,
+            $don->thanhToan()->count()
+        );
+    }
+
+    public function test_ht08_hien_thi_sandbox(): void
+    {
+        config(['services.momo.enabled' => true]);
+
+        $u = $this->khach();
+        $slot = $this->suat();
+        $this->gio();
+
+        $this->actingAs($u)
+            ->get('/dat-hang.html')
+            ->assertOk()
+            ->assertSee('id="pay-momo"', false);
+    }
+
+    public function test_ht08_an_sandbox_khi_tat(): void
+    {
+        config(['services.momo.enabled' => false]);
+
+        $u = $this->khach();
+        $this->gio();
+
+        $this->actingAs($u)
+            ->get('/dat-hang.html')
+            ->assertOk()
+            ->assertDontSee('id="pay-momo"', false);
+    }
+
+    public function test_ht08_theo_doi_thanh_toan_va_quyen_so_huu(): void
+    {
+        config(['services.momo.enabled' => true]);
+
+        $u = $this->khach();
+        $slot = $this->suat();
+        $this->gio();
+
+        $data = $this->payload($slot);
+        $data['phuong_thuc_thanh_toan'] = 'momo';
+
+        $this->actingAs($u)
+            ->postJson('/api/don-hang', $data)
+            ->assertCreated();
+
+        $don = DonHang::where('nguoi_dung_id', $u->id)
+            ->sole();
+
+        $this->get('/theo-doi-don.html?id='.$don->id)
+            ->assertOk()
+            ->assertSee('MoMo Sandbox')
+            ->assertSee('Hạn thanh toán')
+            ->assertSee('Đơn đang chờ xác nhận thanh toán');
+
+        $this->getJson('/api/don-hang/'.$don->id.'/thanh-toan')
+            ->assertOk()
+            ->assertJsonPath(
+                'data.trang_thai_thanh_toan',
+                'chua_thanh_toan'
+            );
+
+        $nguoiKhac = $this->khach();
+
+        $this->actingAs($nguoiKhac)
+            ->getJson('/api/don-hang/'.$don->id.'/thanh-toan')
+            ->assertNotFound();
+    }
+
+    public function test_ht08_rollback_khi_tao_giao_dich_loi(): void
+    {
+        config(['services.momo.enabled' => true]);
+
+        $u = $this->khach();
+        $slot = $this->suat();
+        $d = $this->gio();
+
+        $class = 'App@Services@ThanhToanSandboxService';
+        $class = str_replace('@', chr(92), $class);
+
+        $errorClass = 'Illuminate@Validation@ValidationException';
+        $errorClass = str_replace('@', chr(92), $errorClass);
+
+        $this->mock($class, function ($mock) use ($errorClass) {
+            $mock->shouldReceive('taoYeuCauNoiBo')
+                ->once()
+                ->andThrow($errorClass::withMessages([
+                    'thanh_toan' => ['Test rollback']
+                ]));
+        });
+
+        $data = $this->payload($slot);
+        $data['phuong_thuc_thanh_toan'] = 'momo';
+
+        $this->actingAs($u)
+            ->postJson('/api/don-hang', $data)
+            ->assertUnprocessable();
+
+        $this->assertDatabaseMissing('don_hang', [
+            'nguoi_dung_id' => $u->id
+        ]);
+
+        $this->assertSame(
+            0,
+            $slot->fresh()->so_don_da_dat
+        );
+
+        $this->assertNotNull(
+            session('gio_hang.'.$d['id'])
+        );
+    }
+
+    private function taoDonSandboxHT08(): DonHang
+    {
+        config(['services.momo.enabled' => true]);
+
+        $u = $this->khach();
+        $slot = $this->suat();
+        $this->gio();
+
+        $data = $this->payload($slot);
+        $data['phuong_thuc_thanh_toan'] = 'momo';
+
+        $this->actingAs($u)
+            ->postJson('/api/don-hang', $data)
+            ->assertCreated();
+
+        return DonHang::where(
+            'nguoi_dung_id', $u->id
+        )->sole();
+    }
+
+    public function test_ht08_bep_khong_nhan_don_chua_thanh_toan(): void
+    {
+        $don = $this->taoDonSandboxHT08();
+
+        $bep = $this->khach('kitchen');
+
+        $this->actingAs($bep)
+            ->getJson('/api/bep/don-hang')
+            ->assertOk()
+            ->assertDontSee($don->ma_don);
+
+        $this->assertSame(
+            'chua_thanh_toan',
+            $don->fresh()->trang_thai_thanh_toan
+        );
+    }
+
+    public function test_ht08_bep_khong_xac_nhan_tien_mat_cho_momo(): void
+    {
+        $don = $this->taoDonSandboxHT08();
+
+        $bep = $this->khach('kitchen');
+
+        $response = $this->actingAs($bep)
+            ->postJson(
+                '/api/bep/don-hang/'.$don->id.'/xac-nhan-thanh-toan'
+            );
+
+        $this->assertContains(
+            $response->status(),
+            [403, 404, 409, 422]
+        );
+
+        $this->assertSame(
+            'chua_thanh_toan',
+            $don->fresh()->trang_thai_thanh_toan
+        );
+
+        $this->assertSame(
+            1,
+            $don->thanhToan()->count()
+        );
+    }
+
+    public function test_ht08_admin_xem_duoc_giao_dich_cho(): void
+    {
+        $don = $this->taoDonSandboxHT08();
+
+        $gd = $don->thanhToan()->sole();
+
+        $admin = $this->khach('admin');
+
+        $this->actingAs($admin)
+            ->getJson('/api/admin/thanh-toan/'.$gd->id)
+            ->assertOk()
+            ->assertSee('cho_thanh_toan');
+    }
+
+    public function test_ht08_khach_khong_xem_api_thanh_toan_admin(): void
+    {
+        $don = $this->taoDonSandboxHT08();
+
+        $gd = $don->thanhToan()->sole();
+
+        $this->getJson('/api/admin/thanh-toan/'.$gd->id)
+            ->assertForbidden();
+    }
+
+    public function test_ht08_khong_huy_don_momo_tuy_tien(): void
+    {
+        $don = $this->taoDonSandboxHT08();
+
+        $this->postJson('/api/don-hang/'.$don->id.'/huy')
+            ->assertUnprocessable();
+
+        $this->assertSame(
+            'moi',
+            $don->fresh()->trang_thai
+        );
+
+        $this->assertSame(
+            'chua_thanh_toan',
+            $don->fresh()->trang_thai_thanh_toan
+        );
+
+        $this->assertSame(
+            1,
+            $don->suatNhan()->first()->so_don_da_dat
+        );
+    }
 }

@@ -70,10 +70,14 @@ class GioHangWebController extends Controller
             $don = $this->don->taoDon($request, $request->validated());
         } catch (ValidationException $e) {
             return redirect('/dat-hang.html', 303)->withErrors($e->errors())
-                ->withInput($request->only(['suat_nhan_id', 'hinh_thuc_nhan', 'vi_tri_giao', 'ghi_chu']));
+                ->withInput($request->only(['suat_nhan_id', 'hinh_thuc_nhan', 'vi_tri_giao', 'ghi_chu', 'phuong_thuc_thanh_toan']));
         }
         return redirect('/theo-doi-don.html?' . http_build_query(['ma_don' => $don['ma_don']]), 303)
             ->with('thong_bao', 'Đặt hàng thành công. Mã đơn: ' . $don['ma_don'] . '. Tổng tiền: '
-                . number_format((int) $don['tong_tien'], 0, ',', '.') . ' đ. Thanh toán tiền mặt khi nhận món.');
+                . number_format((int) $don['tong_tien'], 0, ',', '.') . ' đ. ' . (
+                    $don['phuong_thuc_thanh_toan'] === 'momo'
+                    ? 'Đơn đang chờ thanh toán thử nghiệm.'
+                    : 'Thanh toán tiền mặt khi nhận món.'
+                ));
     }
 }

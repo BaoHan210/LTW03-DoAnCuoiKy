@@ -190,7 +190,39 @@
 
                     </fieldset>
 
-                    <fieldset><legend>5. Thanh toán</legend><input type="hidden" name="phuong_thuc_thanh_toan" value="tien_mat"><p>Tiền mặt khi nhận món. MoMo chưa được kích hoạt.</p></fieldset>
+                    <fieldset class="checkout-method">
+    <legend>5. Thanh toán</legend>
+
+    <div class="form-group receiving-option">
+        <input type="radio"
+               id="pay-cash"
+               name="phuong_thuc_thanh_toan"
+               value="tien_mat"
+               checked required>
+        <label for="pay-cash">
+            Tiền mặt khi nhận món
+        </label>
+    </div>
+
+    @if(config('services.momo.enabled') && app()->environment('testing'))
+        <div class="form-group receiving-option">
+            <input type="radio"
+                   id="pay-momo"
+                   name="phuong_thuc_thanh_toan"
+                   value="momo">
+            <label for="pay-momo">
+                MoMo Sandbox - Kiểm thử nội bộ
+            </label>
+        </div>
+        <p class="form-note">
+            Không phát sinh giao dịch tiền thật.
+        </p>
+    @else
+        <p class="form-note">
+            MoMo Sandbox chưa được kích hoạt.
+        </p>
+    @endif
+</fieldset>
 <!-- 6. Tóm tắt đơn hàng -->
                     <section class="checkout-summary">
 

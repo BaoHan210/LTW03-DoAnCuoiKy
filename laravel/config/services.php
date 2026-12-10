@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+
+    // HT08 - Moi truong thanh toan thu nghiem
+    'momo' => [
+        'enabled' => env('MOMO_ENABLED', false),
+        'environment' => 'sandbox',
+        'payment_timeout_minutes' => 10,
+    ],
+
 ];
