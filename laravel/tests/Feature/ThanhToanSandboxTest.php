@@ -225,4 +225,284 @@ class ThanhToanSandboxTest extends TestCase
             $this->kiemTraDoiSoat(['amount' => '60000'])
         );
     }
+
+    private function xuLyKetQuaHT08(
+        ThanhToan $gd,
+        array $changes = [],
+        bool $saiChuKy = false
+    ): ThanhToan {
+        $data = array_merge([
+            'orderId' => $gd->ma_don_momo,
+            'requestId' => $gd->ma_yeu_cau,
+            'amount' => $gd->so_tien,
+            'transId' => 'TEST-'.Str::uuid(),
+            'resultCode' => 0
+        ], $changes);
+
+        $payload = json_encode($data, JSON_THROW_ON_ERROR);
+        $key = 'internal-test-only';
+
+        $signature = $saiChuKy
+            ? str_repeat('0', 64)
+            : hash_hmac('sha256', $payload, $key);
+
+        $class = str_replace(
+            '@', chr(92),
+            'App@Services@KetQuaThanhToanSandboxService'
+        );
+
+        return app($class)->xuLyKiemThu(
+            $payload, $signature, $key
+        );
+    }
+
+    public function test_ht08_xac_nhan_thanh_cong(): void
+    {
+        $don = $this->taoDon();
+        $gd = $this->service()->taoYeuCauNoiBo($don->id);
+
+        $kq = $this->xuLyKetQuaHT08($gd);
+
+        $this->assertSame('thanh_cong', $kq->trang_thai);
+        $this->assertNotEmpty($kq->ma_giao_dich_momo);
+        $this->assertNotNull($kq->thoi_gian_thanh_toan);
+
+        $this->assertSame(
+            'da_thanh_toan',
+            $don->fresh()->trang_thai_thanh_toan
+        );
+    }
+
+    public function test_ht08_ket_qua_lap_lai_khong_ghi_trung(): void
+    {
+        $don = $this->taoDon();
+        $gd = $this->service()->taoYeuCauNoiBo($don->id);
+
+        $data = ['transId' => 'TEST-'.Str::uuid()];
+
+        $a = $this->xuLyKetQuaHT08($gd, $data);
+        $b = $this->xuLyKetQuaHT08($gd, $data);
+
+        $this->assertSame($a->id, $b->id);
+        $this->assertSame(
+            1, $don->thanhToan()->count()
+        );
+
+        $this->assertSame(
+            $a->thoi_gian_thanh_toan->timestamp,
+            $b->thoi_gian_thanh_toan->timestamp
+        );
+    }
+
+    private function kiemTraTuChoiHT08(
+        array $changes = [],
+        bool $saiChuKy = false,
+        bool $hetHan = false
+    ): void {
+        $don = $this->taoDon();
+        $gd = $this->service()->taoYeuCauNoiBo($don->id);
+
+        if ($hetHan) {
+            $don->update([
+                'han_thanh_toan' => now()->subMinute()
+            ]);
+        }
+
+        try {
+            $this->xuLyKetQuaHT08($gd, $changes, $saiChuKy);
+            $this->fail('Phai tu choi giao dich.');
+        } catch (ValidationException $e) {
+            $this->assertSame(
+                'chua_thanh_toan',
+                $don->fresh()->trang_thai_thanh_toan
+            );
+
+            $this->assertSame(
+                'cho_thanh_toan',
+                $gd->fresh()->trang_thai
+            );
+
+            $this->assertNull(
+                $gd->fresh()->ma_giao_dich_momo
+            );
+        }
+    }
+
+    public function test_ht08_ket_qua_sai_chu_ky(): void
+    {
+        $this->kiemTraTuChoiHT08([], true);
+    }
+
+    public function test_ht08_ket_qua_sai_so_tien(): void
+    {
+        $this->kiemTraTuChoiHT08(['amount' => 1000]);
+    }
+
+    public function test_ht08_ket_qua_sai_request(): void
+    {
+        $this->kiemTraTuChoiHT08(['requestId' => 'INVALID']);
+    }
+
+    public function test_ht08_ket_qua_that_bai(): void
+    {
+        $this->kiemTraTuChoiHT08(['resultCode' => 1]);
+    }
+
+    public function test_ht08_ket_qua_sau_khi_het_han(): void
+    {
+        $this->kiemTraTuChoiHT08([], false, true);
+    }
+
+    public function test_ht08_khong_dung_trung_ma_giao_dich(): void
+    {
+        $don1 = $this->taoDon();
+        $gd1 = $this->service()->taoYeuCauNoiBo($don1->id);
+
+        $data = ['transId' => 'TEST-'.Str::uuid()];
+
+        $this->xuLyKetQuaHT08($gd1, $data);
+
+        $don2 = $this->taoDon();
+        $gd2 = $this->service()->taoYeuCauNoiBo($don2->id);
+
+        try {
+            $this->xuLyKetQuaHT08($gd2, $data);
+            $this->fail('Khong duoc dung trung ma giao dich.');
+        } catch (ValidationException $e) {
+            $this->assertSame(
+                'cho_thanh_toan', $gd2->fresh()->trang_thai
+            );
+
+            $this->assertSame(
+                'chua_thanh_toan',
+                $don2->fresh()->trang_thai_thanh_toan
+            );
+        }
+    }
+
+    private function serviceHetHanHT08()
+    {
+        $class = str_replace(
+            '@', chr(92),
+            'App@Services@HetHanThanhToanSandboxService'
+        );
+
+        return app($class);
+    }
+
+    private function taoDonChoHetHanHT08(): array
+    {
+        $don = $this->taoDon();
+        $gd = $this->service()->taoYeuCauNoiBo($don->id);
+
+        $slot = $don->suatNhan()->firstOrFail();
+
+        $slot->update([
+            'so_don_toi_da' => max(2, $slot->so_don_toi_da),
+            'so_don_da_dat' => 1
+        ]);
+
+        return [$don, $gd, $slot];
+    }
+
+    public function test_ht08_het_han_hoan_tra_suc_chua(): void
+    {
+        [$don, $gd, $slot] = $this->taoDonChoHetHanHT08();
+
+        $don->update([
+            'han_thanh_toan' => now()->subMinute()
+        ]);
+
+        $this->assertTrue(
+            $this->serviceHetHanHT08()->xuLyKiemThu($don->id)
+        );
+
+        $this->assertSame(
+            'da_huy', $don->fresh()->trang_thai
+        );
+
+        $this->assertSame(
+            'het_han', $gd->fresh()->trang_thai
+        );
+
+        $this->assertSame(
+            0, $slot->fresh()->so_don_da_dat
+        );
+
+        $this->assertSame(
+            1, $don->lichSuTrangThai()
+                ->where('trang_thai_moi', 'da_huy')->count()
+        );
+    }
+
+    public function test_ht08_khong_hoan_tra_suc_chua_hai_lan(): void
+    {
+        [$don, $gd, $slot] = $this->taoDonChoHetHanHT08();
+
+        $don->update([
+            'han_thanh_toan' => now()->subMinute()
+        ]);
+
+        $service = $this->serviceHetHanHT08();
+
+        $this->assertTrue($service->xuLyKiemThu($don->id));
+        $this->assertFalse($service->xuLyKiemThu($don->id));
+
+        $this->assertSame(
+            0, $slot->fresh()->so_don_da_dat
+        );
+
+        $this->assertSame(
+            1, $don->lichSuTrangThai()
+                ->where('trang_thai_moi', 'da_huy')->count()
+        );
+    }
+
+    public function test_ht08_khong_huy_don_chua_het_han(): void
+    {
+        [$don, $gd, $slot] = $this->taoDonChoHetHanHT08();
+
+        $this->assertFalse(
+            $this->serviceHetHanHT08()->xuLyKiemThu($don->id)
+        );
+
+        $this->assertSame('moi', $don->fresh()->trang_thai);
+        $this->assertSame(1, $slot->fresh()->so_don_da_dat);
+    }
+
+    public function test_ht08_khong_huy_don_da_thanh_toan(): void
+    {
+        [$don, $gd, $slot] = $this->taoDonChoHetHanHT08();
+
+        $this->xuLyKetQuaHT08($gd);
+
+        $don->update([
+            'han_thanh_toan' => now()->subMinute()
+        ]);
+
+        $this->assertFalse(
+            $this->serviceHetHanHT08()->xuLyKiemThu($don->id)
+        );
+
+        $this->assertSame(
+            'da_thanh_toan',
+            $don->fresh()->trang_thai_thanh_toan
+        );
+
+        $this->assertSame(1, $slot->fresh()->so_don_da_dat);
+    }
+
+    public function test_ht08_khong_huy_don_tien_mat(): void
+    {
+        $don = $this->taoDon([
+            'phuong_thuc_thanh_toan' => 'tien_mat',
+            'han_thanh_toan' => now()->subMinute()
+        ]);
+
+        $this->assertFalse(
+            $this->serviceHetHanHT08()->xuLyKiemThu($don->id)
+        );
+
+        $this->assertSame('moi', $don->fresh()->trang_thai);
+    }
 }
