@@ -1,5 +1,7 @@
 @extends('layouts.quan-tri')
 
+@section('can-bieu-do', '1')
+
 @section('title', 'Thống kê và báo cáo | CampusBite')
 @section('description', 'Thống kê doanh thu, đơn hàng và hoạt động kinh doanh của hệ thống CampusBite.')
 @section('body-class', 'admin-page admin-statistics-page')

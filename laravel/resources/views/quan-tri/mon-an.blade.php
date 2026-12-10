@@ -473,5 +473,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/13-quan-tri-mon-an-c6.js') }}"></script>
+<script src="{{ asset('js/13-quan-tri-mon-an-c6.js') }}" defer></script>
 @endpush

@@ -7,14 +7,14 @@
 @section('body-class', 'cart-page')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
 
 
-    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.min.css') }}">
 @endpush
 
     @section('content')
@@ -61,7 +61,7 @@
                     <p>Tùy chọn: {{ implode(', ', array_column($item['tuy_chon'], 'ten')) ?: 'Không có' }}</p>
                     <p>Ghi chú: {{ $item['ghi_chu'] ?: 'Không có' }}</p>
                     <form method="post" action="{{ route('ht04.gio.cap-nhat', ['id' => $item['id']]) }}" class="quantity-control">
-                        @csrf
+                        @include('partials.csrf-field')
                         @method('PUT')
                         <label>Số lượng <input name="so_luong" type="number" min="1" max="20" step="1" value="{{ $item['so_luong'] }}" required></label>
                         <button type="submit" class="button button-secondary">Cập nhật</button>

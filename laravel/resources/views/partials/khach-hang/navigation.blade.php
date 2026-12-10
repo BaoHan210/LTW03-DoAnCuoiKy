@@ -39,7 +39,7 @@
             <li>
                 @auth
                     <form method="post" action="{{ route('ht04.auth.dang-xuat') }}">
-                        @csrf
+                        @include('partials.csrf-field')
                         <button type="submit" class="button button-secondary">Đăng xuất</button>
                     </form>
                 @else

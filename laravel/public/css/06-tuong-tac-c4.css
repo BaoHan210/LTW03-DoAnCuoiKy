@@ -119,3 +119,59 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+/* HT06-G - Click-to-load video */
+
+.campusbite-video-player {
+    width: 100%;
+    max-width: 800px;
+    margin: 16px auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #245C43;
+}
+
+.campusbite-video-play {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+    border: 0;
+    color: #ffffff;
+    background: #245C43;
+    cursor: pointer;
+    text-align: center;
+    font: inherit;
+}
+
+.campusbite-video-play:hover {
+    background: #184A34;
+}
+
+.campusbite-video-play:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -6px;
+}
+
+.campusbite-play-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #245C43;
+    font-size: 24px;
+}
+
+.campusbite-video-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    margin: 0;
+}

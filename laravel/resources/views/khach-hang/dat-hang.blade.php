@@ -7,12 +7,12 @@
 @section('body-class', 'checkout-page')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.min.css') }}">
 @endpush
 
     @section('content')
@@ -32,7 +32,7 @@
 
                 <form action="{{ route('ht04.dat-hang.tao') }}" method="post"
       class="checkout-form" id="form-dat-hang">
-                    @csrf
+                    @include('partials.csrf-field')
 
                     <!-- 1. Thông tin người đặt hàng -->
                     <fieldset class="checkout-customer">

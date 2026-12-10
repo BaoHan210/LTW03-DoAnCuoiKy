@@ -13,13 +13,15 @@
           href="{{ asset('images/logo.svg') }}">
 
     <!-- CSS dùng chung -->
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('css/09-quan-tri-chart.css') }}">
+    @hasSection('can-bieu-do')
+        <link rel="stylesheet" href="{{ asset('css/09-quan-tri-chart.min.css') }}">
+    @endif
     @stack('styles')
 </head>
 
@@ -39,15 +41,17 @@
     @include('partials.quan-tri.footer')
 
     <!-- JavaScript dùng chung -->
-    <script src="{{ asset('js/01-tien-ich.js') }}"></script>
-    <script src="{{ asset('js/02-api.js') }}"></script>
+    <script src="{{ asset('js/01-tien-ich.js') }}" defer></script>
+    <script src="{{ asset('js/02-api.js') }}" defer></script>
 
-    <script src="{{ asset('vendor/chartjs/chart.umd.min.js') }}"></script>
+    @hasSection('can-bieu-do')
+        <script src="{{ asset('vendor/chartjs/chart.umd.min.js') }}" defer></script>
 
-    <script src="{{ asset('js/24-quan-tri-chart.js') }}"></script>
+        <script src="{{ asset('js/24-quan-tri-chart.js') }}" defer></script>
+    @endif
     @stack('scripts')
 
-    <script src="{{ asset('js/15-quan-tri-c7.js') }}"></script>
+    <script src="{{ asset('js/15-quan-tri-c7.js') }}" defer></script>
 
 </body>
 </html>

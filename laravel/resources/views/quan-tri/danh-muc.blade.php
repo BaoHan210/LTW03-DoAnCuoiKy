@@ -391,5 +391,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/12-quan-tri-danh-muc-c6.js') }}"></script>
+    <script src="{{ asset('js/12-quan-tri-danh-muc-c6.js') }}" defer></script>
 @endpush

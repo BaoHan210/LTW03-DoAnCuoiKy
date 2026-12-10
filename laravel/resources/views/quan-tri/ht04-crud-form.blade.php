@@ -7,7 +7,7 @@
 <section class="container"><h1>{{ $id?'Chỉnh sửa':'Thêm' }} {{ $dm?'danh mục':'món ăn' }}</h1>
 <a href="{{ route('ht04.crud.list',['loai'=>$loai]) }}">Quay lại danh sách</a>
 <section class="admin-panel"><form method="post" class="admin-form" action="{{ $id?route($base.'update',['id'=>$id]):route($base.'create') }}">
-@csrf
+@include('partials.csrf-field')
 @if($id) @method('PUT') @endif
 @if(!$dm)<div class="form-group"><label for="ma_mon">Mã món</label><input id="ma_mon" name="ma_mon" required maxlength="50" value="{{ old('ma_mon',$item['ma_mon']??'') }}"></div>@endif
 <div class="form-group"><label for="ten">Tên</label><input id="ten" name="ten" required maxlength="{{ $dm?100:150 }}" value="{{ old('ten',$item['ten']??'') }}"></div>
@@ -35,7 +35,7 @@
 <section class="admin-panel"><h2>Hình ảnh món ăn</h2>
 @php($img=$item['hinh_anh']??'')
 @if(preg_match('~^/?(?:images/|api/anh-mon/)[A-Za-z0-9_./-]+$~',$img)&&!str_contains($img,'..'))<img width="160" src="{{ url($img) }}" alt="{{ $item['ten'] }}">@endif
-<form method="post" enctype="multipart/form-data" action="{{ route('ht04.crud.upload',['id'=>$id]) }}">@csrf<label for="hinh_anh">Ảnh JPG, PNG, WebP (tối đa 2 MB)</label><input type="file" id="hinh_anh" name="hinh_anh" accept="image/jpeg,image/png,image/webp" required><button class="button button-primary">Cập nhật ảnh</button></form></section>
+<form method="post" enctype="multipart/form-data" action="{{ route('ht04.crud.upload',['id'=>$id]) }}">@include('partials.csrf-field')<label for="hinh_anh">Ảnh JPG, PNG, WebP (tối đa 2 MB)</label><input type="file" id="hinh_anh" name="hinh_anh" accept="image/jpeg,image/png,image/webp" required><button class="button button-primary">Cập nhật ảnh</button></form></section>
 @endif
 </section>
 @endsection

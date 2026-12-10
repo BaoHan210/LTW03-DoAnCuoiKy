@@ -56,3 +56,27 @@
         height: 240px;
     }
 }
+
+/* HT06 - Responsive payment and dish charts */
+
+#report-payment-donut[hidden],
+#report-payment-chartjs[hidden] {
+    display: none !important;
+}
+
+#report-payment-chartjs,
+#report-dish-chartjs {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#report-dish-chartjs .campusbite-chart-frame {
+    height: 360px;
+}
+
+@media (max-width: 600px) {
+    #report-dish-chartjs .campusbite-chart-frame {
+        height: 320px;
+    }
+}

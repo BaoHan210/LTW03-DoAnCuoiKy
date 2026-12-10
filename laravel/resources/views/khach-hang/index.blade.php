@@ -9,17 +9,17 @@
 @section('preload')
     <link rel="preload"
           as="image"
-          href="{{ asset('images/MonAn/mon-an-noi-bat.jpg') }}"
+          href="{{ asset('images/MonAn/mon-an-noi-bat.webp') }}"
           fetchpriority="high">
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-trang-chu.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-trang-chu.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.min.css') }}">
 @endpush
 
 @section('content')
@@ -53,7 +53,7 @@
                 <figure class="hero-image">
 
                     <img
-                        src="{{ asset('images/MonAn/mon-an-noi-bat.jpg') }}"
+                        src="{{ asset('images/MonAn/mon-an-noi-bat.webp') }}"
                         alt="Phần cơm với thịt và rau ăn kèm"
                         width="600"
                         height="400"
@@ -89,7 +89,7 @@
 
                         <figure>
                             <img
-                                src="{{ asset('images/MonAn/com-ga.jpg') }}"
+                                src="{{ asset('images/MonAn/com-ga.webp') }}"
                                 alt="Cơm gà với thịt gà và rau ăn kèm"
                                 width="400"
                                 height="300"
@@ -123,7 +123,7 @@
 
                         <figure>
                             <img
-                                src="{{ asset('images/MonAn/bun-bo.jpg') }}"
+                                src="{{ asset('images/MonAn/bun-bo.webp') }}"
                                 alt="Tô bún bò với thịt bò, rau và nước dùng"
                                 width="400"
                                 height="300"
@@ -157,7 +157,7 @@
 
                         <figure>
                             <img
-                                src="{{ asset('images/MonAn/banh-mi.jpg') }}"
+                                src="{{ asset('images/MonAn/banh-mi.webp') }}"
                                 alt="Ổ bánh mì nhân thịt và rau tươi"
                                 width="400"
                                 height="300"

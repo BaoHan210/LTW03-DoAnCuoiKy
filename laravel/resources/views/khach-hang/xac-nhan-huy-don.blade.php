@@ -14,7 +14,7 @@
         <p>Tổng tiền: {{ number_format((int)$don['tong_tien'],0,',','.') }} đ</p>
         <p>Bạn có chắc muốn hủy đơn hàng này? Thao tác sẽ hoàn trả một chỗ nhận món nếu đơn vẫn đủ điều kiện hủy.</p>
         <form method="post" action="{{ route('ht04.don.huy',['id'=>$don['id']]) }}">
-            @csrf
+            @include('partials.csrf-field')
             <div class="form-actions">
                 <button type="submit" class="button button-primary">Xác nhận hủy đơn</button>
                 <a href="{{ route('ht04.don.xem',['id'=>$don['id']]) }}" class="button button-secondary">Quay lại</a>
