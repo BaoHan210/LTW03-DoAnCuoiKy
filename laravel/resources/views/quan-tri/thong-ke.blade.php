@@ -68,7 +68,8 @@
                                 <option value="orders">Đơn hàng</option>
                                 <option value="dishes">Món ăn</option>
                                 <option value="payments">Thanh toán</option>
-
+                                <option value="slots">Doanh thu theo khung giờ</option>
+                                <option value="waiting">Thời gian chờ</option>
                             </select>
 
                         </div>
@@ -146,6 +147,129 @@
     </div>
     </section>
 
+
+<!-- HT02 - Doanh thu theo khung gio -->
+<section class="admin-panel" id="report-section-slots">
+
+    <h2 class="section-title">
+        Doanh thu theo khung giờ nhận món
+    </h2>
+
+    <p>
+        Tổng hợp giao dịch thành công trong kỳ
+        theo khung giờ nhận món 15 phút.
+    </p>
+
+    <div class="statistics-grid">
+
+        <article class="statistic-card">
+            <h3>Khung giờ cao điểm</h3>
+            <p class="statistic-number"
+               id="report-peak-slot">—</p>
+        </article>
+
+        <article class="statistic-card">
+            <h3>Doanh thu khung giờ cao điểm</h3>
+            <p class="statistic-number"
+               id="report-peak-revenue">—</p>
+        </article>
+
+    </div>
+
+    <div id="report-slot-chart"></div>
+
+    <div class="admin-table-scroll"
+         tabindex="0"
+         role="region"
+         aria-label="Doanh thu theo khung giờ">
+
+        <table class="admin-table">
+
+            <caption>Doanh thu theo khung giờ</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Khung giờ</th>
+                    <th scope="col">Giao dịch thành công</th>
+                    <th scope="col">Doanh thu</th>
+                </tr>
+            </thead>
+
+            <tbody id="report-slot-body">
+                <tr>
+                    <td colspan="3">Đang tải...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+                <!-- HT02 - Thoi gian cho trung binh -->
+                <section class="admin-panel" id="report-section-waiting">
+
+                    <h2 class="section-title">
+                        Thống kê thời gian chờ
+                    </h2>
+
+                    <p>
+                        Thời gian từ lúc khách đặt hàng đến khi
+                        món lần đầu chuyển sang trạng thái sẵn sàng.
+                    </p>
+
+                    <div class="statistics-grid">
+
+                        <article class="statistic-card">
+                            <h3>Thời gian chờ trung bình</h3>
+                            <p class="statistic-number"
+                            id="report-wait-average">—</p>
+                        </article>
+
+                        <article class="statistic-card">
+                            <h3>Số đơn được thống kê</h3>
+                            <p class="statistic-number"
+                            id="report-wait-count">—</p>
+                        </article>
+
+                    </div>
+
+                    <div id="report-wait-chart"></div>
+
+                    <div class="admin-table-scroll"
+                        tabindex="0"
+                        role="region"
+                        aria-label="Thời gian chờ theo ngày">
+
+                        <table class="admin-table">
+
+                            <caption>Thời gian chờ theo ngày đặt</caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Ngày đặt</th>
+                                    <th scope="col">Số đơn</th>
+                                    <th scope="col">Thời gian chờ trung bình</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="report-wait-body">
+                                <tr>
+                                    <td colspan="3">Đang tải...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p>
+                        Không tính đơn đã hủy, đơn chưa sẵn sàng
+                        hoặc đơn có thời gian không hợp lệ.
+                    </p>
+
+                </section>
                 <!-- Thống kê đơn hàng và thanh toán -->
                 <div class="reports-grid">
 
@@ -260,6 +384,10 @@
             <li>Giá trị đơn trung bình tính theo đơn hoàn thành.</li>
             <li>Món bán chạy tính theo số lượng trong đơn hoàn thành.</li>
             <li>Báo cáo sử dụng múi giờ Việt Nam.</li>
+            <li>Doanh thu theo khung giờ được tính từ các giao dịch thành công trong kỳ.</li>
+            <li>Thời gian chờ được tính từ lúc đặt đến lúc món sẵn sàng lần đầu.</li>
+            <li>Thời gian chờ được phân nhóm theo ngày tạo đơn.</li>
+            <li>Không tính thời gian chờ của đơn đã hủy hoặc chưa sẵn sàng.</li>
             <li>MoMo và hoàn tiền chưa được triển khai.</li>
             <li>Chỉ quản trị viên được truy cập báo cáo.</li>
         </ul>

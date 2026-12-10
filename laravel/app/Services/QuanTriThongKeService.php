@@ -235,14 +235,14 @@ class QuanTriThongKeService
 
         // Giao dich thanh cong trong ky
         $thanhToan = ThanhToan::query()
-            ->where('trang_thai', 'thanh_cong')
+            ->where('thanh_toan.trang_thai', 'thanh_cong')
             ->where(
-                'thoi_gian_thanh_toan',
+                'thanh_toan.thoi_gian_thanh_toan',
                 '>=',
                 $tu
             )
             ->where(
-                'thoi_gian_thanh_toan',
+                'thanh_toan.thoi_gian_thanh_toan',
                 '<',
                 $den
             );
@@ -453,7 +453,155 @@ class QuanTriThongKeService
             ])
             ->all();
 
-        // 11. Tra ve bao cao
+        // 11. Doanh thu theo khung gio nhan mon
+        $doanhThuTheoKhungGio = (clone $thanhToan)
+            ->join(
+                'don_hang as dh',
+                'thanh_toan.don_hang_id',
+                '=',
+                'dh.id'
+            )
+            ->join(
+                'suat_nhan as sn',
+                'dh.suat_nhan_id',
+                '=',
+                'sn.id'
+            )
+            ->selectRaw(
+                'sn.gio_bat_dau,
+                 sn.gio_ket_thuc,
+                 COUNT(*) as so_giao_dich,
+                 SUM(thanh_toan.so_tien) as doanh_thu'
+            )
+            ->groupBy(
+                'sn.gio_bat_dau',
+                'sn.gio_ket_thuc'
+            )
+            ->orderBy('sn.gio_bat_dau')
+            ->orderBy('sn.gio_ket_thuc')
+            ->get()
+            ->map(fn ($item) => [
+                'gio_bat_dau' =>
+                    substr((string) $item->gio_bat_dau, 0, 5),
+
+                'gio_ket_thuc' =>
+                    substr((string) $item->gio_ket_thuc, 0, 5),
+
+                'so_giao_dich' =>
+                    (int) $item->so_giao_dich,
+
+                'doanh_thu' =>
+                    (int) $item->doanh_thu
+            ])
+            ->values();
+
+        // 12. Khung gio co doanh thu cao nhat
+        $khungGioCaoDiem = $doanhThuTheoKhungGio
+            ->sortByDesc('doanh_thu')
+            ->first();
+
+        // 13. Thoi diem san sang dau tien cua moi don
+        $lichSuSanSang = DB::table('lich_su_trang_thai')
+            ->where('trang_thai_moi', 'san_sang')
+            ->selectRaw(
+                'don_hang_id,
+                 MIN(created_at) as san_sang_luc'
+            )
+            ->groupBy('don_hang_id');
+
+        // 14. Tap don hang co thoi gian cho hop le
+        $duLieuCho = DB::table('don_hang as dh')
+            ->joinSub(
+                $lichSuSanSang,
+                'ls',
+                function ($join) {
+                    $join->on(
+                        'ls.don_hang_id',
+                        '=',
+                        'dh.id'
+                    );
+                }
+            )
+            ->where('dh.created_at', '>=', $tu)
+            ->where('dh.created_at', '<', $den)
+            ->where('dh.trang_thai', '<>', 'da_huy')
+            ->whereColumn(
+                'ls.san_sang_luc',
+                '>=',
+                'dh.created_at'
+            );
+
+        // 15. Thoi gian cho trung binh toan ky
+        $tongHopCho = (clone $duLieuCho)
+            ->selectRaw(
+                'COUNT(*) as so_don,
+                 SUM(TIMESTAMPDIFF(
+                     SECOND,
+                     dh.created_at,
+                     ls.san_sang_luc
+                 )) as tong_giay'
+            )
+            ->first();
+
+        $soDonTinhThoiGianCho =
+            (int) ($tongHopCho->so_don ?? 0);
+
+        $tongThoiGianCho =
+            (int) ($tongHopCho->tong_giay ?? 0);
+
+        $thoiGianChoTrungBinh =
+            $soDonTinhThoiGianCho > 0
+                ? round(
+                    $tongThoiGianCho
+                    / $soDonTinhThoiGianCho
+                    / 60,
+                    2
+                )
+                : null;
+
+        // 16. Thoi gian cho trung binh theo ngay dat
+        $thoiGianChoDB = (clone $duLieuCho)
+            ->selectRaw(
+                "DATE(CONVERT_TZ(
+                    dh.created_at,
+                    '+00:00',
+                    '+07:00'
+                )) as ngay,
+                COUNT(*) as so_don,
+                AVG(TIMESTAMPDIFF(
+                    SECOND,
+                    dh.created_at,
+                    ls.san_sang_luc
+                )) as trung_binh_giay"
+            )
+            ->groupBy('ngay')
+            ->orderBy('ngay')
+            ->get()
+            ->keyBy('ngay');
+
+        $thoiGianChoTheoNgay = [];
+
+        foreach ($danhSachNgay as $itemNgay) {
+            $key = $itemNgay['ngay'];
+
+            $item = $thoiGianChoDB->get($key);
+
+            $thoiGianChoTheoNgay[] = [
+                'ngay' => $key,
+
+                'so_don' =>
+                    (int) ($item?->so_don ?? 0),
+
+                'trung_binh_phut' => $item
+                    ? round(
+                        (float) $item->trung_binh_giay / 60,
+                        2
+                    )
+                    : null
+            ];
+        }
+
+        // 17. Tra ve bao cao
         return [
             'tu_ngay' => $tuNgay,
 
@@ -490,7 +638,25 @@ class QuanTriThongKeService
                 $hinhThuc,
 
             'mon_ban_chay' =>
-                $monBanChay
+                $monBanChay,
+
+            'doanh_thu_theo_khung_gio' =>
+                $doanhThuTheoKhungGio->all(),
+
+            'khung_gio_cao_diem' =>
+                $khungGioCaoDiem,
+
+            'thoi_gian_cho' => [
+                'so_don' => $soDonTinhThoiGianCho,
+
+                'tong_giay' => $tongThoiGianCho,
+
+                'trung_binh_phut' =>
+                    $thoiGianChoTrungBinh,
+
+                'theo_ngay' =>
+                    $thoiGianChoTheoNgay
+            ]
         ];
     }
 }

@@ -462,6 +462,160 @@ document.addEventListener('DOMContentLoaded', () => {
         );
     }
 
+
+    // HT02.1 - Dinh dang thoi gian cho
+    function phut(value) {
+        if (value === null || value === undefined) {
+            return 'Chưa có dữ liệu';
+        }
+
+        const n = Number(value);
+
+        if (!Number.isFinite(n) || n < 0) {
+            return 'Chưa có dữ liệu';
+        }
+
+        return n.toLocaleString('vi-VN', {
+            maximumFractionDigits: 2
+        }) + ' phút';
+    }
+
+    // HT02.2 - Dinh dang khung gio
+    function khungGio(item) {
+        if (!item) return 'Chưa có dữ liệu';
+
+        return String(item.gio_bat_dau || '')
+            .slice(0, 5) +
+            ' – ' +
+            String(item.gio_ket_thuc || '')
+            .slice(0, 5);
+    }
+
+    // HT02.3 - Bieu do thanh ngang
+    function veBieuDoNghiepVu(id, items) {
+        const box = el(id);
+
+        box.replaceChildren();
+
+        const hopLe = items.filter(item =>
+            item.value !== null &&
+            item.value !== undefined &&
+            Number.isFinite(Number(item.value)) &&
+            Number(item.value) >= 0
+        );
+
+        if (!hopLe.length) {
+            box.appendChild(
+                tao('p', 'Chưa có dữ liệu thống kê.')
+            );
+            return;
+        }
+
+        const max = Math.max(
+            1,
+            ...hopLe.map(item => Number(item.value))
+        );
+
+        hopLe.forEach(item => {
+            const row = tao(
+                'div',
+                '',
+                'report-progress-row'
+            );
+
+            const label = tao(
+                'div',
+                '',
+                'report-progress-label'
+            );
+
+            label.append(
+                tao('span', item.label),
+                tao('strong', item.display)
+            );
+
+            const bar = tao(
+                'progress',
+                '',
+                'report-progress progress-ready'
+            );
+
+            bar.max = max;
+            bar.value = Number(item.value);
+
+            bar.setAttribute(
+                'aria-label',
+                item.label + ': ' + item.display
+            );
+
+            row.append(label, bar);
+
+            box.appendChild(row);
+        });
+    }
+
+    // HT02.4 - Doanh thu theo khung gio
+    function veDoanhThuTheoKhungGio(ds, caoDiem) {
+
+        el('report-peak-slot').textContent =
+            khungGio(caoDiem);
+
+        el('report-peak-revenue').textContent =
+            caoDiem
+                ? tien(caoDiem.doanh_thu)
+                : 'Chưa có dữ liệu';
+
+        veBang(
+            'report-slot-body',
+            ds.map(item => [
+                khungGio(item),
+                so(item.so_giao_dich),
+                tien(item.doanh_thu)
+            ]),
+            3
+        );
+
+        veBieuDoNghiepVu(
+            'report-slot-chart',
+            ds.map(item => ({
+                label: khungGio(item),
+                value: item.doanh_thu,
+                display: tien(item.doanh_thu)
+            }))
+        );
+    }
+
+        // HT02.5 - Thoi gian cho trung binh
+        function veThoiGianCho(data) {
+
+            el('report-wait-average').textContent =
+                phut(data.trung_binh_phut);
+
+            el('report-wait-count').textContent =
+                so(data.so_don);
+
+            const ds = data.theo_ngay || [];
+
+            veBang(
+                'report-wait-body',
+                ds.map(item => [
+                    ngay(item.ngay),
+                    so(item.so_don),
+                    phut(item.trung_binh_phut)
+                ]),
+                3
+            );
+
+            veBieuDoNghiepVu(
+                'report-wait-chart',
+                ds.map(item => ({
+                    label: ngay(item.ngay),
+                    value: item.trung_binh_phut,
+                    display: phut(item.trung_binh_phut)
+                }))
+            );
+        }
+
     // 9. Loc loai bao cao
     function hienThiLoaiBaoCao() {
         const type = el('report-type').value;
@@ -471,7 +625,10 @@ document.addEventListener('DOMContentLoaded', () => {
             'report-section-orders': ['orders'],
             'report-section-payments': ['payments'],
             'report-section-dishes': ['dishes'],
-            'report-section-fulfillment': ['orders']
+            'report-section-fulfillment': ['orders'],
+
+            'report-section-slots': ['slots', 'revenue'],
+            'report-section-waiting': ['waiting']
         };
 
         Object.entries(sections).forEach(([id, types]) => {
@@ -551,6 +708,14 @@ document.addEventListener('DOMContentLoaded', () => {
             veHinhThuc(d.hinh_thuc_nhan_mon || []);
 
             veMonBanChay(d.mon_ban_chay || []);
+            veDoanhThuTheoKhungGio(
+                d.doanh_thu_theo_khung_gio || [],
+                d.khung_gio_cao_diem || null
+            );
+
+            veThoiGianCho(
+                d.thoi_gian_cho || {}
+            );
 
             hienThiLoaiBaoCao();
 
