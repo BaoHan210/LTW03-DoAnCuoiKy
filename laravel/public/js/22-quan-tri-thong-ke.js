@@ -143,6 +143,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Bieu do cot doanh thu
     function veDoanhThu(ds) {
+        // HT05-G: Chart.js
+        if (window.CampusBiteCharts?.render(
+            'report-revenue-chart',
+            ds.map(item => ({
+                label: ngay(item.ngay),
+                value: item.doanh_thu
+            })),
+            {
+                type: 'bar',
+                title: 'Doanh thu theo ngày',
+                format: tien
+            }
+        )) {
+            veBang(
+                'report-revenue-body',
+                ds.map(item => [
+                    ngay(item.ngay),
+                    so(item.so_giao_dich),
+                    tien(item.doanh_thu)
+                ]),
+                3
+            );
+            return;
+        }
+
+
         const box = el('report-revenue-chart');
 
         box.replaceChildren();
@@ -241,6 +267,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. Bieu do thanh ngang theo ty le
     function veTyLe(id, items) {
+        if (window.CampusBiteCharts?.render(
+            id,
+            items.map(item => ({
+                label: item.label,
+                value: item.soLuong
+            })),
+            {
+                type: 'doughnut',
+                title: id === 'report-order-chart'
+                    ? 'Trạng thái đơn hàng'
+                    : 'Hình thức nhận món',
+                format: value => so(value) + ' đơn',
+                integer: true
+            }
+        )) {
+            return;
+        }
+
+
         const box = el(id);
 
         box.replaceChildren();
@@ -360,6 +405,35 @@ document.addEventListener('DOMContentLoaded', () => {
                 : 'Không có giao dịch thành công'
         );
 
+
+        const chartId = 'report-payment-chartjs';
+
+        let chartBox = el(chartId);
+
+        if (!chartBox) {
+            chartBox = tao('div');
+            chartBox.id = chartId;
+            donut.after(chartBox);
+        }
+
+        const chartOK = window.CampusBiteCharts?.render(
+            chartId,
+            ds.map(item => ({
+                label: PAYMENT[item.cong_thanh_toan]
+                    || item.cong_thanh_toan,
+                value: item.so_luong
+            })),
+            {
+                type: 'doughnut',
+                title: 'Phương thức thanh toán',
+                format: value => so(value) + ' giao dịch',
+                integer: true
+            }
+        );
+
+        donut.hidden = Boolean(chartOK);
+        chartBox.hidden = !chartOK;
+
         veBang(
             'report-payment-body',
             ds.map(item => [
@@ -450,6 +524,30 @@ document.addEventListener('DOMContentLoaded', () => {
             box.appendChild(card);
         });
 
+
+        let chartBox = el('report-dish-chartjs');
+
+        if (!chartBox) {
+            chartBox = tao('div');
+            chartBox.id = 'report-dish-chartjs';
+            box.after(chartBox);
+        }
+
+        window.CampusBiteCharts?.render(
+            'report-dish-chartjs',
+            ds.slice(0, 10).map(item => ({
+                label: item.ten_mon,
+                value: item.so_luong
+            })),
+            {
+                type: 'bar',
+                horizontal: true,
+                title: 'Top 10 món ăn bán chạy',
+                format: value => so(value) + ' suất',
+                integer: true
+            }
+        );
+
         veBang(
             'report-dish-body',
             ds.map(item => [
@@ -493,6 +591,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // HT02.3 - Bieu do thanh ngang
     function veBieuDoNghiepVu(id, items) {
+        const isWaiting = id === 'report-wait-chart';
+
+        if (window.CampusBiteCharts?.render(
+            id,
+            items,
+            {
+                type: isWaiting ? 'line' : 'bar',
+                title: isWaiting
+                    ? 'Thời gian chờ trung bình'
+                    : 'Doanh thu theo khung giờ',
+                format: isWaiting ? phut : tien
+            }
+        )) {
+            return;
+        }
+
+
         const box = el(id);
 
         box.replaceChildren();
@@ -618,6 +733,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 9. Loc loai bao cao
     function hienThiLoaiBaoCao() {
+        window.CampusBiteCharts?.resizeAll();
+
+
         const type = el('report-type').value;
 
         const sections = {

@@ -18,7 +18,11 @@ class TaiKhoanSeeder extends Seeder
             ->where('ma_vai_tro', 'customer')
             ->value('id');
 
-        if (!$vaiTroAdmin || !$vaiTroCustomer) {
+        $vaiTroKitchen = DB::table('vai_tro')
+            ->where('ma_vai_tro', 'kitchen')
+            ->value('id');
+
+        if (!$vaiTroAdmin || !$vaiTroCustomer || !$vaiTroKitchen) {
             throw new \RuntimeException(
                 'Can chay VaiTroSeeder truoc.'
             );
@@ -66,6 +70,13 @@ class TaiKhoanSeeder extends Seeder
                 'so_dien_thoai' => '0000000006',
                 'vai_tro_id' => $vaiTroCustomer,
                 'bien_mat_khau' => 'C6_CUSTOMER_2_PASSWORD'
+            ],
+            [
+                'ho_ten' => 'Nhân viên nhà bếp',
+                'email' => 'bep@campusbite.test',
+                'so_dien_thoai' => '0000000007',
+                'vai_tro_id' => $vaiTroKitchen,
+                'bien_mat_khau' => 'C6_KITCHEN_PASSWORD'
             ],
         ];
 

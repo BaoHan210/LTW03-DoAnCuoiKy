@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
     <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
 
+    <link rel="stylesheet" href="{{ asset('css/09-quan-tri-chart.css') }}">
     @stack('styles')
 </head>
 
@@ -41,6 +42,9 @@
     <script src="{{ asset('js/01-tien-ich.js') }}"></script>
     <script src="{{ asset('js/02-api.js') }}"></script>
 
+    <script src="{{ asset('vendor/chartjs/chart.umd.min.js') }}"></script>
+
+    <script src="{{ asset('js/24-quan-tri-chart.js') }}"></script>
     @stack('scripts')
 
     <script src="{{ asset('js/15-quan-tri-c7.js') }}"></script>

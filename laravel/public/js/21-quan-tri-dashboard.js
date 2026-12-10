@@ -50,6 +50,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Bieu do thanh ngang dung HTML progress
     function veBieuDo(id, items, dinhDang, donVi = '') {
+
+        const types = {
+            'dash-order-chart': 'doughnut',
+            'dash-role-chart': 'bar',
+            'dash-revenue-chart': 'bar'
+        };
+
+        const titles = {
+            'dash-order-chart': 'Trạng thái đơn hàng',
+            'dash-role-chart': 'Tài khoản theo vai trò',
+            'dash-revenue-chart': 'Doanh thu 7 ngày gần nhất'
+        };
+
+        if (window.CampusBiteCharts?.render(id, items, {
+            type: types[id] || 'bar',
+            title: titles[id],
+            integer: id !== 'dash-revenue-chart',
+            format: value => dinhDang(value) + donVi
+        })) {
+            return;
+        }
+
+
         const box = el(id);
 
         box.replaceChildren();

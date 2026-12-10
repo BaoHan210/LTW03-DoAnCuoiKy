@@ -1,0 +1,58 @@
+.campusbite-chart-frame {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 280px;
+    margin: 12px 0;
+}
+
+.campusbite-chart-frame[hidden] {
+    display: none;
+}
+
+.campusbite-chart-frame canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.campusbite-chart-data {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.campusbite-chart-data summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.campusbite-chart-data ul {
+    padding-left: 24px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.campusbite-chart-data li {
+    padding: 3px 0;
+}
+
+#dash-order-chart,
+#dash-role-chart,
+#dash-revenue-chart,
+#report-revenue-chart,
+#report-slot-chart,
+#report-wait-chart,
+#report-order-chart,
+#report-payment-donut,
+#report-dish-cards,
+#report-fulfillment-chart {
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    .campusbite-chart-frame {
+        height: 240px;
+    }
+}

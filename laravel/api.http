@@ -1,4 +1,35 @@
-@baseUrl = http://127.0.0.1:8000
+# CampusBite HT05 - Chi chay tren database test, localhost:8002.
+# REST Client: bat rememberCookiesForSubsequentRequests. Xoa cookie localhost truoc khi bat dau.
+# Sau GET trang dang nhap, tim input name="_token" trong HTML response, copy value vao csrf.
+# Sau dang nhap, dang xuat, doi mat khau: GET lai trang dang nhap va cap nhat csrf.
+# Khong commit token, mat khau, cookie. Thay token bang placeholder truoc git add.
+# Moi request la mot buoc thu cong; dung neu status khong dung.
+# Cac ID mau chi dung tren DB seed moi. ID tao moi lay tu response.
+@baseUrl = http://localhost:8002
+@csrf = REPLACE_WITH_LOCAL_CSRF
+@customerPassword = {{$dotenv C6_CUSTOMER_1_PASSWORD}}
+@kitchenPassword = {{$dotenv C6_KITCHEN_PASSWORD}}
+@adminPassword = {{$dotenv C6_ADMIN_BINH_PASSWORD}}
+@newEmail = ht05-api@campusbite.test
+@newPassword = {{$dotenv HT05_API_PASSWORD}}
+@changedPassword = {{$dotenv HT05_API_NEW_PASSWORD}}
+@slotId = 1
+@cartId = REPLACE_WITH_CART_UUID
+@orderId = REPLACE_WITH_NEW_ORDER_ID
+@cancelId = REPLACE_WITH_SECOND_ORDER_ID
+@categoryId = REPLACE_WITH_NEW_CATEGORY_ID
+@dishId = REPLACE_WITH_NEW_DISH_ID
+@groupId = REPLACE_WITH_NEW_GROUP_ID
+@optionId = REPLACE_WITH_NEW_OPTION_ID
+@accountId = REPLACE_WITH_NEW_ACCOUNT_ID
+@newSlotId = REPLACE_WITH_NEW_SLOT_ID
+@paymentId = REPLACE_WITH_PAYMENT_ID
+@imageName = REPLACE_WITH_UPLOADED_FILENAME
+@slotDate = 2026-12-18
+@fromDate = 2026-12-04
+@toDate = 2026-12-10
+
+
 
 ### 01. Lay danh sach danh muc
 GET {{baseUrl}}/api/danh-muc
@@ -111,3 +142,741 @@ Accept: application/json
 ### 28. Xem don hang khi chua dang nhap - HTTP 401
 GET {{baseUrl}}/api/don-hang-cua-toi
 Accept: application/json
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Thieu CSRF - 419
+POST {{baseUrl}}/api/gio-hang
+Accept: application/json
+Content-Type: application/json
+
+{
+  "mon_id": 3,
+  "so_luong": 1
+}
+
+### Dang ky - 201 (email moi, mat khau test tu .env)
+POST {{baseUrl}}/api/dang-ky
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "full_name": "HT05 API Test",
+  "email": "{{newEmail}}",
+  "phone": "0905550008",
+  "password": "{{newPassword}}",
+  "confirm_password": "{{newPassword}}",
+  "terms": true
+}
+
+### Dang ky trung email - 422
+POST {{baseUrl}}/api/dang-ky
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "full_name": "HT05 API Test",
+  "email": "{{newEmail}}",
+  "phone": "0905550008",
+  "password": "{{newPassword}}",
+  "confirm_password": "{{newPassword}}",
+  "terms": true
+}
+
+### Tai khoan moi: dang nhap - 200
+POST {{baseUrl}}/api/dang-nhap
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "email": "{{newEmail}}",
+  "password": "{{newPassword}}",
+  "remember": false
+}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Doi mat khau - 200
+POST {{baseUrl}}/api/doi-mat-khau
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "current_password": "{{newPassword}}",
+  "password": "{{changedPassword}}",
+  "password_confirmation": "{{changedPassword}}"
+}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Sau doi mat khau - 401
+GET {{baseUrl}}/api/nguoi-dung
+Accept: application/json
+
+### Tai khoan moi sau doi mat khau: dang nhap - 200
+POST {{baseUrl}}/api/dang-nhap
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "email": "{{newEmail}}",
+  "password": "{{changedPassword}}",
+  "remember": false
+}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Dang xuat - 200
+POST {{baseUrl}}/api/dang-xuat
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Customer: dang nhap - 200
+POST {{baseUrl}}/api/dang-nhap
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "email": "khach1@campusbite.test",
+  "password": "{{customerPassword}}",
+  "remember": false
+}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Customer hien tai - 200
+GET {{baseUrl}}/api/nguoi-dung
+Accept: application/json
+
+### Customer vao admin - 403
+GET {{baseUrl}}/api/admin/dashboard
+Accept: application/json
+
+### Customer vao bep - 403
+GET {{baseUrl}}/api/bep/don-hang
+Accept: application/json
+
+### Gio hang - 200
+GET {{baseUrl}}/api/gio-hang
+Accept: application/json
+
+### Them MA003 khong tuy chon bat buoc - 201
+POST {{baseUrl}}/api/gio-hang
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "mon_id": 3,
+  "so_luong": 1,
+  "tuy_chon": []
+}
+
+### Them trung - 201, gop dong
+POST {{baseUrl}}/api/gio-hang
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "mon_id": 3,
+  "so_luong": 1,
+  "tuy_chon": []
+}
+
+### So luong sai - 422
+POST {{baseUrl}}/api/gio-hang
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "mon_id": 3,
+  "so_luong": 21
+}
+
+### Sua dong gio - 200 (lay cartId tu data.items)
+PUT {{baseUrl}}/api/gio-hang/{{cartId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "so_luong": 3
+}
+
+### Xoa dong gio - 200
+DELETE {{baseUrl}}/api/gio-hang/{{cartId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Them lai - 201
+POST {{baseUrl}}/api/gio-hang
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "mon_id": 3,
+  "so_luong": 1,
+  "tuy_chon": []
+}
+
+### Lay suat con cho - 200 (cap nhat slotId)
+GET {{baseUrl}}/api/suat-nhan
+Accept: application/json
+
+### Dat don A - 201 (gan orderId = data.id)
+POST {{baseUrl}}/api/don-hang
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "suat_nhan_id": "{{slotId}}",
+  "hinh_thuc_nhan": "tai_quay",
+  "phuong_thuc_thanh_toan": "tien_mat"
+}
+
+### Danh sach don cua toi - 200
+GET {{baseUrl}}/api/don-hang-cua-toi
+Accept: application/json
+
+### Chi tiet A - 200
+GET {{baseUrl}}/api/don-hang/{{orderId}}
+Accept: application/json
+
+### Thanh toan A - 200
+GET {{baseUrl}}/api/don-hang/{{orderId}}/thanh-toan
+Accept: application/json
+
+### Them mon cho don B - 201
+POST {{baseUrl}}/api/gio-hang
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "mon_id": 3,
+  "so_luong": 1,
+  "tuy_chon": []
+}
+
+### Dat don B - 201 (gan cancelId = data.id)
+POST {{baseUrl}}/api/don-hang
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "suat_nhan_id": "{{slotId}}",
+  "hinh_thuc_nhan": "tai_quay",
+  "phuong_thuc_thanh_toan": "tien_mat"
+}
+
+### Huy B - 200
+POST {{baseUrl}}/api/don-hang/{{cancelId}}/huy
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Dang xuat - 200
+POST {{baseUrl}}/api/dang-xuat
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Kitchen: dang nhap - 200
+POST {{baseUrl}}/api/dang-nhap
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "email": "bep@campusbite.test",
+  "password": "{{kitchenPassword}}",
+  "remember": false
+}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Bep danh sach - 200
+GET {{baseUrl}}/api/bep/don-hang
+Accept: application/json
+
+### Bep chi tiet A - 200
+GET {{baseUrl}}/api/bep/don-hang/{{orderId}}
+Accept: application/json
+
+### Bep nhay trang thai - 422
+PATCH {{baseUrl}}/api/bep/don-hang/{{orderId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "da_nhan"
+}
+
+### Bat dau lam - 200
+PATCH {{baseUrl}}/api/bep/don-hang/{{orderId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "dang_lam"
+}
+
+### San sang - 200
+PATCH {{baseUrl}}/api/bep/don-hang/{{orderId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "san_sang"
+}
+
+### Chua thu tien - 422
+PATCH {{baseUrl}}/api/bep/don-hang/{{orderId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "da_nhan"
+}
+
+### Thu tien mat TEST - 200
+POST {{baseUrl}}/api/bep/don-hang/{{orderId}}/xac-nhan-thanh-toan
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Thu tien trung - 422
+POST {{baseUrl}}/api/bep/don-hang/{{orderId}}/xac-nhan-thanh-toan
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Da nhan - 200
+PATCH {{baseUrl}}/api/bep/don-hang/{{orderId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "da_nhan"
+}
+
+### Bep vao admin - 403
+GET {{baseUrl}}/api/admin/dashboard
+Accept: application/json
+
+### Dang xuat - 200
+POST {{baseUrl}}/api/dang-xuat
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Admin: dang nhap - 200
+POST {{baseUrl}}/api/dang-nhap
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "email": "binh@campusbite.test",
+  "password": "{{adminPassword}}",
+  "remember": false
+}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
+
+### Admin dashboard - 200
+GET {{baseUrl}}/api/admin/dashboard
+Accept: application/json
+
+### Admin thong-ke - 200
+GET {{baseUrl}}/api/admin/thong-ke
+Accept: application/json
+
+### Admin thong-ke?tu_ngay={{fromDate}}&den_ngay={{toDate}} - 200
+GET {{baseUrl}}/api/admin/thong-ke?tu_ngay={{fromDate}}&den_ngay={{toDate}}
+Accept: application/json
+
+### Admin danh-muc - 200
+GET {{baseUrl}}/api/admin/danh-muc
+Accept: application/json
+
+### Admin mon-an - 200
+GET {{baseUrl}}/api/admin/mon-an
+Accept: application/json
+
+### Admin mon-an/du-lieu-bieu-mau - 200
+GET {{baseUrl}}/api/admin/mon-an/du-lieu-bieu-mau
+Accept: application/json
+
+### Admin nhom-tuy-chon - 200
+GET {{baseUrl}}/api/admin/nhom-tuy-chon
+Accept: application/json
+
+### Admin nhom-tuy-chon/du-lieu-bieu-mau - 200
+GET {{baseUrl}}/api/admin/nhom-tuy-chon/du-lieu-bieu-mau
+Accept: application/json
+
+### Admin tuy-chon - 200
+GET {{baseUrl}}/api/admin/tuy-chon
+Accept: application/json
+
+### Admin tai-khoan - 200
+GET {{baseUrl}}/api/admin/tai-khoan
+Accept: application/json
+
+### Admin tai-khoan/thong-ke - 200
+GET {{baseUrl}}/api/admin/tai-khoan/thong-ke
+Accept: application/json
+
+### Admin suat-nhan - 200
+GET {{baseUrl}}/api/admin/suat-nhan
+Accept: application/json
+
+### Admin suat-nhan/thong-ke - 200
+GET {{baseUrl}}/api/admin/suat-nhan/thong-ke
+Accept: application/json
+
+### Admin don-hang - 200
+GET {{baseUrl}}/api/admin/don-hang
+Accept: application/json
+
+### Admin don-hang/thong-ke - 200
+GET {{baseUrl}}/api/admin/don-hang/thong-ke
+Accept: application/json
+
+### Admin don-hang/{{orderId}} - 200
+GET {{baseUrl}}/api/admin/don-hang/{{orderId}}
+Accept: application/json
+
+### Admin thanh-toan - 200
+GET {{baseUrl}}/api/admin/thanh-toan
+Accept: application/json
+
+### Admin thanh-toan/thong-ke - 200
+GET {{baseUrl}}/api/admin/thanh-toan/thong-ke
+Accept: application/json
+
+### Admin thanh-toan/{{paymentId}} - 200
+GET {{baseUrl}}/api/admin/thanh-toan/{{paymentId}}
+Accept: application/json
+
+### Khoang ngay nguoc - 422
+GET {{baseUrl}}/api/admin/thong-ke?tu_ngay=2026-12-10&den_ngay=2026-12-01
+Accept: application/json
+
+### Tao danh-muc - 201 (cap nhat categoryId tu data.id)
+POST {{baseUrl}}/api/admin/danh-muc
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ten": "HT05 Danh muc",
+  "mo_ta": "Test",
+  "thu_tu": 99,
+  "hoat_dong": true
+}
+
+### Chi tiet danh-muc - 200
+GET {{baseUrl}}/api/admin/danh-muc/{{categoryId}}
+Accept: application/json
+
+### Sua danh-muc - 200
+PUT {{baseUrl}}/api/admin/danh-muc/{{categoryId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ten": "HT05 Danh muc sua",
+  "mo_ta": "Test",
+  "thu_tu": 99,
+  "hoat_dong": true
+}
+
+### Tao nhom-tuy-chon - 201 (cap nhat groupId tu data.id)
+POST {{baseUrl}}/api/admin/nhom-tuy-chon
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ten": "HT05 Nhom",
+  "mo_ta": "Test",
+  "hoat_dong": true
+}
+
+### Chi tiet nhom-tuy-chon - 200
+GET {{baseUrl}}/api/admin/nhom-tuy-chon/{{groupId}}
+Accept: application/json
+
+### Sua nhom-tuy-chon - 200
+PUT {{baseUrl}}/api/admin/nhom-tuy-chon/{{groupId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ten": "HT05 Nhom sua",
+  "mo_ta": "Test",
+  "hoat_dong": true
+}
+
+### Tao tuy-chon - 201 (cap nhat optionId tu data.id)
+POST {{baseUrl}}/api/admin/tuy-chon
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "nhom_tuy_chon_id": "{{groupId}}",
+  "ten": "HT05 Lua chon",
+  "gia_them": 1000,
+  "hoat_dong": true,
+  "thu_tu": 0
+}
+
+### Chi tiet tuy-chon - 200
+GET {{baseUrl}}/api/admin/tuy-chon/{{optionId}}
+Accept: application/json
+
+### Sua tuy-chon - 200
+PUT {{baseUrl}}/api/admin/tuy-chon/{{optionId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "nhom_tuy_chon_id": "{{groupId}}",
+  "ten": "HT05 Lua chon sua",
+  "gia_them": 1000,
+  "hoat_dong": true,
+  "thu_tu": 0
+}
+
+### Tao mon-an - 201 (cap nhat dishId tu data.id)
+POST {{baseUrl}}/api/admin/mon-an
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ma_mon": "HT05_API",
+  "ten": "HT05 Mon an",
+  "danh_muc_id": "{{categoryId}}",
+  "gia": 25000,
+  "mo_ta": "Test",
+  "tinh_trang": "dang_kinh_doanh",
+  "nhom_tuy_chon": []
+}
+
+### Chi tiet mon-an - 200
+GET {{baseUrl}}/api/admin/mon-an/{{dishId}}
+Accept: application/json
+
+### Sua mon-an - 200
+PUT {{baseUrl}}/api/admin/mon-an/{{dishId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ma_mon": "HT05_API",
+  "ten": "HT05 Mon an sua",
+  "danh_muc_id": "{{categoryId}}",
+  "gia": 25000,
+  "mo_ta": "Test",
+  "tinh_trang": "dang_kinh_doanh",
+  "nhom_tuy_chon": []
+}
+
+### Upload anh mon test - 200 (chon file JPEG hop le duoi 2 MB, sua duong dan neu can)
+POST {{baseUrl}}/api/admin/mon-an/{{dishId}}/hinh-anh
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: multipart/form-data; boundary=HT05Boundary
+
+--HT05Boundary
+Content-Disposition: form-data; name="hinh_anh"; filename="com-suon.jpg"
+Content-Type: image/jpeg
+
+< ./public/images/MonAn/com-suon.jpg
+--HT05Boundary--
+
+### Doc anh upload - 200 (gan imageName tu URL tra ve)
+GET {{baseUrl}}/api/anh-mon/{{imageName}}
+Accept: image/*
+
+### Xoa mon-an test - 200
+DELETE {{baseUrl}}/api/admin/mon-an/{{dishId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Xoa tuy-chon test - 200
+DELETE {{baseUrl}}/api/admin/tuy-chon/{{optionId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Xoa nhom-tuy-chon test - 200
+DELETE {{baseUrl}}/api/admin/nhom-tuy-chon/{{groupId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Xoa danh-muc test - 200
+DELETE {{baseUrl}}/api/admin/danh-muc/{{categoryId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Tao tai khoan test - 201 (gan accountId)
+POST {{baseUrl}}/api/admin/tai-khoan
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ho_ten": "HT05 Admin tao",
+  "email": "ht05-admin-created@campusbite.test",
+  "so_dien_thoai": "0905550009",
+  "mat_khau": "{{newPassword}}",
+  "vai_tro": "customer",
+  "trang_thai": "hoat_dong"
+}
+
+### Chi tiet tai khoan - 200
+GET {{baseUrl}}/api/admin/tai-khoan/{{accountId}}
+Accept: application/json
+
+### Sua tai khoan - 200
+PUT {{baseUrl}}/api/admin/tai-khoan/{{accountId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ho_ten": "HT05 Cap nhat",
+  "email": "ht05-admin-created@campusbite.test",
+  "so_dien_thoai": "0905550009",
+  "vai_tro": "customer",
+  "trang_thai": "hoat_dong"
+}
+
+### Khoa tai khoan test - 200
+PATCH {{baseUrl}}/api/admin/tai-khoan/{{accountId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "bi_khoa"
+}
+
+### Mo tai khoan test - 200
+PATCH {{baseUrl}}/api/admin/tai-khoan/{{accountId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "hoat_dong"
+}
+
+### Tao khung gio test - 201 (ngay tuong lai, gan newSlotId)
+POST {{baseUrl}}/api/admin/suat-nhan
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ngay_nhan": "{{slotDate}}",
+  "gio_bat_dau": "15:00",
+  "gio_ket_thuc": "15:15",
+  "so_don_toi_da": 5,
+  "trang_thai": "mo"
+}
+
+### Chi tiet khung gio - 200
+GET {{baseUrl}}/api/admin/suat-nhan/{{newSlotId}}
+Accept: application/json
+
+### Sua khung gio - 200
+PUT {{baseUrl}}/api/admin/suat-nhan/{{newSlotId}}
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "ngay_nhan": "{{slotDate}}",
+  "gio_bat_dau": "15:00",
+  "gio_ket_thuc": "15:15",
+  "so_don_toi_da": 8,
+  "trang_thai": "mo"
+}
+
+### Dong khung gio - 200
+PATCH {{baseUrl}}/api/admin/suat-nhan/{{newSlotId}}/trang-thai
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "trang_thai": "dong"
+}
+
+### Tao hang loat - 201 hoac 200
+POST {{baseUrl}}/api/admin/suat-nhan/tao-hang-loat
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+Content-Type: application/json
+
+{
+  "gio_bat_dau": "15:30",
+  "gio_ket_thuc": "16:00",
+  "so_don_toi_da": 5,
+  "trang_thai": "mo"
+}
+
+### Dang xuat - 200
+POST {{baseUrl}}/api/dang-xuat
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### Lay token moi - 200 (copy _token vao csrf)
+GET {{baseUrl}}/dang-nhap.html
+Accept: text/html
