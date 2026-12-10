@@ -8,11 +8,11 @@
     <title>Thành viên Nguyễn Thị Trinh | CampusBite</title>
 
     <!-- CSS dùng chung -->
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
 </head>
 
 <body class="member-page">

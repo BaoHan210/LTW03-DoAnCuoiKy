@@ -7,12 +7,12 @@
 @section('body-class', 'about-page')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-gioi-thieu.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-gioi-thieu.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.min.css') }}">
 @endpush
 
     @section('content')

@@ -19,25 +19,25 @@
 
 @if($vaiTro === 'customer')
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
     @endpush
 @endif
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/08-doi-mat-khau.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/08-doi-mat-khau.min.css') }}">
 @endpush
 
 @section('content')
 
-<section class="password-change-section">
+<div class="password-change-section">
 
     <div class="container">
 
-        <article class="password-change-panel">
+        <div class="password-change-panel">
 
             <p class="section-label">
                 Bảo mật tài khoản
@@ -56,7 +56,7 @@
                 method="post"
                 class="password-change-form">
 
-                @csrf
+                @include('partials.csrf-field')
 
                 <div class="form-group">
 
@@ -161,11 +161,11 @@
 
             </form>
 
-        </article>
+        </div>
 
     </div>
 
-</section>
+</div>
 
 @endsection
 

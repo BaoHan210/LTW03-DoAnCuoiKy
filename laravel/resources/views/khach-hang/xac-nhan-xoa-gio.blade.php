@@ -11,7 +11,7 @@
     <h1>Xác nhận xóa món</h1>
     <p>Bạn có muốn xóa {{ $dong['ten'] }} ({{ $dong['so_luong'] }} phần) khỏi giỏ hàng không?</p>
     <form method="post" action="{{ route('ht04.gio.xoa', ['id' => $dong['id']]) }}">
-        @csrf
+        @include('partials.csrf-field')
         @method('DELETE')
         <div class="form-actions">
             <button type="submit" class="button button-primary">Xác nhận xóa</button>

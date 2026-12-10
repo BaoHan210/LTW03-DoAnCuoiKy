@@ -1,5 +1,7 @@
 @extends('layouts.quan-tri')
 
+@section('can-bieu-do', '1')
+
 @section('title', 'Tổng quan quản trị | CampusBite')
 
 @section('description', 'Bảng điều khiển quản trị CampusBite, tổng hợp đơn hàng, doanh thu và tình hình hoạt động.')

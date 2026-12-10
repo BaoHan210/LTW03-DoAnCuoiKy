@@ -10,12 +10,12 @@
 @endsection
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/01-bien.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/03-bo-cuc.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/04-thanh-phan.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/05-tien-ich.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/06-tuong-tac-c4.min.css') }}">
 @endpush
 
 @section('trang-hien-tai')
@@ -148,7 +148,7 @@
                     <ul role="alert">@foreach($errors->all() as $loi)<li>{{ $loi }}</li>@endforeach</ul>
                 @endif
                 <form action="{{ route('ht04.gio.them') }}" method="post" class="product-options-form" data-mon-id="{{ $mon['id'] }}">
-                    @csrf
+                    @include('partials.csrf-field')
                     <input type="hidden" name="mon_id" value="{{ $mon['id'] }}">
 
                     <div id="vung-tuy-chon">
@@ -237,17 +237,32 @@
                     Video dưới đây là vị trí minh họa cho nội dung giới thiệu
                     món ăn. Nhóm sẽ bổ sung video phù hợp trong giai đoạn hoàn thiện.
                 </p>
-                <iframe
-    class="product-video"
-    src="https://www.youtube.com/embed/zDxW95100Hg"
-    title="Video giới thiệu món cơm gà"
-    width="560"
-    height="315"
-    loading="lazy"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen
-></iframe>
+
+<div id="campusbite-video-player"
+     class="campusbite-video-player">
+
+    <button type="button"
+            id="campusbite-video-play"
+            class="campusbite-video-play">
+
+        <span class="campusbite-play-icon"
+              aria-hidden="true">▶</span>
+
+        <strong>Xem video giới thiệu</strong>
+
+        <span>Video chỉ tải khi bạn nhấn xem</span>
+    </button>
+
+</div>
+
+<p>
+    <a href="https://www.youtube.com/watch?v=zDxW95100Hg"
+       target="_blank"
+       rel="noopener noreferrer">
+        Mở video trên YouTube
+    </a>
+</p>
+
 
                 <p class="product-actions">
                     <a href="{{ url('/dang-nhap.html') }}" class="button button-primary">
@@ -270,7 +285,7 @@
 
                     <figure>
                         <img
-                            src="{{ asset('images/MonAn/com-suon.jpg') }}"
+                            src="{{ asset('images/MonAn/com-suon.webp') }}"
                             alt="Phần cơm sườn nướng ăn kèm rau"
                             width="300"
                             height="220"
@@ -295,7 +310,7 @@
 
                     <figure>
                         <img
-                            src="{{ asset('images/MonAn/bun-bo.jpg') }}"
+                            src="{{ asset('images/MonAn/bun-bo.webp') }}"
                             alt="Tô bún bò với thịt bò và rau"
                             width="300"
                             height="220"
@@ -323,6 +338,7 @@
     <script src="{{ asset('js/01-tien-ich.js') }}"></script>
     <script src="{{ asset('js/02-api.js') }}"></script>
     <script src="{{ asset('js/03-chi-tiet.js') }}"></script>
+    <script src="{{ asset('js/25-video-lazy.js') }}" defer></script>
     <script src="{{ asset('js/11-dieu-huong-c5.js') }}"></script>
     <script type="module" src="{{ asset('js/modules/main.js') }}"></script>
 @endpush

@@ -649,5 +649,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/14-quan-tri-tuy-chon-c6.js') }}"></script>
+<script src="{{ asset('js/14-quan-tri-tuy-chon-c6.js') }}" defer></script>
 @endpush

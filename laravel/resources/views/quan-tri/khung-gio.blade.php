@@ -230,7 +230,7 @@
                         class="admin-form"
                         id="slot-bulk-form">
 
-                        @csrf
+                        @include('partials.csrf-field')
 
                         <fieldset>
 
@@ -298,7 +298,8 @@
                                         name="trang_thai"
                                         required>
 
-                                        <option value="mo">
+                                        <option value="" disabled>-- Chọn trạng thái --</option>
+                                        <option value="mo" selected>
                                             Đang mở
                                         </option>
 
