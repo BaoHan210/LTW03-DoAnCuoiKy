@@ -480,7 +480,7 @@ class TaoSuatNhanHangLoatTest extends TestCase
         $this->postJson(
             self::API,
             $this->payload()
-        )->assertForbidden();
+        )->assertUnauthorized();
     }
 
     // KG15 - Tao khung gio tam dong

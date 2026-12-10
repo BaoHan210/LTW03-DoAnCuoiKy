@@ -144,7 +144,7 @@ class GioHangDatHangWebTest extends TestCase
 
     public function test_tai_khoan_khoa(): void
     {
-        $this->actingAs($this->khach('customer','bi_khoa'))->post('/web/dat-hang', [])->assertForbidden();
+        $this->actingAs($this->khach('customer','bi_khoa'))->post('/web/dat-hang', [])->assertStatus(303)->assertRedirect('/dang-nhap.html');
     }
 
     public function test_checkout_render(): void

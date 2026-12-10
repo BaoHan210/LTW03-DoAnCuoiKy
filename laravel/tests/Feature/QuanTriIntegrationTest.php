@@ -202,7 +202,7 @@ class QuanTriIntegrationTest extends TestCase
 
         foreach (self::APIS as $api) {
             $this->getJson('/api/admin/' . $api)
-                ->assertForbidden();
+                ->assertUnauthorized();
         }
     }
 
