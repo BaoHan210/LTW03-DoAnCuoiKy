@@ -157,7 +157,7 @@
 
                     <p>
     Màn hình nhà bếp tự động kiểm tra đơn hàng
-    sau mỗi 4 giây thông qua Fetch API.
+    sau mỗi 4 giây thông qua Fetch API. Hệ thống chỉ nhận dữ liệu đơn mới, đơn thay đổi và mã đơn không còn trên bảng.
 </p>
 
 <p id="lan-cap-nhat" role="status">
