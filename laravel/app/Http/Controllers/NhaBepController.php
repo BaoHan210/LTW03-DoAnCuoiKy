@@ -79,9 +79,9 @@ class NhaBepController extends Controller
         ];
     }
 
-    public function danhSach()
+    private function danhSachDangXuLy()
     {
-        $ds = DonHang::query()
+        return DonHang::query()
             ->whereIn('trang_thai', [
                 'moi', 'dang_lam', 'san_sang'
             ])
@@ -97,13 +97,68 @@ class NhaBepController extends Controller
             ])
             ->orderBy('id')
             ->get();
+    }
+
+    public function danhSach()
+    {
+        return response()->json([
+            'success' => true,
+            'data' => $this->danhSachDangXuLy()
+                ->map(fn ($don) => $this->chuanHoa($don))
+                ->values()
+        ]);
+    }
+
+    public function polling(Request $request)
+    {
+        $duLieu = $request->validate([
+            'phien_ban' => ['present', 'array', 'max:2000'],
+            'phien_ban.*.id' => [
+                'required', 'integer', 'min:1', 'distinct'
+            ],
+            'phien_ban.*.ma' => [
+                'required', 'string', 'regex:/^[a-f0-9]{64}$/'
+            ]
+        ]);
+
+        $phienBanCu = collect($duLieu['phien_ban'])
+            ->keyBy('id');
+
+        $donThayDoi = [];
+        $idHienTai = [];
+
+        foreach ($this->danhSachDangXuLy() as $don) {
+            $data = $this->chuanHoa($don);
+
+            $ma = hash(
+                'sha256',
+                json_encode(
+                    $data,
+                    JSON_UNESCAPED_UNICODE
+                    | JSON_UNESCAPED_SLASHES
+                    | JSON_THROW_ON_ERROR
+                )
+            );
+
+            $idHienTai[] = $don->id;
+
+            if (($phienBanCu->get($don->id)['ma'] ?? null) !== $ma) {
+                $data['phien_ban'] = $ma;
+                $donThayDoi[] = $data;
+            }
+        }
+
+        $idCanXoa = $phienBanCu->keys()
+            ->map(fn ($id) => (int) $id)
+            ->diff($idHienTai)
+            ->values();
 
         return response()->json([
             'success' => true,
-            'data' => $ds->map(
-                fn ($don) => $this->chuanHoa($don)
-            )->values()
-        ]);
+            'data' => $donThayDoi,
+            'id_can_xoa' => $idCanXoa,
+            'tong_don' => count($idHienTai)
+        ])->header('Cache-Control', 'no-store');
     }
 
     public function chiTiet(int $id)

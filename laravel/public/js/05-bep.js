@@ -19,6 +19,7 @@ async function khoiTaoBep() {
 
 // 1. Lấy danh sách đơn hàng từ API
 let dangTaiBepC4 = false;
+const boNhoDonBep = new Map();
 
 async function taiDonHang() {
     if (dangTaiBepC4) return;
@@ -39,20 +40,88 @@ async function taiDonHang() {
 async function taiDuLieuBepC4() {
   const oLoi = document.getElementById("loi-bep");
 
-  const ketQua = await goiApi("GET", "/api/bep/don-hang");
+  const phienBan = Array.from(boNhoDonBep.values())
+    .map(don => ({
+      id: don.id,
+      ma: don.phien_ban
+    }));
+
+  const ketQua = await goiApi(
+    "POST",
+    "/api/bep/don-hang/polling",
+    { phien_ban: phienBan }
+  );
 
   if (!ketQua.success) {
+    if ([401, 403].includes(ketQua.status)) {
+      boNhoDonBep.clear();
+      veBangDonHang([]);
+    }
+
     hienThiLoi(oLoi, ketQua.message);
     return;
   }
 
+  if (
+    !Array.isArray(ketQua.data) ||
+    !Array.isArray(ketQua.id_can_xoa) ||
+    !Number.isInteger(ketQua.tong_don) ||
+    !ketQua.data.every(don =>
+      Number.isSafeInteger(don.id) &&
+      /^[a-f0-9]{64}$/.test(don.phien_ban || "") &&
+      ["moi", "dang_lam", "san_sang"].includes(don.trang_thai)
+    ) ||
+    !ketQua.id_can_xoa.every(id =>
+      Number.isSafeInteger(id) && id > 0
+    )
+  ) {
+    throw new Error("Phan hoi polling khong hop le");
+  }
+
+  const capNhat = new Map(boNhoDonBep);
+
+  ketQua.id_can_xoa.forEach(id => capNhat.delete(id));
+  ketQua.data.forEach(don => capNhat.set(don.id, don));
+
+  if (capNhat.size !== ketQua.tong_don) {
+    boNhoDonBep.clear();
+    throw new Error("Can dong bo lai danh sach");
+  }
+
   anLoi(oLoi);
 
-  veBangDonHang(ketQua.data);
+  const coThayDoi =
+    ketQua.data.length > 0 ||
+    ketQua.id_can_xoa.length > 0;
 
-  document.getElementById("lan-cap-nhat").textContent =
+  const ds = Array.from(capNhat.values())
+    .sort((a, b) => a.id - b.id);
+
+  if (
+    coThayDoi ||
+    !document.getElementById("lan-cap-nhat")
+      .dataset.daKhoiTao
+  ) {
+    veBangDonHang(ds);
+  }
+
+  boNhoDonBep.clear();
+
+  capNhat.forEach((don, id) =>
+    boNhoDonBep.set(id, don)
+  );
+
+  const oCapNhat = document.getElementById("lan-cap-nhat");
+
+  oCapNhat.dataset.daKhoiTao = "true";
+
+  oCapNhat.textContent =
     "Cập nhật lần cuối: " +
-    new Date().toLocaleTimeString("vi-VN");
+    new Date().toLocaleTimeString("vi-VN") +
+    " | Đơn thay đổi: " +
+    ketQua.data.length +
+    " | Đơn rời bảng: " +
+    ketQua.id_can_xoa.length;
 }
 
 // 2. Phân loại đơn hàng theo trạng thái

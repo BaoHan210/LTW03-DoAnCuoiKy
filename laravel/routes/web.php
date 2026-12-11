@@ -454,6 +454,10 @@ Route::middleware(
             \App\Http\Controllers\NhaBepController::class,
             'danhSach'
         ]);
+    Route::post('/don-hang/polling', [
+            \App\Http\Controllers\NhaBepController::class,
+            'polling'
+        ]);
 
         Route::get('/don-hang/{id}', [
             \App\Http\Controllers\NhaBepController::class,
