@@ -63,7 +63,27 @@
 
                 </section>
 
-                <!-- Bảng điều phối đơn hàng -->
+
+<section class="kitchen-update">
+    <h2>Cảnh báo đơn hàng mới</h2>
+
+    <button type="button" id="ht08-am"
+            class="button button-secondary">
+        Bật âm báo
+    </button>
+
+    <button type="button" id="ht08-thong-bao"
+            class="button button-secondary">
+        Bật thông báo
+    </button>
+
+    <p id="ht08-tt-am" role="status"></p>
+    <p id="ht08-tt-thong-bao" role="status"></p>
+    <p id="ht08-don-moi" role="status"></p>
+</section>
+
+<!-- Bảng điều phối đơn hàng -->
+
                 <section class="kitchen-order-board">
 
                     <h2 class="section-title">
@@ -149,6 +169,59 @@
                 </section>
 
                 <!-- Cập nhật dữ liệu -->
+
+<section class="kitchen-update" id="khu-vuc-qr-nhan-mon">
+    <h2>Quét QR nhận món</h2>
+
+    <p>Quét mã QR của khách hàng để tra cứu đơn nhận tại quầy.</p>
+
+    <div id="qr-reader"></div>
+
+    <p>
+        <button type="button" id="btn-mo-camera">
+            Mở camera
+        </button>
+
+        <button type="button" id="btn-tat-camera" disabled>
+            Tắt camera
+        </button>
+    </p>
+
+    <p>
+        <label for="anh-qr-nhan-mon">
+            Hoặc chọn ảnh mã QR:
+        </label>
+
+        <input type="file"
+               id="anh-qr-nhan-mon"
+               accept="image/png,image/jpeg,image/webp">
+    </p>
+
+    <p id="thong-bao-qr" role="status"></p>
+
+    <div id="ket-qua-qr" hidden>
+        <h3>Thông tin đơn hàng</h3>
+
+        <p>Mã đơn: <strong id="qr-ma-don"></strong></p>
+
+        <p>Tổng tiền: <strong id="qr-tong-tien"></strong></p>
+
+        <p>Thanh toán: <strong id="qr-thanh-toan"></strong></p>
+<p>
+    <button type="button" id="btn-qr-thu-tien" disabled>
+        Xác nhận thu tiền mặt
+    </button>
+
+    <button type="button" id="btn-qr-giao-mon" disabled>
+        Xác nhận giao món bằng QR
+    </button>
+</p>
+        <a id="qr-chi-tiet-don">
+            Xem chi tiết và xử lý đơn hàng
+        </a>
+    </div>
+</section>
+
                 <section class="kitchen-update">
 
                     <h2 class="section-title">
@@ -178,4 +251,6 @@
 
 @push('scripts')
     <script src="{{ asset('js/05-bep.js') }}"></script>
+    <script src="{{ asset('js/vendor/html5-qrcode.min.js') }}"></script>
+    <script src="{{ asset('js/17-qr-nhan-mon.js') }}"></script>
 @endpush

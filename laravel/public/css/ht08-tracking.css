@@ -1,0 +1,73 @@
+
+/* HT08 - Tracking layout */
+
+.tracking-page #ht08-qr-khach[hidden] {
+    display: none !important;
+}
+
+.tracking-page #ht08-qr-khach svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.tracking-page .order-progress {
+    height: auto;
+    min-height: 0;
+    position: relative;
+}
+
+.tracking-page #tien-trinh-don {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    position: static;
+    height: auto;
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tracking-page #tien-trinh-don::before,
+.tracking-page #tien-trinh-don::after {
+    content: none;
+}
+
+.tracking-page #tien-trinh-don .progress-item {
+    position: static;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.tracking-page #tien-trinh-don .progress-item::before,
+.tracking-page #tien-trinh-don .progress-item::after {
+    content: none;
+}
+
+.tracking-page #tien-trinh-don .completed,
+.tracking-page #tien-trinh-don .current {
+    border-color: #246747;
+}
+
+.tracking-page #lich-su-don {
+    position: static;
+    height: auto;
+    padding-left: 24px;
+}
+
+.tracking-page #lich-su-don li {
+    position: static;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .tracking-page #tien-trinh-don {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
