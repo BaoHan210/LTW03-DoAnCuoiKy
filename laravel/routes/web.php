@@ -641,3 +641,23 @@ Route::prefix('api/admin')
     });
 // HT04-D - Form HTML va PRG cho tai khoan
 require __DIR__ . '/ht04-auth.php';
+
+// HT08 - Tra cuu don hang bang QR nhan mon
+
+Route::post('/api/bep/qr-nhan-mon/tra-cuu', [
+    \App\Http\Controllers\NhanMonQrController::class,
+    'traCuu'
+])->middleware([
+    \App\Http\Middleware\NhaBepMiddleware::class,
+    'throttle:30,1'
+]);
+
+// HT08 - Xac nhan giao mon bang QR
+
+Route::post('/api/bep/qr-nhan-mon/xac-nhan', [
+    \App\Http\Controllers\NhanMonQrController::class,
+    'xacNhan'
+])->middleware([
+    \App\Http\Middleware\NhaBepMiddleware::class,
+    'throttle:30,1'
+]);

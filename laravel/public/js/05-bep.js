@@ -11,7 +11,7 @@ async function khoiTaoBep() {
       ".kitchen-order-card button:disabled"
     );
 
-    if (!nutDangXuLy && !document.hidden) {
+    if (!nutDangXuLy && (!document.hidden || ht08Am || ht08ThongBao)) {
       await taiDonHang();
     }
   }, 4000);
@@ -55,6 +55,7 @@ async function taiDuLieuBepC4() {
   if (!ketQua.success) {
     if ([401, 403].includes(ketQua.status)) {
       boNhoDonBep.clear();
+      ht08DatLai();
       veBangDonHang([]);
     }
 
@@ -85,6 +86,7 @@ async function taiDuLieuBepC4() {
 
   if (capNhat.size !== ketQua.tong_don) {
     boNhoDonBep.clear();
+    ht08DatLai();
     throw new Error("Can dong bo lai danh sach");
   }
 
@@ -113,6 +115,7 @@ async function taiDuLieuBepC4() {
 
   const oCapNhat = document.getElementById("lan-cap-nhat");
 
+  ht08KiemTraDonMoi(ds);
   oCapNhat.dataset.daKhoiTao = "true";
 
   oCapNhat.textContent =
@@ -305,3 +308,195 @@ async function capNhatTrangThai(id, trangThai, nut) {
   oOk.textContent = ketQua.message;
   oOk.hidden = false;
 }
+
+
+// HT08 - Am bao va Notification API
+let ht08Am = false;
+let ht08ThongBao = false;
+let ht08Audio = null;
+let ht08KhoiTao = false;
+
+const ht08DaThay = new Set();
+
+function ht08DatLai() {
+    ht08KhoiTao = false;
+    ht08DaThay.clear();
+    delete document.getElementById(
+        'lan-cap-nhat'
+    ).dataset.daKhoiTao;
+}
+
+function ht08PhatAm() {
+    if (!ht08Am || ht08Audio?.state !== 'running') return;
+
+    const t = ht08Audio.currentTime;
+
+    [660, 880].forEach((hz, i) => {
+        const o = ht08Audio.createOscillator();
+        const g = ht08Audio.createGain();
+
+        const start = t + i * 0.19;
+
+        o.frequency.value = hz;
+
+        g.gain.setValueAtTime(0.06, start);
+        g.gain.exponentialRampToValueAtTime(
+            0.001, start + 0.16
+        );
+
+        o.connect(g);
+        g.connect(ht08Audio.destination);
+
+        o.start(start);
+        o.stop(start + 0.17);
+
+        o.onended = () => {
+            o.disconnect();
+            g.disconnect();
+        };
+    });
+}
+
+function ht08KiemTraDonMoi(ds) {
+    const moi = ht08KhoiTao
+        ? ds.filter(d =>
+            d.trang_thai === 'moi'
+            && !ht08DaThay.has(d.id)
+        )
+        : [];
+
+    ds.forEach(d => ht08DaThay.add(d.id));
+
+    ht08KhoiTao = true;
+
+    if (!moi.length) return;
+
+    const text =
+        'Có ' + moi.length + ' đơn hàng mới cần tiếp nhận.';
+
+    document.getElementById(
+        'ht08-don-moi'
+    ).textContent = text;
+
+    try {
+        ht08PhatAm();
+    } catch (_) {}
+
+    try {
+        if (
+            ht08ThongBao
+            && window.Notification?.permission === 'granted'
+        ) {
+            new Notification(
+                'CampusBite - Nhà bếp',
+                {body: text, silent: true}
+            );
+        }
+    } catch (_) {
+        document.getElementById(
+            'ht08-tt-thong-bao'
+        ).textContent =
+            'Không hiển thị được thông báo hệ thống.';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const am = document.getElementById('ht08-am');
+    const tb = document.getElementById('ht08-thong-bao');
+    const ttAm = document.getElementById('ht08-tt-am');
+    const ttTb = document.getElementById('ht08-tt-thong-bao');
+
+    am.addEventListener('click', async () => {
+        am.disabled = true;
+
+        try {
+            if (ht08Am) {
+                ht08Am = false;
+            } else {
+                const A = window.AudioContext
+                    || window.webkitAudioContext;
+
+                if (!A) throw new Error(
+                    'Trình duyệt không hỗ trợ âm báo.'
+                );
+
+                ht08Audio ||= new A();
+
+                await ht08Audio.resume();
+
+                ht08Am = ht08Audio.state === 'running';
+
+                if (!ht08Am) throw new Error(
+                    'Chưa thể bật âm báo.'
+                );
+
+                ht08PhatAm();
+            }
+
+            ttAm.textContent = ht08Am
+                ? 'Âm báo đã bật.'
+                : 'Âm báo đã tắt.';
+
+        } catch (e) {
+            ht08Am = false;
+            ttAm.textContent =
+                e.message || 'Không bật được âm báo.';
+        } finally {
+            am.textContent = ht08Am
+                ? 'Tắt âm báo'
+                : 'Bật âm báo';
+
+            am.disabled = false;
+        }
+    });
+
+    tb.addEventListener('click', async () => {
+        tb.disabled = true;
+
+        try {
+            if (ht08ThongBao) {
+                ht08ThongBao = false;
+                ttTb.textContent = 'Thông báo đã tắt.';
+
+            } else if (
+                !window.isSecureContext
+                || !window.Notification
+            ) {
+                ttTb.textContent =
+                    'Trình duyệt không hỗ trợ thông báo tại địa chỉ này.';
+
+            } else {
+                const p = Notification.permission === 'default'
+                    ? await Notification.requestPermission()
+                    : Notification.permission;
+
+                ht08ThongBao = p === 'granted';
+
+                ttTb.textContent = ht08ThongBao
+                    ? 'Thông báo đã bật.'
+                    : 'Chưa được cấp quyền thông báo.';
+            }
+
+        } catch (_) {
+            ht08ThongBao = false;
+            ttTb.textContent = 'Không bật được thông báo.';
+        } finally {
+            tb.textContent = ht08ThongBao
+                ? 'Tắt thông báo'
+                : 'Bật thông báo';
+
+            tb.disabled = false;
+        }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (
+            !document.hidden
+            && !document.querySelector(
+                '.kitchen-order-card button:disabled'
+            )
+        ) {
+            taiDonHang();
+        }
+    });
+});

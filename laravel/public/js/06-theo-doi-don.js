@@ -23,9 +23,28 @@ document.addEventListener('DOMContentLoaded', () => {
         error.textContent = k.message || 'Không thể cập nhật đơn hàng.';
         error.hidden = false;
         cancel.hidden = true;
+        const qr = document.getElementById('ht08-qr-khach');
+        if (qr) qr.hidden = true;
         return;
       }
       const d = k.data;
+
+      const qr = document.getElementById('ht08-qr-khach');
+
+      const duocNhan =
+          d.trang_thai === 'san_sang'
+          && card.dataset.qrEligible === '1';
+
+      if (qr) qr.hidden = !duocNhan;
+
+      if (
+          duocNhan && !qr
+          && card.dataset.trangThai !== 'san_sang'
+      ) {
+          window.location.reload();
+          return;
+      }
+
       error.hidden = true;
       if (card.dataset.trangThai !== d.trang_thai) {
         card.dataset.trangThai = d.trang_thai;

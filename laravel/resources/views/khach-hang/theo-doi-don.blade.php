@@ -6,6 +6,7 @@
     @foreach(['01-bien','02-chuan-hoa','03-bo-cuc','04-thanh-phan','05-tien-ich','06-tuong-tac-c4','07-nha-bep-c4'] as $css)
         <link rel="stylesheet" href="{{ asset('css/'.$css.'.css') }}">
     @endforeach
+    <link rel="stylesheet" href="{{ asset('css/ht08-tracking.css') }}">
 @endpush
 @section('content')
 @php
@@ -37,7 +38,7 @@
             </div>
         </section>
         @if($don)
-        <article class="order-card" id="the-don-hang" data-don-id="{{ $don['id'] }}" data-api="{{ url('/api/don-hang/'.$don['id']) }}" data-trang-thai="{{ $don['trang_thai'] }}">
+        <article class="order-card" id="the-don-hang" data-don-id="{{ $don['id'] }}" data-api="{{ url('/api/don-hang/'.$don['id']) }}" data-trang-thai="{{ $don['trang_thai'] }}" data-qr-eligible="{{ $don['hinh_thuc_nhan']==='tai_quay' && $don['phuong_thuc_thanh_toan']==='tien_mat' ? '1' : '0' }}">
             <header class="order-card-header">
                 <div><h2 id="ma-don-hang">Đơn hàng {{ $don['ma_don'] }}</h2><p class="order-date">Ngày đặt: {{ $ngay($don['created_at']) }}</p></div>
                 <p class="order-status status {{ $lopTT[$don['trang_thai']] ?? '' }}" id="trang-thai-don" role="status">{{ $tenTT[$don['trang_thai']] ?? $don['trang_thai'] }}</p>
@@ -76,6 +77,28 @@
                     </table>
                 </div>
             </section>
+
+@if(!empty($qrNhanMon) && !empty($maNhanMon))
+    <section class="order-detail" id="ht08-qr-khach">
+        <h3>Mã QR nhận món</h3>
+
+        <p>Món ăn của bạn đã sẵn sàng.
+            Vui lòng xuất trình mã QR cho nhân viên tại quầy.</p>
+
+        <div class="pickup-qr-image">
+            {!! $qrNhanMon !!}
+        </div>
+
+        <p><strong>Mã đơn hàng:</strong> {{ $don['ma_don'] }}</p>
+
+        <p class="form-note">
+            Mã QR chỉ dùng để xác nhận nhận món,
+            không phải mã QR thanh toán.
+            Vui lòng không chia sẻ mã cho người khác.
+        </p>
+    </section>
+@endif
+
             <section class="payment-information">
                 <h3>Thông tin thanh toán</h3>
                 <dl>
