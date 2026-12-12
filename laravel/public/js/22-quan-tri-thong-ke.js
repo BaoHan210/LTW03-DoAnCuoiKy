@@ -165,9 +165,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]),
                 3
             );
+
             return;
         }
-
 
         const box = el('report-revenue-chart');
 
@@ -177,6 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
             box.appendChild(
                 tao('p', 'Không có dữ liệu doanh thu.')
             );
+
             veBang('report-revenue-body', [], 3);
             return;
         }
@@ -285,7 +286,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-
         const box = el(id);
 
         box.replaceChildren();
@@ -372,6 +372,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const momoCount = Number(momo?.so_luong ?? 0);
 
+        // An MoMo khi khong co giao dich.
+        // Giu lai du lieu lich su neu co giao dich.
+        const hienMomo = momoCount > 0;
+
+        const dsHienThi = ds.filter(item =>
+            item.cong_thanh_toan !== 'momo' || hienMomo
+        );
+
         const total = cashCount + momoCount;
 
         const cashPercent = total > 0
@@ -392,19 +400,34 @@ document.addEventListener('DOMContentLoaded', () => {
         el('report-cash-percent').textContent =
             phanTram(cash?.ty_le ?? 0);
 
-        el('report-momo-percent').textContent =
-            phanTram(momo?.ty_le ?? 0);
+        // An dong MoMo (du lieu cu) va ty le 0%.
+        const momoPercent = el('report-momo-percent');
+
+        if (momoPercent) {
+            momoPercent.textContent =
+                phanTram(momo?.ty_le ?? 0);
+
+            const momoLegend = momoPercent.closest(
+                '.payment-legend-item'
+            );
+
+            if (momoLegend) {
+                momoLegend.style.display =
+                    hienMomo ? '' : 'none';
+            }
+        }
 
         donut.setAttribute(
             'aria-label',
             total > 0
                 ? 'Tiền mặt ' +
                   phanTram(cash?.ty_le ?? 0) +
-                  ', MoMo ' +
-                  phanTram(momo?.ty_le ?? 0)
+                  (hienMomo
+                      ? ', MoMo ' +
+                        phanTram(momo?.ty_le ?? 0)
+                      : '')
                 : 'Không có giao dịch thành công'
         );
-
 
         const chartId = 'report-payment-chartjs';
 
@@ -416,9 +439,10 @@ document.addEventListener('DOMContentLoaded', () => {
             donut.after(chartBox);
         }
 
+        // Khong dua MoMo 0 giao dich vao bieu do.
         const chartOK = window.CampusBiteCharts?.render(
             chartId,
-            ds.map(item => ({
+            dsHienThi.map(item => ({
                 label: PAYMENT[item.cong_thanh_toan]
                     || item.cong_thanh_toan,
                 value: item.so_luong
@@ -434,9 +458,10 @@ document.addEventListener('DOMContentLoaded', () => {
         donut.hidden = Boolean(chartOK);
         chartBox.hidden = !chartOK;
 
+        // Khong hien dong MoMo 0 giao dich trong bang.
         veBang(
             'report-payment-body',
-            ds.map(item => [
+            dsHienThi.map(item => [
                 PAYMENT[item.cong_thanh_toan]
                     || item.cong_thanh_toan,
 
@@ -469,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'report-fulfillment-body',
             ds.map(item => [
                 FULFILLMENT[item.hinh_thuc_nhan]
-                    || item.hinh_thuc_nhan,
+                || item.hinh_thuc_nhan,
 
                 so(item.so_luong),
 
@@ -524,7 +549,6 @@ document.addEventListener('DOMContentLoaded', () => {
             box.appendChild(card);
         });
 
-
         let chartBox = el('report-dish-chartjs');
 
         if (!chartBox) {
@@ -559,7 +583,6 @@ document.addEventListener('DOMContentLoaded', () => {
             4
         );
     }
-
 
     // HT02.1 - Dinh dang thoi gian cho
     function phut(value) {
@@ -606,7 +629,6 @@ document.addEventListener('DOMContentLoaded', () => {
         )) {
             return;
         }
-
 
         const box = el(id);
 
@@ -700,41 +722,40 @@ document.addEventListener('DOMContentLoaded', () => {
         );
     }
 
-        // HT02.5 - Thoi gian cho trung binh
-        function veThoiGianCho(data) {
+    // HT02.5 - Thoi gian cho trung binh
+    function veThoiGianCho(data) {
 
-            el('report-wait-average').textContent =
-                phut(data.trung_binh_phut);
+        el('report-wait-average').textContent =
+            phut(data.trung_binh_phut);
 
-            el('report-wait-count').textContent =
-                so(data.so_don);
+        el('report-wait-count').textContent =
+            so(data.so_don);
 
-            const ds = data.theo_ngay || [];
+        const ds = data.theo_ngay || [];
 
-            veBang(
-                'report-wait-body',
-                ds.map(item => [
-                    ngay(item.ngay),
-                    so(item.so_don),
-                    phut(item.trung_binh_phut)
-                ]),
-                3
-            );
+        veBang(
+            'report-wait-body',
+            ds.map(item => [
+                ngay(item.ngay),
+                so(item.so_don),
+                phut(item.trung_binh_phut)
+            ]),
+            3
+        );
 
-            veBieuDoNghiepVu(
-                'report-wait-chart',
-                ds.map(item => ({
-                    label: ngay(item.ngay),
-                    value: item.trung_binh_phut,
-                    display: phut(item.trung_binh_phut)
-                }))
-            );
-        }
+        veBieuDoNghiepVu(
+            'report-wait-chart',
+            ds.map(item => ({
+                label: ngay(item.ngay),
+                value: item.trung_binh_phut,
+                display: phut(item.trung_binh_phut)
+            }))
+        );
+    }
 
     // 9. Loc loai bao cao
     function hienThiLoaiBaoCao() {
         window.CampusBiteCharts?.resizeAll();
-
 
         const type = el('report-type').value;
 
@@ -826,6 +847,7 @@ document.addEventListener('DOMContentLoaded', () => {
             veHinhThuc(d.hinh_thuc_nhan_mon || []);
 
             veMonBanChay(d.mon_ban_chay || []);
+
             veDoanhThuTheoKhungGio(
                 d.doanh_thu_theo_khung_gio || [],
                 d.khung_gio_cao_diem || null
