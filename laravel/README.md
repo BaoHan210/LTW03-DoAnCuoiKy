@@ -4,7 +4,11 @@
 
 Kho mã nguồn: https://github.com/BaoHan210/LTW03-DoAnCuoiKy
 
-URL triển khai HTTPS: **chưa công bố – cập nhật sau RS09**. Bản rà soát xuất phát từ `805cff4` (PR #17); mã commit nộp cuối sẽ ghi trong báo cáo sau khi hợp nhất.
+URL triển khai HTTPS: https://campusbite.alwaysdata.net/ (Alwaysdata Free).
+
+- Commit triển khai ghi nhận trong minh chứng Trinh: `557184f` (12/12/2026).
+- Commit đối chiếu tài liệu HS02: `93775b5` (PR #19). Bản rà soát ban đầu xuất phát từ `805cff4` (PR #17).
+- Commit hồ sơ sau merge và commit nộp cuối sẽ xác định riêng; không coi commit tài liệu là commit đã triển khai lên hosting.
 
 ## Công nghệ và kiến trúc
 
@@ -103,9 +107,15 @@ php vendor/bin/phpunit --configuration=phpunit.rs.local.xml --testdox
 | RS06 QR và tiền mặt | 10/10 theo kiểm thử thủ công |
 | RS06 giao diện | Responsive 360px đạt; 11 HTML W3C 0 lỗi; Lighthouse đạt ngưỡng 90 theo xác nhận |
 
-Regression cuối sau chỉnh sửa HTML/Bootstrap: 263/263 tests PASS, 1.885 assertions, 18,630 giây, exit code 0. Composer Audit: 0 cảnh báo lỗ hổng. Kiểm thử HTTPS còn cần thực hiện sau triển khai. RS05 thực hiện ở tầng nghiệp vụ/controller với các kết nối MySQL độc lập, không phải kiểm thử toàn bộ HTTP đồng thời. Không đưa log thô, cookie, CSRF, mã QR hoặc dữ liệu tài khoản thật vào GitHub.
+Regression cuối sau chỉnh sửa HTML/Bootstrap: 263/263 tests PASS, 1.885 assertions, 18,630 giây, exit code 0. Composer Audit: 0 cảnh báo lỗ hổng. Kiểm thử C8 trên HTTPS ngày 12/12/2026: A Na báo cáo 11/11 mục đạt. Xem [minh chứng C8](../evidence/c8-ana/README.md) và [tổng hợp kết quả](../docs/testing/Final_KetQua.md); ảnh header xác nhận HSTS, Secure, HttpOnly (session) và SameSite=Lax tại trang đăng nhập. Chưa có checklist gốc từng mục độc lập. RS05 thực hiện ở tầng nghiệp vụ/controller với các kết nối MySQL độc lập, không phải kiểm thử toàn bộ HTTP đồng thời. Không đưa log thô, cookie, CSRF, mã QR hoặc dữ liệu tài khoản thật vào GitHub.
 
-## Triển khai (RS08–RS10, chưa nghiệm thu)
+## Triển khai (RS08–RS10)
+
+Theo [minh chứng triển khai Trinh](../evidence/hosting-trinh/README.md), ngày 12/12/2026 website đã hoạt động trên Alwaysdata Free với PHP 8.5, MariaDB 11.8, Laravel 12.77.0, 8 migration, 7 tài khoản mẫu, 112 khung giờ và 2 đơn mẫu tại thời điểm khởi tạo. DocumentRoot trỏ `laravel/public`. Đây không phải số liệu hiện hành của database.
+
+Sau triển khai, A Na báo cáo 11/11 mục C8 đạt; nghiệp vụ, phân quyền, QR, thanh toán tiền mặt, giao món và HTTPS hoạt động; website hoạt động khi không bật XAMPP. Kết quả theo báo cáo thành viên và ảnh minh họa, không phải đợt kiểm thử mới của HS02.
+
+Các yêu cầu cấu hình dưới đây được giữ làm hướng dẫn tái triển khai, không cần chạy lại để cập nhật tài liệu:
 
 - Hosting có PHP/Composer tương thích, MySQL/MariaDB, HTTPS và DocumentRoot trỏ đúng `laravel/public`. Không dùng `artisan serve` làm máy chủ production.
 - Tạo `.env` riêng: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` là URL HTTPS thật, APP_KEY riêng, `SESSION_SECURE_COOKIE=true`, HttpOnly, SameSite; tài khoản CSDL quyền tối thiểu. Giữ nguyên CSP, CSRF và phân quyền; kiểm tra quyền camera trên máy chủ thật.
@@ -117,5 +127,5 @@ Regression cuối sau chỉnh sửa HTML/Bootstrap: 263/263 tests PASS, 1.885 as
 Các phần việc có căn cứ trong tài liệu từng chương: Nguyễn Thị Trinh – Chương 5 (Laravel, tài khoản, giỏ hàng, đặt hàng); Nguyễn Thị Ngọc Bình – Chương 6 (CSDL, truy xuất); Lê Thị A Na – Chương 7 (bảo mật). Phan Thị Bảo Hân – nhóm trưởng. Nhóm cần xác nhận bảng phân công chức năng trọn vẹn và tỷ lệ đóng góp cuối, đối chiếu với commit từng người; không tự suy ra tỷ lệ hoặc phần việc chưa xác nhận.
 
 - [Chương 5](README-C5.md), [Chương 6](README_C6.md), [Chương 7](README_C7.md), [Polling](README_POLLING.md).
-- [Wireframe](docs/wireframes/README.md); hồ sơ thiết kế và kiểm thử từng giai đoạn giữ nguyên. Các số liệu lịch sử trong tài liệu chương có thể khác bản cuối.
+- [Thiết kế hệ thống](docs/design/README.md), [Wireframe](docs/wireframes/README.md), [Use Case](docs/design/use-case/README.md), [Sitemap](docs/design/sitemap/README.md); hồ sơ thiết kế và kiểm thử từng giai đoạn giữ nguyên. Các số liệu lịch sử trong tài liệu chương có thể khác bản cuối.
 - Báo cáo PDF nộp cuối có GitHub, commit cuối, URL HTTPS, video YouTube, tỷ lệ đóng góp tổng 100% và ảnh chữ ký xác nhận, phụ lục khai báo sử dụng AI. Các liên kết chưa có sẽ bổ sung khi hoàn thành.
