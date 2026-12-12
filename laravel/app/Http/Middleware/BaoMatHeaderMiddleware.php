@@ -63,9 +63,14 @@ if ($status === 419) {
         );
 
         // Hạn chế quyền sử dụng thiết bị
+        $choPhepCamera = $status === 200
+            && $request->is('bep.html')
+            && $request->user()?->trang_thai === 'hoat_dong'
+            && $request->user()?->vaiTro?->ma_vai_tro === 'kitchen';
         $headers->set(
             'Permissions-Policy',
-            'camera=(), microphone=(), geolocation=()'
+            ($choPhepCamera ? 'camera=(self)' : 'camera=()')
+                . ', microphone=(), geolocation=()'
         );
 
         // Chính sách nguồn tài nguyên

@@ -190,7 +190,7 @@
 
                     </fieldset>
 
-                    <fieldset><legend>5. Thanh toán</legend><input type="hidden" name="phuong_thuc_thanh_toan" value="tien_mat"><p>Tiền mặt khi nhận món. MoMo chưa được kích hoạt.</p></fieldset>
+                    <fieldset><legend>5. Thanh toán</legend><input type="hidden" name="phuong_thuc_thanh_toan" value="tien_mat"><p>Tiền mặt khi nhận món.</p></fieldset>
 <!-- 6. Tóm tắt đơn hàng -->
                     <section class="checkout-summary">
 

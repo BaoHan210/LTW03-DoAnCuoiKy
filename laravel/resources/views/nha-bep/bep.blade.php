@@ -8,6 +8,10 @@
 @section('body-class', 'kitchen-page')
 
 @section('content')
+    <div class="container">
+        <p><a href="{{ route('bep.thu-cong') }}">Xử lý đơn thủ công (không cần JavaScript)</a></p>
+        <noscript><p>JavaScript đang tắt. Vui lòng sử dụng chế độ xử lý đơn thủ công ở trên.</p></noscript>
+    </div>
 
         <section class="kitchen-dashboard">
             <div class="container">

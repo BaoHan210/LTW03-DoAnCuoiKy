@@ -95,8 +95,51 @@ class NhaBepController extends Controller
                 'chiTietDon.chiTietTuyChon',
                 'lichSuTrangThai'
             ])
-            ->orderBy('id')
-            ->get();
+            ->get()
+            ->sortBy(fn ($don) => sprintf(
+                '%s %s %020d',
+                $don->suatNhan?->ngay_nhan?->format('Y-m-d') ?? '9999-12-31',
+                $don->suatNhan?->gio_bat_dau ?? '23:59:59',
+                $don->id
+            ))->values();
+    }
+
+    // Phuong an du phong khong can JavaScript; dung chung nghiep vu API.
+    public function thuCong()
+    {
+        return response()->view('nha-bep.thu-cong', [
+            'dsDon' => $this->danhSachDangXuLy()
+                ->map(fn ($don) => $this->chuanHoa($don)),
+        ])->header('Cache-Control', 'no-store, private');
+    }
+
+    public function capNhatThuCong(Request $request, int $id)
+    {
+        try {
+            $response = $this->capNhat($request, $id);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->route('bep.thu-cong', [], 303)
+                ->withErrors($e->errors());
+        }
+        return $this->ketQuaThuCong($response);
+    }
+
+    public function thuTienThuCong(Request $request, int $id)
+    {
+        if (!$request->boolean('xac_nhan')) {
+            return redirect()->route('bep.thu-cong', [], 303)
+                ->withErrors(['thanh_toan' => 'Cần xác nhận đã thu tiền mặt.']);
+        }
+        return $this->ketQuaThuCong($this->xacNhanThanhToan($request, $id));
+    }
+
+    private function ketQuaThuCong(\Illuminate\Http\JsonResponse $response)
+    {
+        $data = $response->getData(true);
+        $redirect = redirect()->route('bep.thu-cong', [], 303);
+        return $data['success']
+            ? $redirect->with('thong_bao', $data['message'])
+            : $redirect->withErrors(['don_hang' => $data['message']]);
     }
 
     public function danhSach()

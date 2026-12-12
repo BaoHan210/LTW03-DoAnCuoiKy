@@ -14,6 +14,7 @@
 @endsection
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('css/vendor/bootstrap-grid.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/01-bien.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/02-chuan-hoa.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/03-trang-chu.min.css') }}">
@@ -23,7 +24,7 @@
 @endpush
 
 @section('content')
-<p class="container">Trang chủ giới thiệu. Xem thực đơn để biết các món đang có trong CSDL.</p>
+
 
         <!-- Banner trang chủ -->
         <section class="hero-section">
@@ -82,10 +83,11 @@
                     Tham khảo một số món ăn nổi bật trong thực đơn CampusBite.
                 </p>
 
-                <div class="food-list">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 
                     <!-- Cơm gà -->
-                    <article class="food-card">
+                    <div class="col d-flex">
+                    <article class="food-card flex-fill">
 
                         <figure>
                             <img
@@ -117,9 +119,11 @@
                         </a>
 
                     </article>
+                    </div>
 
                     <!-- Bún bò -->
-                    <article class="food-card">
+                    <div class="col d-flex">
+                    <article class="food-card flex-fill">
 
                         <figure>
                             <img
@@ -151,9 +155,11 @@
                         </a>
 
                     </article>
+                    </div>
 
                     <!-- Bánh mì -->
-                    <article class="food-card">
+                    <div class="col d-flex">
+                    <article class="food-card flex-fill">
 
                         <figure>
                             <img
@@ -185,6 +191,7 @@
                         </a>
 
                     </article>
+                    </div>
 
                 </div>
 
@@ -310,17 +317,12 @@
                         Thanh toán bằng tiền mặt khi nhận món.
                     </li>
 
-                    <li>
-                        Thanh toán trực tuyến qua MoMo Sandbox
-                        trong giai đoạn phát triển và kiểm thử.
-                    </li>
 
                 </ul>
 
                 <p class="payment-note">
-                    Đơn hàng thanh toán trực tuyến chỉ được xác nhận
-                    thành công sau khi hệ thống kiểm tra kết quả giao dịch
-                    từ máy chủ thanh toán.
+                    Nhân viên xác nhận đã thu tiền mặt trước khi giao món.
+                    Mã QR dùng để nhận món, không phải mã thanh toán.
                 </p>
 
             </div>

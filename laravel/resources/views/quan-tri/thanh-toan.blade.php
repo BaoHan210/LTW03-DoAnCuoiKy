@@ -82,19 +82,6 @@
 
                         </div>
 
-                        <div class="payment-method-card method-momo">
-
-                            <p class="payment-method-label">
-                                MoMo Sandbox
-                            </p>
-
-                            <h3>MoMo Sandbox - Chưa kích hoạt</h3>
-    <p>
-        Phương thức thanh toán trực tuyến dự kiến.
-        Hiện hệ thống chỉ hỗ trợ thanh toán tiền mặt.
-    </p>
-
-                        </div>
 
                     </div>
 
@@ -136,7 +123,7 @@
 
                                 <option value="">Tất cả phương thức</option>
                                 <option value="tien_mat">Tiền mặt</option>
-                                <option value="momo">MoMo Sandbox</option>
+                                <option value="momo">MoMo (dữ liệu cũ)</option>
 
                             </select>
 
@@ -285,41 +272,6 @@
 
                         </article>
 
-                        <!-- Quy trình MoMo -->
-                        <article class="payment-process-card process-momo">
-
-                            <h3>2. MoMo Sandbox - Quy trình dự kiến</h3>
-    <p>Chưa triển khai trong phiên bản hiện tại.</p>
-
-                            <ol class="payment-process-list">
-
-                                <li>
-                                    Khách hàng chọn thanh toán bằng MoMo.
-                                </li>
-
-                                <li>
-                                    Hệ thống tạo yêu cầu thanh toán và chuyển
-                                    khách hàng đến môi trường MoMo Sandbox.
-                                </li>
-
-                                <li>
-                                    Hệ thống tiếp nhận kết quả giao dịch
-                                    và kiểm tra tính hợp lệ.
-                                </li>
-
-                                <li>
-                                    Nếu thanh toán thất bại, khách hàng
-                                    được phép thử lại trong thời hạn thanh toán.
-                                </li>
-
-                                <li>
-                                    Nếu thanh toán thành công, hệ thống ghi nhận
-                                    kết quả và cập nhật trạng thái giao dịch.
-                                </li>
-
-                            </ol>
-
-                        </article>
 
                     </div>
 
@@ -329,60 +281,12 @@
                 <section class="payment-business-rules admin-notice">
 
                     <h2>Quy tắc nghiệp vụ thanh toán</h2>
-    <p>
-        Các quy tắc thanh toán trực tuyến và hoàn tiền
-        dưới đây thuộc thiết kế dự kiến,
-        chưa được kích hoạt.
-    </p>
-
                     <ul>
-
-                        <li>
-                            Trạng thái thanh toán được quản lý độc lập
-                            với trạng thái đơn hàng.
-                        </li>
-
-                        <li>
-                            Thời hạn thanh toán trực tuyến mặc định là 10 phút.
-                        </li>
-
-                        <li>
-                            Khách hàng được thử lại khi giao dịch thất bại
-                            và đơn hàng vẫn còn thời hạn thanh toán.
-                        </li>
-
-                        <li>
-                            Không được tự động hủy đơn khi chưa xác định
-                            kết quả của giao dịch đang xử lý hoặc chưa rõ kết quả.
-                        </li>
-
-                        <li>
-                            Khi hết thời hạn, hệ thống cần kiểm tra lại
-                            giao dịch trước khi thực hiện hủy đơn.
-                        </li>
-
-                        <li>
-                            Giao dịch thanh toán thành công đến muộn sau khi
-                            đơn đã bị hủy phải được ghi nhận để đối soát
-                            và xử lý hoàn tiền.
-                        </li>
-
-                        <li>
-                            Đơn hàng đã hủy không được chuyển sang quy trình
-                            chuẩn bị món chỉ vì nhận được thông báo
-                            thanh toán thành công muộn.
-                        </li>
-
-                        <li>
-                            Thông tin xác thực và khóa bí mật của MoMo
-                            không được lưu trực tiếp trong mã nguồn công khai.
-                        </li>
-
-                        <li>
-                            Thông báo kết quả từ MoMo phải được kiểm tra
-                            chữ ký ở phía máy chủ.
-                        </li>
-
+                        <li>Chỉ hỗ trợ tiền mặt khi nhận món.</li>
+                        <li>Nhân viên xác nhận đã thu tiền trước khi giao món.</li>
+                        <li>Trạng thái thanh toán được quản lý độc lập với trạng thái đơn.</li>
+                        <li>Không ghi nhận thu tiền trùng hoặc thu tiền cho đơn đã hủy.</li>
+                        <li>Mã QR nhận món không thực hiện chuyển tiền.</li>
                     </ul>
 
                 </section>

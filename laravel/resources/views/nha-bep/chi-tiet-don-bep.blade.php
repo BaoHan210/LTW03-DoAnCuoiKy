@@ -7,6 +7,10 @@
 @section('body-class', 'kitchen-page kitchen-detail-page')
 
 @section('content')
+    <div class="container">
+        <p><a href="{{ route('bep.thu-cong') }}">Xử lý đơn thủ công (không cần JavaScript)</a></p>
+        <noscript><p>JavaScript đang tắt. Vui lòng sử dụng chế độ xử lý đơn thủ công ở trên.</p></noscript>
+    </div>
 
         <section class="kitchen-order-detail-section">
             <div class="container">
