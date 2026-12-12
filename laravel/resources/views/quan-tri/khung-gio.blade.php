@@ -16,6 +16,7 @@
                     </p>
 
                     <h1>Quản lý khung giờ nhận món</h1>
+                    <p><a class="button button-secondary" href="{{ route('qt.thu-cong',['muc'=>'khung-gio']) }}">Chế độ thủ công (không cần JavaScript)</a></p>
 
                     <p class="section-description">
                         Thiết lập thời gian phục vụ, sức chứa và tình trạng

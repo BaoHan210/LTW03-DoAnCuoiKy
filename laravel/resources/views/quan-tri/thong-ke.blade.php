@@ -16,6 +16,7 @@
                     <p class="section-label">Báo cáo hoạt động</p>
 
                     <h1>Thống kê và báo cáo</h1>
+                    <p><a class="button button-secondary" href="{{ route('qt.thu-cong',['muc'=>'thong-ke']) }}">Chế độ thủ công (không cần JavaScript)</a></p>
 
                     <p class="section-description">
                         Tổng hợp các chỉ số về doanh thu, đơn hàng,
@@ -317,7 +318,7 @@
             </div>
             <div class="payment-legend-item">
                 <span class="legend-dot legend-momo"></span>
-                <span>MoMo</span>
+                <span>MoMo (dữ liệu cũ)</span>
                 <strong id="report-momo-percent">—</strong>
             </div>
         </figcaption>
@@ -390,7 +391,7 @@
             <li>Thời gian chờ được tính từ lúc đặt đến lúc món sẵn sàng lần đầu.</li>
             <li>Thời gian chờ được phân nhóm theo ngày tạo đơn.</li>
             <li>Không tính thời gian chờ của đơn đã hủy hoặc chưa sẵn sàng.</li>
-            <li>MoMo và hoàn tiền chưa được triển khai.</li>
+            <li>Phiên bản hiện tại chỉ hỗ trợ tiền mặt khi nhận món.</li>
             <li>Chỉ quản trị viên được truy cập báo cáo.</li>
         </ul>
     </section>

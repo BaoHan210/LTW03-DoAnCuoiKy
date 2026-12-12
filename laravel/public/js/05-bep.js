@@ -97,7 +97,7 @@ async function taiDuLieuBepC4() {
     ketQua.id_can_xoa.length > 0;
 
   const ds = Array.from(capNhat.values())
-    .sort((a, b) => a.id - b.id);
+    .sort((a, b) => String(a.gio_nhan).localeCompare(String(b.gio_nhan)) || a.id - b.id);
 
   if (
     coThayDoi ||

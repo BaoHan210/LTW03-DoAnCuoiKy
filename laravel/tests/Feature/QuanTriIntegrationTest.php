@@ -798,4 +798,33 @@ class QuanTriIntegrationTest extends TestCase
         $this->assertArrayNotHasKey('password', $data);
         $this->assertArrayNotHasKey('remember_token', $data);
     }
+    public function test_rs_admin_thu_cong_phan_quyen(): void
+    {
+        $url = '/quan-tri/thu-cong/khung-gio';
+        $this->get($url)->assertRedirect('/dang-nhap.html');
+        $this->actingAs($this->taoTaiKhoan('customer'));
+        $this->get($url)->assertForbidden();
+        $this->post($url.'/them', [])->assertForbidden();
+    }
+
+    public function test_rs_admin_thu_cong_hien_thi(): void
+    {
+        $this->dangNhapAdmin();
+        foreach (['khung-gio', 'don-hang', 'thong-ke'] as $muc) {
+            $this->get('/quan-tri/thu-cong/'.$muc)->assertOk()
+                ->assertSee('Quản trị thủ công');
+        }
+    }
+
+    public function test_rs_admin_thu_cong_tao_khung_gio(): void
+    {
+        $this->dangNhapAdmin();
+        $duLieu = $this->duLieuKhungGio();
+        $this->post('/quan-tri/thu-cong/khung-gio/them', $duLieu)
+            ->assertStatus(303)->assertSessionHas('thong_bao');
+        $this->assertDatabaseHas('suat_nhan', [
+            'ngay_nhan' => $duLieu['ngay_nhan'],
+            'so_don_toi_da' => 5,
+        ]);
+    }
 }

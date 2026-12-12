@@ -326,4 +326,55 @@ class KitchenPollingTest extends TestCase
             ])->assertForbidden();
         }
     }
+
+    public function test_rs02_don_gio_nhan_som_hien_truoc(): void
+    {
+        $suat = DB::table('suat_nhan')->orderBy('ngay_nhan')->orderBy('gio_bat_dau')->limit(2)->get();
+        $this->assertCount(2, $suat);
+        $muon = $this->taoDon();
+        $som = $this->taoDon();
+        $muon->update(['suat_nhan_id' => $suat[1]->id]);
+        $som->update(['suat_nhan_id' => $suat[0]->id]);
+        $this->dangNhapBep();
+        $ids = $this->ids($this->polling());
+        $this->assertContains($som->id, $ids);
+        $this->assertContains($muon->id, $ids);
+        $this->assertLessThan(array_search($muon->id, $ids), array_search($som->id, $ids));
+    }
+
+    public function test_rs03_nha_bep_xu_ly_bang_form(): void
+    {
+        $don = $this->taoDon();
+        $this->dangNhapBep();
+        $this->get('/bep-thu-cong.html')->assertOk()->assertSee($don->ma_don);
+        $url = '/web/bep/'.$don->id;
+        foreach (['dang_lam', 'san_sang'] as $tt) {
+            $this->post($url.'/trang-thai', ['trang_thai' => $tt])->assertStatus(303);
+            $this->assertSame($tt, $don->fresh()->trang_thai);
+        }
+        $this->post($url.'/trang-thai', ['trang_thai' => 'da_nhan'])->assertStatus(303)->assertSessionHasErrors('don_hang');
+        $this->assertSame('san_sang', $don->fresh()->trang_thai);
+        $this->post($url.'/thu-tien', ['xac_nhan' => '1'])->assertStatus(303);
+        $this->assertSame('da_thanh_toan', $don->fresh()->trang_thai_thanh_toan);
+        $this->post($url.'/trang-thai', ['trang_thai' => 'da_nhan'])->assertStatus(303);
+        $this->assertSame('da_nhan', $don->fresh()->trang_thai);
+    }
+
+    public function test_rs03_form_chan_sai_vai_tro(): void
+    {
+        $don = $this->taoDon();
+        $this->get('/bep-thu-cong.html')->assertRedirect('/dang-nhap.html');
+        $this->actingAs($this->taoTaiKhoan('customer'));
+        $this->get('/bep-thu-cong.html')->assertForbidden();
+        $this->post('/web/bep/'.$don->id.'/trang-thai', ['trang_thai' => 'dang_lam'])->assertForbidden();
+        $this->assertSame('moi', $don->fresh()->trang_thai);
+    }
+
+    public function test_rs04_camera_chi_trang_bep(): void
+    {
+        $this->get('/index.html')->assertOk()->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+        $this->dangNhapBep();
+        $this->get('/bep.html')->assertOk()->assertHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
+        $this->get('/bep-thu-cong.html')->assertOk()->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    }
 }

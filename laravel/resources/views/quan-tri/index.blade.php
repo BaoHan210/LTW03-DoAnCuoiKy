@@ -21,6 +21,7 @@
                     </p>
 
                     <h1>Tổng quan hệ thống</h1>
+                    <p><a class="button button-secondary" href="{{ route('qt.thu-cong',['muc'=>'thong-ke']) }}">Chế độ thủ công (không cần JavaScript)</a></p>
 
                     <p class="section-description">
                         Theo dõi hoạt động kinh doanh và quản lý

@@ -1,59 +1,121 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CampusBite – LTW03
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Đồ án Thiết kế và Lập trình web, HK1 2026–2027: đặt món trực tuyến cho căng tin/quán ăn với màn hình bếp tự cập nhật (mức trung bình). Khách chọn món, tùy chọn và giờ nhận; nhân viên bếp xử lý đơn; quản trị viên quản lý thực đơn, sức chứa và thống kê.
 
-## About Laravel
+Kho mã nguồn: https://github.com/BaoHan210/LTW03-DoAnCuoiKy
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+URL triển khai HTTPS: **chưa công bố – cập nhật sau RS09**. Bản rà soát xuất phát từ `805cff4` (PR #17); mã commit nộp cuối sẽ ghi trong báo cáo sau khi hợp nhất.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Công nghệ và kiến trúc
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2 trở lên, tương thích các yêu cầu trong `composer.lock`; Laravel 12.77.0, Composer, MySQL/MariaDB (hỗ trợ InnoDB và CHECK).
+- MVC: routes, controllers, models Eloquent, services, Form Requests, middleware, views Blade; HTML5/CSS3, Bootstrap Grid 5.3.8 (bố cục món nổi bật), JavaScript thuần, Fetch/JSON, Chart.js.
+- Endroid QR Code 5.1.0 và html5-qrcode 2.3.8. Polling nhà bếp mỗi 4 giây, đồng bộ tăng dần theo phiên bản SHA-256; âm báo và Notification API khi có đơn mới.
+- 13 bảng nghiệp vụ, 30 món mẫu, 112 khung giờ mẫu cho 7 ngày; tạo lại bằng migration/seeder. Không sử dụng dữ liệu khách thật trong demo.
 
-## Learning Laravel
+## Chạy cục bộ
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Từ thư mục gốc repository, vào `laravel/` (nếu đang đứng trong thư mục này thì bỏ qua `cd`). Bật MySQL/MariaDB và tạo một database demo rỗng, ví dụ `campusbite_rs_demo`. Không sử dụng database production hoặc database đang có dữ liệu quan trọng.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+cd laravel
+composer install --no-interaction --prefer-dist
+test -f .env || cp .env.example .env
+```
 
-## Laravel Sponsors
+Sửa `.env` theo máy: `APP_ENV=local`, `APP_DEBUG=false`, `APP_URL=http://127.0.0.1:8001`, `DB_CONNECTION=mysql` (hoặc `mariadb`), `DB_HOST=127.0.0.1`, `DB_PORT=3306` (điều chỉnh nếu khác), `DB_DATABASE=campusbite_rs_demo`, tài khoản/mật khẩu CSDL riêng; `C6_SEED_TAI_KHOAN=false`, `SESSION_SECURE_COOKIE=false` cho HTTP cục bộ. Không commit `.env`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Chỉ sinh APP_KEY nếu chưa có. Sau khi xác nhận tên database đúng:
 
-### Premium Partners
+```bash
+grep -q '^APP_KEY=$' .env && php artisan key:generate
+php artisan config:clear
+php artisan migrate --seed
+php artisan storage:link
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Tài khoản thử
 
-## Contributing
+Seeder `TaiKhoanSeeder` nhận mật khẩu từ các biến môi trường bên dưới, tối thiểu 12 ký tự. Dùng mật khẩu mạnh, riêng cho từng tài khoản; đặt trong `.env` cục bộ (không commit), hoặc cung cấp qua môi trường tiến trình. Không dùng mật khẩu đã công khai. Sau đó chạy `php artisan db:seed --class=TaiKhoanSeeder`. Seeder không ghi đè tài khoản hiện hữu.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Vai trò | Email thử | Biến mật khẩu |
+| --- | --- | --- |
+| Admin | binh@campusbite.test | C6_ADMIN_BINH_PASSWORD |
+| Admin | han@campusbite.test | C6_ADMIN_HAN_PASSWORD |
+| Admin | trinh@campusbite.test | C6_ADMIN_TRINH_PASSWORD |
+| Admin | na@campusbite.test | C6_ADMIN_NA_PASSWORD |
+| Customer | khach1@campusbite.test | C6_CUSTOMER_1_PASSWORD |
+| Customer | khach2@campusbite.test | C6_CUSTOMER_2_PASSWORD |
+| Kitchen | bep@campusbite.test | C6_KITCHEN_PASSWORD |
 
-## Code of Conduct
+Gửi thông tin tài khoản demo trên hosting cho giảng viên qua kênh nộp bài riêng; không công khai mật khẩu quản trị. Khách chưa đăng nhập có thể xem thực đơn.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan serve --host=127.0.0.1 --port=8001
+```
 
-## Security Vulnerabilities
+Mở http://127.0.0.1:8001. Nếu khung giờ đã hết hạn, dùng quản trị tạo khung giờ mới.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Bảng chức năng – URL
 
-## License
+| Chức năng | URL giao diện | Vai trò |
+| --- | --- | --- |
+| Trang chủ | `/index.html` hoặc `/` | Khách |
+| Tìm, lọc, sắp xếp thực đơn | `/danh-sach.html` | Khách |
+| Chi tiết món | `/chi-tiet.html?id=12` (ID ví dụ) | Khách |
+| Đăng ký, đăng nhập | `/dang-ky.html`, `/dang-nhap.html` | Khách |
+| Đổi mật khẩu | `/doi-mat-khau.html` | Đã đăng nhập |
+| Giỏ hàng | `/gio-hang.html` | Khách/Customer |
+| Đặt món và chọn khung giờ | `/dat-hang.html` | Customer |
+| Đơn của tôi, theo dõi, hủy, QR | `/theo-doi-don.html?id=ID` | Chủ đơn |
+| Hàng đợi, polling, thu tiền, quét QR | `/bep.html` | Kitchen |
+| Chi tiết đơn bếp | `/chi-tiet-don-bep.html` (mở từ hàng đợi) | Kitchen |
+| Xử lý bếp không JavaScript | `/bep-thu-cong.html` | Kitchen |
+| Tổng quan | `/quan-tri/index.html` | Admin |
+| Danh mục, món, tùy chọn | `/quan-tri/danh-muc.html`, `/quan-tri/mon-an.html`, `/quan-tri/tuy-chon.html` | Admin |
+| Tài khoản, khung giờ, đơn, thanh toán, thống kê | `/quan-tri/tai-khoan.html`, `/quan-tri/khung-gio.html`, `/quan-tri/don-hang.html`, `/quan-tri/thanh-toan.html`, `/quan-tri/thong-ke.html` | Admin |
+| Quản trị không JavaScript | `/quan-tri/thu-cong/khung-gio`, `/quan-tri/thu-cong/don-hang`, `/quan-tri/thu-cong/thong-ke` | Admin |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Nghiệp vụ và API
+
+- Một dòng giỏ hàng phân biệt theo món và tập tùy chọn; giá được tính lại từ CSDL khi đặt. Khung giờ 15 phút, giới hạn sức chứa trong transaction, chống tranh suất cuối; hủy khi đơn còn mới.
+- Luồng chính: `moi` → `dang_lam` → `san_sang` → `da_nhan`. Lịch sử trạng thái phục vụ thống kê thời gian chờ. Hàng đợi ưu tiên ngày/giờ nhận, ID dùng để phân định khi bằng nhau.
+- Chỉ thanh toán tiền mặt khi nhận món. Không tích hợp cổng thanh toán trực tuyến. QR nhận món có chữ ký HMAC-SHA256, không phải QR chuyển khoản; chỉ dùng cho đơn tại quầy sẵn sàng, phải thu tiền trước khi xác nhận giao. Khóa dòng chống giao trùng.
+- `GET /api/mon-an`, `GET /api/mon-an/{id}`, `POST /api/don-hang`, `GET /api/don-hang-cua-toi` và các API quản trị có trong `api.http`.
+- `POST /api/bep/don-hang/polling`, `POST /api/bep/qr-nhan-mon/tra-cuu`, `POST /api/bep/qr-nhan-mon/xac-nhan`: yêu cầu phiên Kitchen và CSRF. Xem ví dụ mới trong `api.http` và thiết kế ở [README_POLLING.md](README_POLLING.md).
+- Camera cần localhost hoặc HTTPS, quyền trình duyệt và Permissions-Policy phù hợp. Âm báo/thông báo cần người dùng bật; phụ thuộc hỗ trợ trình duyệt và quyền thông báo. Không yêu cầu các chức năng mở rộng này chạy khi tắt JavaScript.
+
+## Kiểm thử
+
+Chỉ dùng database riêng `campusbite_c7_test`. Tạo database này, cấp tài khoản kiểm thử quyền trên riêng database, chạy migration/seeder với cấu hình kết nối đúng. Sao chép `phpunit.xml` thành `phpunit.rs.local.xml`, điều chỉnh cổng/tài khoản/mật khẩu nếu cần; giữ nguyên tên database kiểm thử và APP_ENV=testing. Xác nhận kết nối trước khi chạy. Không commit cấu hình cục bộ.
+
+```bash
+php artisan config:clear
+php vendor/bin/phpunit --configuration=phpunit.rs.local.xml --testdox
+```
+
+| Đợt kiểm thử | Kết quả ghi nhận |
+| --- | --- |
+| Regression sau hai bản vá RS02–RS04 | 263 tests, 1.885 assertions, exit 0 |
+| RS05 tranh suất cuối | 1 đơn thành công, 1 bị từ chối, sức chứa 1/1 |
+| RS05 giao QR đồng thời | 1 giao thành công, 1 bị từ chối; 1 lịch sử giao, 1 thanh toán |
+| RS06 nhà bếp / quản trị không JavaScript | 6/6 và 10/10 |
+| RS06 QR và tiền mặt | 10/10 theo kiểm thử thủ công |
+| RS06 giao diện | Responsive 360px đạt; 11 HTML W3C 0 lỗi; Lighthouse đạt ngưỡng 90 theo xác nhận |
+
+Regression cuối sau chỉnh sửa HTML/Bootstrap: 263/263 tests PASS, 1.885 assertions, 18,630 giây, exit code 0. Composer Audit: 0 cảnh báo lỗ hổng. Kiểm thử HTTPS còn cần thực hiện sau triển khai. RS05 thực hiện ở tầng nghiệp vụ/controller với các kết nối MySQL độc lập, không phải kiểm thử toàn bộ HTTP đồng thời. Không đưa log thô, cookie, CSRF, mã QR hoặc dữ liệu tài khoản thật vào GitHub.
+
+## Triển khai (RS08–RS10, chưa nghiệm thu)
+
+- Hosting có PHP/Composer tương thích, MySQL/MariaDB, HTTPS và DocumentRoot trỏ đúng `laravel/public`. Không dùng `artisan serve` làm máy chủ production.
+- Tạo `.env` riêng: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` là URL HTTPS thật, APP_KEY riêng, `SESSION_SECURE_COOKIE=true`, HttpOnly, SameSite; tài khoản CSDL quyền tối thiểu. Giữ nguyên CSP, CSRF và phân quyền; kiểm tra quyền camera trên máy chủ thật.
+- Cài `composer install --no-dev --optimize-autoloader` từ lockfile. Dùng tài khoản triển khai có quyền migration, sau đó sử dụng tài khoản chạy ứng dụng quyền tối thiểu. Chỉ migration/seed sau khi xác minh database và sao lưu nếu có dữ liệu. Cho phép ghi `storage/`, `bootstrap/cache/` và thiết lập storage link phù hợp.
+- Tạo tài khoản demo riêng, kiểm tra ảnh, CSS/JS, khung giờ hiện hành, chức năng và HTTPS. Không đưa `.env`, `vendor` hoặc file kiểm thử nhạy cảm lên Git. Chạy `composer audit` trước triển khai và giữ website hoạt động đến khi công bố điểm.
+
+## Thành viên và tài liệu phân công
+
+Các phần việc có căn cứ trong tài liệu từng chương: Nguyễn Thị Trinh – Chương 5 (Laravel, tài khoản, giỏ hàng, đặt hàng); Nguyễn Thị Ngọc Bình – Chương 6 (CSDL, truy xuất); Lê Thị A Na – Chương 7 (bảo mật). Phan Thị Bảo Hân – nhóm trưởng. Nhóm cần xác nhận bảng phân công chức năng trọn vẹn và tỷ lệ đóng góp cuối, đối chiếu với commit từng người; không tự suy ra tỷ lệ hoặc phần việc chưa xác nhận.
+
+- [Chương 5](README-C5.md), [Chương 6](README_C6.md), [Chương 7](README_C7.md), [Polling](README_POLLING.md).
+- [Wireframe](docs/wireframes/README.md); hồ sơ thiết kế và kiểm thử từng giai đoạn giữ nguyên. Các số liệu lịch sử trong tài liệu chương có thể khác bản cuối.
+- Báo cáo PDF nộp cuối có GitHub, commit cuối, URL HTTPS, video YouTube, tỷ lệ đóng góp tổng 100% và ảnh chữ ký xác nhận, phụ lục khai báo sử dụng AI. Các liên kết chưa có sẽ bổ sung khi hoàn thành.

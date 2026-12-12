@@ -356,6 +356,13 @@ Route::prefix('quan-tri')
             return redirect('/quan-tri/index.html');
         });
 
+        Route::get('/thu-cong/{muc}', [\App\Http\Controllers\QuanTri\ThuCongController::class, 'xem'])
+            ->where('muc', 'khung-gio|don-hang|thong-ke')->name('qt.thu-cong');
+        Route::post('/thu-cong/khung-gio/them', [\App\Http\Controllers\QuanTri\ThuCongController::class, 'them'])->name('qt.thu-cong.them');
+        Route::post('/thu-cong/khung-gio/hang-loat', [\App\Http\Controllers\QuanTri\ThuCongController::class, 'hangLoat'])->name('qt.thu-cong.hang-loat');
+        Route::post('/thu-cong/khung-gio/{id}/sua', [\App\Http\Controllers\QuanTri\ThuCongController::class, 'sua'])->whereNumber('id')->name('qt.thu-cong.sua');
+        Route::post('/thu-cong/khung-gio/{id}/trang-thai', [\App\Http\Controllers\QuanTri\ThuCongController::class, 'trangThai'])->whereNumber('id')->name('qt.thu-cong.trang-thai');
+
         Route::get('/{trang}.html', function ($trang) {
             return view('quan-tri.' . $trang, [
                 'trangHienTai' => $trang,
@@ -443,6 +450,16 @@ Route::middleware(
     Route::get('/bep.html', function () {
         return view('nha-bep.bep');
     });
+
+    Route::get('/bep-thu-cong.html', [
+        \App\Http\Controllers\NhaBepController::class, 'thuCong'
+    ])->name('bep.thu-cong');
+    Route::post('/web/bep/{id}/trang-thai', [
+        \App\Http\Controllers\NhaBepController::class, 'capNhatThuCong'
+    ])->whereNumber('id')->middleware('throttle:60,1')->name('bep.thu-cong.trang-thai');
+    Route::post('/web/bep/{id}/thu-tien', [
+        \App\Http\Controllers\NhaBepController::class, 'thuTienThuCong'
+    ])->whereNumber('id')->middleware('throttle:30,1')->name('bep.thu-cong.thu-tien');
 
     Route::get('/chi-tiet-don-bep.html', function () {
         return view('nha-bep.chi-tiet-don-bep');

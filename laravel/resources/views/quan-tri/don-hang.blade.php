@@ -13,6 +13,7 @@
                     <p class="section-label">Quản lý hoạt động</p>
 
                     <h1>Quản lý đơn hàng</h1>
+                    <p><a class="button button-secondary" href="{{ route('qt.thu-cong',['muc'=>'don-hang']) }}">Chế độ thủ công (không cần JavaScript)</a></p>
 
                     <p class="section-description">
                         Theo dõi, tra cứu và kiểm soát quá trình xử lý

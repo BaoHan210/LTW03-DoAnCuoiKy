@@ -1,4 +1,7 @@
-# CampusBite HT05 - Chi chay tren database test, localhost:8002.
+# CampusBite HT05 + RS07 - Chi chay tren database demo/test rieng, localhost:8002.
+# Khoi dong server rieng voi dung DB demo/test; khong chay tren production.
+# Dieu chinh baseUrl neu server demo dung cong khac. Khong chay tu dong tat ca request.
+# Cap nhat cac ngay mau ben duoi theo ngay thuc te; cac request cu co the can ID moi.
 # REST Client: bat rememberCookiesForSubsequentRequests. Xoa cookie localhost truoc khi bat dau.
 # Sau GET trang dang nhap, tim input name="_token" trong HTML response, copy value vao csrf.
 # Sau dang nhap, dang xuat, doi mat khau: GET lai trang dang nhap va cap nhat csrf.
@@ -7,6 +10,8 @@
 # Cac ID mau chi dung tren DB seed moi. ID tao moi lay tu response.
 @baseUrl = http://localhost:8002
 @csrf = REPLACE_WITH_LOCAL_CSRF
+@qrPickupCode = REPLACE_WITH_LOCAL_DEMO_QR
+@qrOrderId = REPLACE_WITH_LOCAL_DEMO_ORDER_ID
 @customerPassword = {{$dotenv C6_CUSTOMER_1_PASSWORD}}
 @kitchenPassword = {{$dotenv C6_KITCHEN_PASSWORD}}
 @adminPassword = {{$dotenv C6_ADMIN_BINH_PASSWORD}}
@@ -880,3 +885,95 @@ X-CSRF-TOKEN: {{csrf}}
 ### Lay token moi - 200 (copy _token vao csrf)
 GET {{baseUrl}}/dang-nhap.html
 Accept: text/html
+
+### RS07 - Polling va QR (chi chay tren DB demo/test rieng)
+# Dang nhap Kitchen bang request dang nhap bep o tren, lay CSRF moi cung session.
+# Polling lan dau gui mang rong; data chua cac don dang hoat dong.
+POST {{baseUrl}}/api/bep/don-hang/polling
+Accept: application/json
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "phien_ban": []
+}
+
+### RS07 - Polling du lieu sai cau truc - 422 (Kitchen)
+POST {{baseUrl}}/api/bep/don-hang/polling
+Accept: application/json
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "phien_ban": [{"id": 1, "ma": "invalid"}]
+}
+
+### RS07 - Tra cuu QR hop le - 200 (Kitchen)
+# Tao don demo rieng: tai_quay, tien_mat, san_sang. Lay ma QR tu trang cua chu don.
+# Dien qrPickupCode va qrOrderId trong ban api.http cuc bo; khong commit gia tri that.
+# Khong dung don da nhan o cac request HT05 truoc.
+POST {{baseUrl}}/api/bep/qr-nhan-mon/tra-cuu
+Accept: application/json
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "ma_qr": "{{qrPickupCode}}"
+}
+
+### RS07 - QR sai dinh dang - 422
+POST {{baseUrl}}/api/bep/qr-nhan-mon/tra-cuu
+Accept: application/json
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "ma_qr": "invalid-demo-code"
+}
+
+### RS07 - Xac nhan QR chua thu tien - 422
+POST {{baseUrl}}/api/bep/qr-nhan-mon/xac-nhan
+Accept: application/json
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "ma_qr": "{{qrPickupCode}}"
+}
+
+### RS07 - Thu tien mat don QR - 200
+POST {{baseUrl}}/api/bep/don-hang/{{qrOrderId}}/xac-nhan-thanh-toan
+Accept: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+### RS07 - Xac nhan giao mon bang QR - 200
+POST {{baseUrl}}/api/bep/qr-nhan-mon/xac-nhan
+Accept: application/json
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "ma_qr": "{{qrPickupCode}}"
+}
+
+### RS07 - Su dung lai QR da giao - 409
+POST {{baseUrl}}/api/bep/qr-nhan-mon/xac-nhan
+Accept: application/json
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrf}}
+
+{
+  "ma_qr": "{{qrPickupCode}}"
+}
+
+### RS07 - Thieu CSRF - 419 (Kitchen, khong gui header X-CSRF-TOKEN)
+POST {{baseUrl}}/api/bep/qr-nhan-mon/tra-cuu
+Accept: application/json
+Content-Type: application/json
+
+{
+  "ma_qr": "{{qrPickupCode}}"
+}
+
+# Kiem tra quyen: dang xuat, dang nhap Customer, cap nhat CSRF va chay lai tra cuu: 403.
+# Sau khi kiem tra: khoi phuc placeholder csrf, qrPickupCode, qrOrderId; khong commit .env.

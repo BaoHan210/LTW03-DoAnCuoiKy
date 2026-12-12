@@ -41,7 +41,7 @@ class DatHangRequest extends FormRequest
 
             'phuong_thuc_thanh_toan' => [
                 'required',
-                'in:tien_mat,momo'
+                'in:tien_mat'
             ]
         ];
     }
