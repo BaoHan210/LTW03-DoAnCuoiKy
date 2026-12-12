@@ -1,14 +1,17 @@
-# LTW03 – Đồ án cuối kỳ Thiết kế và Lập trình Web
+# LTW03 – CampusBite
 
-## 1. Giới thiệu dự án
-
-**CampusBite** là website đặt món ăn trực tuyến dành cho môi trường trường học, hỗ trợ người dùng xem thực đơn, lựa chọn món ăn, đặt hàng và theo dõi trạng thái đơn hàng.
-
-Hệ thống có khu vực quản trị dành cho người quản lý và giao diện dành cho nhân viên bếp theo dõi, cập nhật đơn hàng.
+Đồ án cuối kỳ học phần Thiết kế và Lập trình Web, HK1 2026–2027.
+CampusBite hỗ trợ đặt món trực tuyến cho căng tin/quán ăn trong khuôn viên trường, lựa chọn khung giờ và theo dõi đơn hàng; nhân viên bếp xử lý đơn và quản trị viên quản lý dữ liệu.
 
 **Thông điệp:** Đặt món dễ dàng - Nhận món đúng giờ.
 
-## 2. Thành viên nhóm
+- Website HTTPS: https://campusbite.alwaysdata.net/
+- Repository: https://github.com/BaoHan210/LTW03-DoAnCuoiKy
+- Mã nguồn triển khai ghi nhận ngày 12/12/2026: `557184f`.
+- Mốc đối chiếu tài liệu HS02: `93775b5` (PR #19, bổ sung minh chứng hosting).
+- Commit hồ sơ sẽ xác định sau khi merge PR tài liệu; commit nộp cuối và URL video YouTube sẽ cập nhật khi hoàn tất hồ sơ.
+
+## Thành viên nhóm
 
 | STT | Họ và tên | Vai trò |
 |---|---|---|
@@ -17,92 +20,48 @@ Hệ thống có khu vực quản trị dành cho người quản lý và giao d
 | 3 | Lê Thị A Na | Thành viên |
 | 4 | Nguyễn Thị Trinh | Thành viên |
 
-## 3. Công nghệ thực hiện
+Bảng phân công đầy đủ, tỷ lệ đóng góp và chữ ký xác nhận sẽ được nhóm thống nhất trong báo cáo cuối kỳ.
 
-Dự án được triển khai theo từng chương học, tương ứng với các công nghệ và kiến thức được học trong học phần:
+## Chức năng
 
-| Chương | Nội dung | Công nghệ |
-|---|---|---|
-| C2 | Xây dựng cấu trúc trang web | HTML5 |
-| C3 | Thiết kế giao diện | CSS3 |
-| C4 | Xây dựng tương tác phía người dùng | JavaScript, Fetch API |
-| C5 | Xử lý phía máy chủ | PHP 8 |
-| C6 | Kết nối và thao tác cơ sở dữ liệu | PHP, MySQL |
-| C7 | Bảo mật hệ thống | Các kỹ thuật bảo mật ứng dụng web |
-| C8 | Tích hợp, kiểm thử và triển khai | Laravel |
+- Khách truy cập: xem thực đơn, tìm kiếm, lọc, chi tiết món, giỏ hàng, đăng ký và đăng nhập.
+- Khách hàng: chọn tùy chọn món, số lượng, ghi chú, đặt hàng theo khung giờ, theo dõi và hủy đơn đủ điều kiện, nhận QR cho đơn nhận tại quầy.
+- Nhà bếp: hàng đợi cập nhật mỗi 4 giây, cập nhật trạng thái, xác nhận thu tiền mặt, tra cứu QR và giao món. Có chế độ xử lý thủ công không cần JavaScript.
+- Quản trị: danh mục, món ăn, tùy chọn, tài khoản, khung giờ, tra cứu đơn và thanh toán, thống kê.
+- Bản triển khai chỉ thanh toán tiền mặt; QR là mã nhận món, không phải mã thanh toán. MoMo chưa kích hoạt.
 
-## 4. Phạm vi chức năng
+## Công nghệ và cấu trúc
 
-- **Khách hàng:** Xem thực đơn, xem chi tiết món ăn, quản lý giỏ hàng, đặt hàng, thanh toán và theo dõi đơn hàng.
-- **Nhân viên bếp:** Theo dõi danh sách đơn hàng và cập nhật trạng thái chế biến.
-- **Quản trị viên:** Quản lý danh mục, món ăn, tùy chọn, tài khoản, khung giờ, đơn hàng, thanh toán và thống kê.
+PHP, Laravel 12.77.0, Blade/MVC, MySQL/MariaDB, HTML5, CSS3, Bootstrap Grid, JavaScript, Fetch API, Chart.js, Endroid QR Code và html5-qrcode. Hosting Alwaysdata Free, PHP 8.5, MariaDB 11.8 theo tài liệu triển khai.
 
-## 5. Cấu trúc thư mục
+| Đường dẫn | Nội dung |
+|---|---|
+| `laravel/` | Ứng dụng Laravel hiện hành, backend và giao diện Blade |
+| `laravel/public/` | DocumentRoot trên hosting |
+| `laravel/database/` | Migration, Seeder, schema và ERD |
+| `laravel/docs/wireframes/` | 12 wireframe tái dựng |
+| `laravel/docs/design/` | Use Case, Sitemap đối chiếu mã nguồn cuối |
+| `docs/testing/` | Báo cáo kiểm thử C7 và tổng hợp kết quả bản cuối |
+| `evidence/` | Minh chứng triển khai, kiểm thử hosting |
+| `kiemtra/` | Minh chứng kiểm thử các giai đoạn trước |
+| Các file HTML ở gốc | Bản giao diện tĩnh từ giai đoạn học trước; không thay thế ứng dụng Laravel |
 
-```text
-LTW03/
-├── README.md
-├── images/
-├── kiemtra/
-├── index.html
-├── danh-sach.html
-├── chi-tiet.html
-├── gio-hang.html
-├── dat-hang.html
-├── thanh-toan.html
-├── theo-doi-don.html
-├── dang-ky.html
-├── dang-nhap.html
-├── gioi-thieu.html
-├── lien-he.html
-├── bep.html
-├── chi-tiet-don-bep.html
-├── quan-tri/
-│   ├── index.html
-│   ├── danh-muc.html
-│   ├── mon-an.html
-│   ├── tuy-chon.html
-│   ├── tai-khoan.html
-│   ├── khung-gio.html
-│   ├── don-hang.html
-│   ├── thanh-toan.html
-│   └── thong-ke.html
-└── thanhvien/
-    ├── ana/
-    │   └── gioithieu.html
-    ├── binh/
-    │   └── gioithieu.html
-    ├── han/
-    │   └── gioithieu.html
-    └── trinh/
-        └── gioithieu.html
-```
+## Hướng dẫn chạy và tài liệu
 
-Dự án hiện có tổng cộng **26 trang HTML**, gồm 11 trang khách hàng, 2 trang khu vực bếp, 9 trang quản trị và 4 trang thành viên.
+- Truy cập website HTTPS để dùng bản triển khai (không cần bật XAMPP trên máy người xem).
+- Chạy cục bộ bằng hướng dẫn trong [README Laravel](laravel/README.md), dùng database demo riêng và `.env` riêng; không mở `index.html` ở gốc để kiểm thử nghiệp vụ bản cuối.
+- [Thiết kế hệ thống](laravel/docs/design/README.md) · [Tổng hợp kiểm thử](docs/testing/Final_KetQua.md) · [Triển khai hosting](evidence/hosting-trinh/README.md) · [Kiểm thử C8](evidence/c8-ana/README.md).
+- Không công khai mật khẩu, APP_KEY, thông tin kết nối, cookie hoặc mã QR còn hiệu lực. Tài khoản demo cung cấp riêng cho giảng viên.
 
-## 6. Tiến độ thực hiện
+## Tiến độ và nghiệm thu
 
-| Giai đoạn | Nội dung | Trạng thái |
-|---|---|---|
-| C2 | Xây dựng cấu trúc website bằng HTML5 | Đang hoàn thiện |
-| C3 | Thiết kế giao diện bằng CSS3 | Chưa thực hiện |
-| C4 | Xử lý tương tác bằng JavaScript và Fetch API | Chưa thực hiện |
-| C5 | Xây dựng xử lý phía máy chủ bằng PHP 8 | Chưa thực hiện |
-| C6 | Tích hợp cơ sở dữ liệu MySQL | Chưa thực hiện |
-| C7 | Kiểm thử và bảo mật hệ thống | Chưa thực hiện |
-| C8 | Tích hợp Laravel, kiểm thử và triển khai | Chưa thực hiện |
+| Giai đoạn | Kết quả ghi nhận |
+|---|---|
+| C2–C4 | Cấu trúc HTML, CSS, tương tác JavaScript và Fetch đã thực hiện |
+| C5–C6 | Backend Laravel và cơ sở dữ liệu đã tích hợp |
+| C7 | Bảo mật, phân quyền và kiểm thử đã thực hiện |
+| C8 | Triển khai Alwaysdata; A Na báo cáo 11/11 mục kiểm thử hosting đạt ngày 12/12/2026 |
+| HS01 | Đã tập hợp tài liệu và minh chứng hiện có; giới hạn nguồn ghi trong tài liệu |
+| HS02 trở đi | Hoàn thiện GitHub, báo cáo Word/PDF, slide, video và vấn đáp |
 
-## 7. Kiểm thử C2 – HTML5
-
-- Số lượng trang HTML: 26.
-- Công cụ kiểm tra: W3C Nu HTML Checker.
-- Kết quả: 26/26 trang đạt 0 Errors và 0 Warnings.
-- Công cụ đánh giá: Lighthouse.
-- Tiêu chí: Accessibility và SEO đạt yêu cầu.
-- Minh chứng kiểm thử được lưu trong thư mục `kiemtra/`.
-
-## 8. Hướng dẫn xem website
-
-Có thể mở trực tiếp file `index.html` bằng trình duyệt để xem giao diện HTML tĩnh của dự án.
-
-Các chức năng xử lý dữ liệu và tương tác sẽ được triển khai trong những giai đoạn tiếp theo.
+Regression cuối: 263/263 tests, 1.885 assertions, 18,630 giây, exit code 0. W3C bản rà soát cuối: 11 HTML, 0 lỗi. C8: 11/11 theo báo cáo của thành viên; 15 ảnh minh họa, không thay thế checklist gốc. Các kết quả là số liệu tại thời điểm kiểm thử, không khẳng định hệ thống không còn bất kỳ lỗi hay lỗ hổng nào.

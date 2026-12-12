@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1828" height="716" viewBox="0 0 1828 716"><rect width="100%" height="100%" fill="white"/>
+<polyline points="914.0,160 914.0,176 240.5,176 240.5,190" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="38,236 38,290.0 53,290.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="38,236 38,388.0 53,388.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="38,236 38,486.0 53,486.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="38,236 38,572.0 53,572.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="914.0,160 914.0,176 689.5,176 689.5,190" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="487,236 487,290.0 502,290.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="487,236 487,376.0 502,376.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="487,236 487,462.0 502,462.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="914.0,160 914.0,176 1138.5,176 1138.5,190" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="936,236 936,302.0 951,302.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="936,236 936,400.0 951,400.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="936,236 936,486.0 951,486.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="914.0,160 914.0,176 1587.5,176 1587.5,190" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1385,236 1385,290.0 1400,290.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1385,236 1385,376.0 1400,376.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1385,236 1385,462.0 1400,462.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="1385,236 1385,548.0 1400,548.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="914.0" y="39.5" font-family="Liberation Sans, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#111">SITEMAP TỔNG QUÁT CAMPUSBITE</text>
+<text x="914.0" y="69.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#111">Cấu trúc phân hệ và quyền truy cập</text>
+<rect x="664.0" y="94" width="500" height="66" rx="7" stroke="#333" stroke-width="1.5" fill="#e6e6e6"/>
+<text x="914.0" y="123.0" font-family="Liberation Sans, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#111">CampusBite – Trang chủ</text>
+<text x="914.0" y="146.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#111">/ hoặc /index.html</text>
+<rect x="28" y="190" width="425" height="46" rx="7" stroke="#333" stroke-width="1.5" fill="#f0f0f0"/>
+<text x="240.5" y="219.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111">Công khai / tài khoản</text>
+<rect x="53" y="254" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="65" y="284.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Nội dung công khai</text>
+<text x="65" y="307.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">Thực đơn • Chi tiết món • Giới thiệu • Liên hệ</text>
+<rect x="53" y="340" width="400" height="96" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="65" y="370.5" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Giỏ hàng</text>
+<text x="65" y="393.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/gio-hang.html</text>
+<text x="65" y="416.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">Có trang xác nhận xóa món</text>
+<rect x="53" y="450" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="65" y="480.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Đăng ký / Đăng nhập</text>
+<text x="65" y="503.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/dang-ky.html • /dang-nhap.html</text>
+<rect x="53" y="536" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="65" y="566.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Đổi mật khẩu</text>
+<text x="65" y="589.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/doi-mat-khau.html • tài khoản hợp lệ</text>
+<rect x="477" y="190" width="425" height="46" rx="7" stroke="#333" stroke-width="1.5" fill="#f0f0f0"/>
+<text x="689.5" y="219.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111">Khách hàng · customer</text>
+<rect x="502" y="254" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="514" y="284.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Đặt hàng</text>
+<text x="514" y="307.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/dat-hang.html</text>
+<rect x="502" y="340" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="514" y="370.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Đơn của tôi</text>
+<text x="514" y="393.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/theo-doi-don.html</text>
+<rect x="502" y="426" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="514" y="456.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Xác nhận hủy đơn</text>
+<text x="514" y="479.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">Chỉ khi đơn đủ điều kiện</text>
+<rect x="926" y="190" width="425" height="46" rx="7" stroke="#333" stroke-width="1.5" fill="#f0f0f0"/>
+<text x="1138.5" y="219.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111">Nhà bếp · kitchen</text>
+<rect x="951" y="254" width="400" height="96" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="963" y="284.5" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Màn hình nhà bếp</text>
+<text x="963" y="307.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/bep.html</text>
+<text x="963" y="330.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">Hàng đợi • Quét QR nhận món</text>
+<rect x="951" y="364" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="963" y="394.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Chi tiết đơn bếp</text>
+<text x="963" y="417.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/chi-tiet-don-bep.html</text>
+<rect x="951" y="450" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="963" y="480.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Xử lý thủ công</text>
+<text x="963" y="503.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/bep-thu-cong.html</text>
+<rect x="1375" y="190" width="425" height="46" rx="7" stroke="#333" stroke-width="1.5" fill="#f0f0f0"/>
+<text x="1587.5" y="219.0" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111">Quản trị · admin</text>
+<rect x="1400" y="254" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="1412" y="284.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Tổng quan</text>
+<text x="1412" y="307.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">/quan-tri/index.html</text>
+<rect x="1400" y="340" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="1412" y="370.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Quản lý dữ liệu</text>
+<text x="1412" y="393.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">Danh mục • Món ăn • Tùy chọn</text>
+<rect x="1400" y="426" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="1412" y="456.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Quản lý vận hành</text>
+<text x="1412" y="479.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">Tài khoản • Khung giờ • Đơn hàng</text>
+<rect x="1400" y="512" width="400" height="72" rx="7" stroke="#333" stroke-width="1.5" fill="#ffffff"/>
+<text x="1412" y="542.0" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#111">Thanh toán / Thống kê</text>
+<text x="1412" y="565.0" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#111">Tra cứu và báo cáo</text>
+<text x="914.0" y="658.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#111">Sau đăng nhập: customer → /danh-sach.html; kitchen → /bep.html; admin → /quan-tri/index.html.</text>
+<text x="914.0" y="681.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#111">Nhánh là nhóm trang theo phân hệ, không phải luồng thao tác hay tất cả liên kết trực tiếp.</text>
+<text x="914.0" y="707.5" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#111">Nguồn: CampusBite-Final.zip · commit 93775b5 · HS01.09</text>
+</svg>
